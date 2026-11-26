@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Font Family</title>
+    <meta name="description" content="Google Font Family module for Odoo allows you to customize the font family across your Odoo interface using predefined fonts or Google Fonts. Enhance branding, improve user experience, and apply consistent typography across Sales, Point of Sale, and other supported Odoo modules without any coding.">
+    <meta name="keywords" content="odoo google font family google fonts odoo odoo font customization odoo typography odoo ui customization odoo branding module custom fonts odoo odoo theme customization odoo interface font change google font integration odoo predefined fonts odoo sales font point of sale font odoo pos font corporate branding odoo responsive font module odoo frontend customization odoo user interface customization odoo 19 google fonts odoo apps typography module">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body style="margin:0; background-color:#ffffff; font-family:'Segoe UI',sans-serif; color:#2d3748;">
+
+    <!-- HERO -->
+    <section style="margin-top: 40px;">
+        <div class="container-fluid" style="max-width:1400px; margin:auto;">
+            <div class="row align-items-center gx-5 gy-5" style="background-color:#ffffff; border-radius:30px;">
+
+                <!-- LEFT CONTENT -->
+                <div class="col-lg-6">
+
+                    <!-- TOP BADGE -->
+                    <div class="d-inline-flex align-items-center"
+                        style="background-color:#f3f0ff; color:#5a35d9; padding:8px 16px; border-radius:30px; font-size:14px; font-weight:700;">
+                        <div style="width:8px; height:8px; background-color:#6c47ff; border-radius:50%; margin-right:10px;">
+                        </div>
+                        Odoo Module · Google Font Family
+                    </div>
+
+                    <!-- MAIN HEADING -->
+                    <h1
+                        style="font-size:clamp(38px,5vw,64px); font-weight:800; line-height:1.1; color:#4b5563; margin-top:28px; margin-bottom:24px; letter-spacing:-1px;">
+                        Google Font Family <br class="d-none d-md-block">
+                    </h1>
+
+                    <!-- DESCRIPTION -->
+                    <p
+                        style="font-size:17px;line-height:1.9;max-width:620px; margin-bottom:35px;">
+                        The <strong>Google Font Family</strong> module allows you to <strong>customize the font family</strong> used throughout your <strong>Odoo</strong> application, providing a <strong>consistent</strong> and <strong>personalized user interface</strong>. With this module, administrators can choose from a list of <strong>predefined fonts</strong> or configure a <strong>Google font</strong> by entering a <strong>font name</strong> from <strong>Google Fonts</strong>. Once the desired font is selected and the configuration is <strong>saved</strong>, the chosen font is automatically <strong>applied</strong> across the supported <strong>Odoo interface</strong>, including modules such as <strong>Sales</strong> and <strong>Point of Sale</strong>. This module enhances the application's <strong>visual appearance</strong>, <strong>branding</strong>, and <strong>user experience</strong> without requiring any <strong>manual code modifications</strong>, making it an <strong>efficient solution</strong> for organizations that want to align their <strong>Odoo instance</strong> with their <strong>corporate identity</strong>.
+                    </p>
+
+                    <!-- FEATURE BOXES -->
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="position-relative shadow overflow-hidden" style="background-color:#ffffff; border-radius:20px; padding:24px;">
+                                <div class="position-absolute top-0 start-0 bottom-0" style="background-color: #5a35d9; width: 0.40rem;">
+                                </div>
+                                <h6 style="color:#5a35d9; font-size:15px; font-weight:800; margin-bottom:12px;">
+                                    ✔ Predefined Font Selection
+                                </h6>
+
+                                <p style="margin:0; color:#8a94a6; font-size:14px; font-weight:600; line-height:1.7;">
+                                    Choose from a list of predefined font families.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="position-relative shadow overflow-hidden"
+                                style="background-color:#ffffff; border-radius:20px; padding:24px;">
+                                <div class=" position-absolute top-0 start-0 bottom-0"
+                                    style="background-color: #5a35d9; height: 100%; width: 0.40rem;"></div>
+                                <h6 style="color:#5a35d9; font-size:15px; font-weight:800; margin-bottom:12px;">
+                                    ✔ Google Font Support
+                                </h6>
+
+                                <p style="margin:0; color:#8a94a6; font-size:14px; font-weight:600; line-height:1.7;">
+                                    Apply any Google Font by entering its font name.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAGS -->
+                    <div style="margin-top:35px;">
+                        <p
+                            style="font-size:12px; color:#9aa3b2; font-weight:700; text-transform:uppercase; letter-spacing:.12em; margin-bottom:14px;">
+                            Available for
+                        </p>
+
+                        <div class="d-flex flex-wrap">
+                            <span
+                                style="background-color:#f3f0ff; color:#5a35d9; border:1px solid #d9d0ff; padding:10px 18px; border-radius:30px; font-size:12px; font-weight:700;">
+                                Community
+                            </span>
+
+                            <span
+                                style="background-color:#fff7ed; color:#b45309; border:1px solid #fed7aa; padding:10px 18px; border-radius:30px; font-size:12px; font-weight:700;">
+                                Enterprise
+                            </span>
+
+                            <span
+                                style="background-color:#f0fdf4; color:#166534; border:1px solid #bbf7d0; padding:10px 18px; border-radius:30px; font-size:12px; font-weight:700;">
+                                Odoo.sh
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT IMAGE -->
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="shadow overflow-hidden"
+                        style="position:relative; border-radius:30px;">
+
+                        <img src="partner_img.png"
+                            alt="Business Team" class="img-fluid w-100"
+                            style="height:520px; object-fit:contain; display:block; border-radius: 24px; background-color: #dce0e9;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO SECTION -->
+    <section>
+        <div class="mt-5" style="padding: 30px 15px;background-color:#f0f3fe;">
+            <div class="text-center mb-3 mb-md-5">
+                <p
+                    style="font-size:11px; font-weight:600; color:#666; letter-spacing:.08em;text-transform: uppercase; margin-bottom:8px;">
+                    See It in Action
+                </p>
+    
+                <h2
+                    style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,3rem); font-weight:700; color:#50545d;text-transform: capitalize;">
+                    Watch the full walkthrough
+                </h2>
+            </div>
+    
+            <div class="row mt-5 d-flex justify-content-center">
+                <div class="col-lg-5 mb-4">
+                    <div
+                        style="background-color:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.06);">
+                        <div style="border-radius:24px; overflow:hidden; width:100%; height:320px;">
+                            <div class="media_iframe_video" style="width:100%; height:100%; border-radius: 24px 24px 0 0;"
+                                data-oe-expression="//www.youtube.com/embed/6IV2hub5yt0?rel=0&amp;autoplay=0">
+                                <div class="css_editable_mode_display"></div>
+                                <div class="media_iframe_video_size"></div>
+                                <iframe frameborder="0" allowfullscreen="allowfullscreen" referrerpolicy="strict-origin-when-cross-origin"
+                                    src="https://www.youtube.com/embed/6IV2hub5yt0?si=rbOtrksxJZMBQ6m7" aria-label="Media video" style="width:100%; height:100%; border:0; display:block;">
+                                </iframe>
+                            </div>
+                        </div>
+    
+                        <div class="d-flex justify-content-center p-2 mb-2 align-items-center">
+                            <div class="d-flex flex-wrap">
+                                <span class="mb-2"
+                                    style="background-color:#f0eeff; color:#5a35d9; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:600;margin:0px 5px;">&#127916;
+                                    HD Quality
+                                </span>
+    
+                                <span class="mb-2"
+                                    style="background-color:#f0eeff; color:#5a35d9; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:600;margin:0px 5px;">&#128266;
+                                    With Narration
+                                </span>
+    
+                                <span class="mb-2"
+                                    style="background-color:#f0eeff; color:#5a35d9; padding:4px 12px; border-radius:20px; font-size:11px; font-weight:600;margin:0px 5px;">&#128247;
+                                    Step-by-step
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- DESCRIPTION -->
+                <div class="col-12 col-lg-6 p-3">
+                    <h3
+                        style="font-family:'Sora',sans-serif; font-size:clamp(1.1rem,4vw,1.4rem); font-weight:700; color:#0d0d0d; margin-bottom:1rem;color: #50545d;">
+                        Everything you need to know in one video
+                    </h3>
+                    
+                    <p
+                        style="font-size:clamp(13px,3vw,14px); line-height:1.8; margin-bottom:1rem;font-size: 16px;margin-top: 11px;">
+                        <strong>Explore the complete Google Font Family module in action and discover how it transforms your Odoo interface with personalized typography and a consistent user experience.</strong>
+                    </p>
+    
+                    <p
+                        style="font-size:14px; line-height:1.8; margin-bottom:24px;font-size: 16px;margin-top: 11px;">
+                        The <strong>Google Font Family</strong> module enables you to customize the font used throughout your <strong>Odoo</strong> instance with just a few simple steps. You can choose from a list of <strong>predefined fonts</strong> or configure a <strong>Google font</strong> by entering a font name from <strong>Google Fonts</strong>. Once configured and saved, the selected font is automatically applied across the supported Odoo interface, including modules such as <strong>Sales</strong> and <strong>Point of Sale</strong>, ensuring a consistent and professional appearance.
+                    </p>
+    
+                    <a href="https://www.youtube.com/watch?v=6IV2hub5yt0" target="_blank" class="mb-lg-0"
+                        style="background-color:white;display:inline-flex; align-items:center;border:1.5px solid #ddd; border-radius:9px; padding:10px 20px; font-size:13px; font-weight:600; color:#1a1a1a; text-decoration:none; margin-bottom: 10px;">
+                        <img src="youtube.png" alt="Youtube Image" style="margin-right: 10px;font-size: 20px;" height="20" width="20">
+                        Watch On YouTube
+                    </a>
+    
+                    <a href="https://www.youtube.com/@nextflowit" target="_blank" class="ms-lg-2 mb-lg-0"
+                        style="background-color:white;display:inline-flex; align-items:center;border:1.5px solid #ddd; border-radius:9px; padding:10px 20px; font-size:13px; font-weight:600; color:#1a1a1a; text-decoration:none; margin-bottom: 10px;">
+                        <img src="youtube.png" alt="Youtube Image" style="margin-right: 10px;font-size: 20px;" height="20" width="20">
+                        Explore Our Channel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support -->
+    <section>
+        <div class="container-fluid" style="background-color:#ffffff; padding:3rem 0; border-top:2px solid #f5f4f0;">
+            <div class="text-center mb-5">
+                <p
+                    style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                    For Help</p>
+                <h2
+                    style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,3rem); font-weight:700; color:#50545d;">
+                    Contact Us</h2>
+            </div>
+            <div class="row mt-5">
+    
+                <!-- SUPPORT CARD -->
+                <div class="col-lg-4 mb-4">
+                    <div class="shadow" style="background-color:#ffffff; border-radius:22px; padding:30px;">
+                        <div class="row align-items-center">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 style="font-size:20px; font-weight:700; margin-bottom:20px; color: #505450;">
+                                            Quick Support
+                                        </h3>
+                                        <p style="line-height:1.8; margin-bottom:20px; color:#8a94a6; line-height:1.9; font-weight:600;">
+                                            Contact us directly on WhatsApp for quick support.
+                                        </p>
+                                    </div>
+                                    <div class="col-4 text-center">
+                                        <img src="./support/whatsapp.png" alt="Whatsapp Image"
+                                            class="img-fluid">
+                                    </div>
+                                </div>
+                                <h5 class="text-center" style="color:#25D366; font-weight:700;">
+                                    &#128172;
+                                    +91 73832 03034
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- EMAIL CARD -->
+                <div class="col-lg-4 mb-4">
+                    <div class="shadow" style="background-color:#ffffff; border-radius:22px; padding:30px;">
+                        <div class="row align-items-center">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 style="font-size:20px; font-weight:700; margin-bottom:20px; color: #505450;">
+                                            Electronic Support
+                                        </h3>
+    
+                                        <p style="line-height:1.8; margin-bottom:20px; color:#8a94a6; line-height:1.9; font-weight:600;">
+                                            Raise ticket for a demo on below given email addres.
+                                        </p>
+                                    </div>
+                                    <div class="col-4 text-center">
+                                        <img src="./support/email.png" alt="Email Image"
+                                            class="img-fluid">
+                                    </div>
+                                </div>
+    
+                                <h6 class="text-center" style="color:#4c51bf; font-weight:600;">
+                                    &#128232;
+                                    <a href="mailto:support@nextflow.in"
+                                        style="color:#6c47ff; text-decoration:none; font-weight:600;">
+                                        support@nextflow.in
+                                    </a>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- CENTER CARD -->
+                <div class="col-lg-4 mb-4">
+                    <div class="shadow" style="background-color:#ffffff; border-radius:22px; padding:30px;">
+                        <div class="row align-items-center">
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 style="font-size:20px; font-weight:700; margin-bottom:20px; color: #505450;">
+                                            Support Center
+                                        </h3>
+    
+                                        <p style="line-height:1.8; margin-bottom:20px; color:#8a94a6; line-height:1.9; font-weight:600;">
+                                            Our support team is ready to assist you anytime.
+                                        </p>
+                                    </div>
+                                    <div class="col-4 text-center">
+                                        <img src="./support/contact.png" alt="Contact Image"
+                                            class="img-fluid">
+                                    </div>
+                                </div>
+    
+                                <h5 class="text-center" style="color:#3182ce; font-weight:700;">
+                                    &#128241;
+                                    +91 73832 03034
+                                </h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOT FEATURE -->
+    <section id="hot_feature" style="padding:3rem 0; border-top:2px solid #eae9e4;">
+        <div class="container-fluid">
+            <div class="text-center mb-5">
+                <p
+                    style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                    What&apos;s inside</p>
+                <h2
+                    style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,3rem); font-weight:700; color:#50545d; margin-bottom:12px;">
+                    Hot Features</h2>
+            </div>
+            <div class="row g-2 g-md-3 mb-2 mb-md-3">
+                <div class="col-12 col-md-8">
+                    <div
+                        style="background-color:#ffffff; border-radius:18px; border:1px solid #e8e8e4; border-top: 3px solid #5a35d9; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:16px;">
+                            <div>
+                                &#x1F3A8;
+                            </div>
+                        </div>
+                        <h3
+                            style="font-family:'Sora',sans-serif; font-size:23px; font-weight:700; margin-bottom:8px; color:#50545d;">
+                            Predefined Font Selection</h3>
+                        <p
+                            style="font-size:16px; line-height:1.7; margin-bottom:16px;margin-top: 11px;padding-right: 40px;">
+                            Choose from a list of built-in font families to instantly customize your Odoo interface.
+                        </p>
+                        <div class="d-flex flex-wrap">
+                            <span class="mb-2 me-2"
+                                style="background-color:#f5f4f0; color:#555; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Built-in Fonts
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#f5f4f0; color:#555; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Easy Selection
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#f5f4f0; color:#555; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Quick Setup
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div
+                        style="background-color:#ffffff; border-radius:18px; border:1px solid #e8e8e4; border-top: 3px solid #f59e0b; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:16px;">
+                            &#x1F524;</div>
+                        <h3
+                            style="font-family:'Sora',sans-serif; font-size:23px; font-weight:700; margin-bottom:8px; color: #505450;">
+                            Google Font Support</h3>
+                        <p
+                            style="font-size:16px; line-height:1.7; margin-bottom:16px;margin-top: 11px;padding-right: 40px;">
+                           Apply any Google Font by simply entering the font name without modifying the source code.
+                        </p>
+                        <div class="d-flex flex-wrap">
+                            <span class="mb-2 me-2"
+                                style="background-color:#fff7cc; color:#8a6d00; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Google Fonts
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#fff7cc; color:#8a6d00; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Custom Fonts
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#fff7cc; color:#8a6d00; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Flexible Typography
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-2 g-md-3 mb-2 mb-md-3">
+                <div class="col-12 col-md-4">
+                    <div
+                        style="background-color:#ffffff; border-radius:18px; border:1px solid #e8e8e4; border-top: 3px solid #ef4444; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:16px;">
+                            &#x1F310;</div>
+                        <h3
+                            style="font-family:'Sora',sans-serif; font-size:23px; font-weight:700; margin-bottom:8px; color:#505450;">
+                            Global Font Application</h3>
+                        <p
+                            style="font-size:16px; line-height:1.7; margin-bottom:12px;margin-top: 11px; padding-right: 40px;">
+                            Apply the selected font family across the entire Odoo interface for a consistent look and feel.
+                        </p>
+                        <div class="d-flex flex-wrap">
+                            <span class="mb-2 me-2"
+                                style="background-color:#fff3e0; color:#c2410c; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Global Styling
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#fff3e0; color:#c2410c; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                UI Consistency
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#fff3e0; color:#c2410c; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Professional Design
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div
+                        style="background-color:#ffffff; border-radius:18px; border:1px solid #e8e8e4; border-top: 3px solid #3b82f6; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:16px;">
+                            &#x2699;</div>
+                        <h3
+                            style="font-family:'Sora',sans-serif; font-size:23px; font-weight:700; margin-bottom:8px; color:#505450;">
+                            Simple Configuration</h3>
+                        <p
+                            style="font-size:16px; line-height:1.7; margin-bottom:16px;margin-top: 11px;padding-right: 40px;">
+                            Enable the feature and configure your preferred font directly from General Settings with just a few clicks.
+                        </p>
+                        <div class="d-flex flex-wrap">
+                            <span class="mb-2 me-2"
+                                style="background-color:#f0f9ff; color:#075985; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Easy Configuration
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#f0f9ff; color:#075985; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Settings Panel
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#f0f9ff; color:#075985; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Admin Friendly
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-2 g-md-3 mb-2 mb-md-3">
+                <div class="col-12 col-md-12">
+                    <div
+                        style="background-color:#ffffff; border-radius:18px; border:1px solid #e8e8e4; border-top: 3px solid #ec4899; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin-bottom:16px;">
+                            &#x1F680;</div>
+                        <h3
+                            style="font-family:'Sora',sans-serif; font-size:23px; font-weight:700; margin-bottom:8px; color:#505450;">
+                            No Code Required</h3>
+                        <p
+                            style="font-size:16px; line-height:1.7; margin-bottom:16px;margin-top: 11px;padding-right: 40px;">
+                            Customize your application's typography without editing CSS or making any code changes.
+                        </p>
+                        <div class="d-flex flex-wrap">
+                            <span class="mb-2 me-2"
+                                style="background-color:#ffe4e6; color:#be123c; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                No Coding
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#ffe4e6; color:#be123c; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                Fast Deployment
+                            </span>
+                            <span class="mb-2 me-2"
+                                style="background-color:#ffe4e6; color:#be123c; font-size:11px; padding:4px 10px; border-radius:20px; font-weight: 600;">
+                                User Friendly
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BUTTONS -->
+    <section style="top:0px; opacity: 0.8;">
+        <div class="main-div">
+            <div class="d-flex justify-content-center px-3 py-3 mb-3  position-sticky top-0">
+                <div id="navScroll" class="d-flex justify-content-around flex-nowrap overflow-auto shadow"
+                    style="border-radius:50px; scrollbar-width:thin; -webkit-overflow-scrolling: touch;">
+                
+                    <ul class="nav nav-pills d-inline-flex align-items-center p-lg-3 p-sm-0"
+                        style="background-color:#ffffff; margin:0; list-style:none; flex-wrap:nowrap; min-width:max-content;">
+                
+                        <li class="nav-item p-sm-0" style="border-radius:40px; padding:5px 10px; cursor:pointer; margin-right:6px; white-space:nowrap;">
+                            <a class="nav-link active" href="#DetailedFeature" data-bs-toggle="tab" style="text-decoration:none; border: none; font-size:14px; font-weight:600; font-family:'DM Sans',sans-serif;">
+                                Features
+                            </a>
+                        </li>
+                
+                        <li class="nav-item p-sm-0" style="border-radius:40px; padding:5px 10px; cursor:pointer; margin-right:6px; white-space:nowrap; flex-shrink:0;">
+                            <a class="nav-link" href="#Screenshots" data-bs-toggle="tab" style="text-decoration:none;border: none; font-size:14px; font-weight:600; font-family:'DM Sans',sans-serif;">
+                                Screenshots
+                            </a>
+                        </li>
+                
+                        <li class="nav-item p-sm-0" style="border-radius:40px; padding:5px 10px; cursor:pointer; margin-right:6px; white-space:nowrap; flex-shrink:0;">
+                            <a class="nav-link" href="#Changelog" data-bs-toggle="tab" style="text-decoration:none; border: none; font-size:14px; font-weight:600; font-family:'DM Sans',sans-serif;">
+                                Changelog
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content">
+
+                <!-- DETAILE FEATURE TAB -->
+                <div id="DetailedFeature" class="mb-5 tab-pane active">
+                    <div class="container-fluid"  style="background-color:#ffffff; padding:3rem 0; border-top:2px solid #f5f4f0;">
+                        <div class="text-center mb-5">
+                            <p
+                                style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                                Deep dive</p>
+                            <h2
+                                style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:#0d0d0d;">
+                                Features in detail</h2>
+                        </div>
+                
+                        <div class="row g-4">
+                
+                            <!-- Card 1: Configuration -->
+                            <div class="col-12 col-md-6">
+                                <div class="shadow"
+                                    style="background-color:#ffffff; border-radius:16px; padding:1.5rem; height:100%;">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="me-3"
+                                            style="font-size: 30px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                            &#x1F58B;
+                                        </div>
+                                        <div>
+                                            <h3
+                                                style="font-family:'Sora',sans-serif; font-size:20px; font-weight:700; color:#0d0d0d; margin:0;">
+                                                Flexible Typography Management</h3>
+                                        </div>
+                                    </div>
+                                    <ul class="d-flex flex-column p-0 m-0">
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#6c47ff; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Configure the application's font from a centralized settings panel.
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#6c47ff; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            <span>Switch between predefined and custom fonts at any time.</span>
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#6c47ff; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            <span>Simplifies typography management without technical expertise.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                
+                            <!-- Card 2: Brand in Sales & Invoices -->
+                            <div class="col-12 col-md-6">
+                                <div class="shadow"
+                                    style="background-color:#ffffff; border-radius:16px; padding:1.5rem; height:100%;">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="me-3"
+                                            style="font-size: 30px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                            &#x1F30D;
+                                        </div>
+                                        <div>
+                                            <h3
+                                                style="font-family:'Sora',sans-serif; font-size:20px; font-weight:700; color:#0d0d0d; margin:0;">
+                                                Google Fonts Integration</h3>
+                                        </div>
+                                    </div>
+                                    <ul class="d-flex flex-column p-0 m-0" style="list-style:none;">
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#16a34a; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Supports thousands of font families available on Google Fonts.
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#16a34a; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Simply enter the font name to start using your preferred typography.
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:16px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#16a34a; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Makes it easy to match your company's design standards.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                
+                            <!-- Card 3: Brand & Product Integration -->
+                            <div class="col-12 col-md-6">
+                                <div class="shadow"
+                                    style="background-color:#ffffff; border-radius:16px; padding:1.5rem; height:100%;">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="me-3"
+                                            style="font-size: 30px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                            &#x26A1;
+                                        </div>
+                                        <div>
+                                            <h3
+                                                style="font-family:'Sora',sans-serif; font-size:20px; font-weight:700; color:#0d0d0d; margin:0;">
+                                                Instant Font Updates</h3>
+                                        </div>
+                                    </div>
+                                    <ul class="d-flex flex-column p-0 m-0" style="list-style:none;">
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#a855f7; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Apply font changes with a single save action.
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#a855f7; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            No need to restart the server or modify theme files.
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#a855f7; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Changes are reflected immediately throughout the application.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                
+                            <!-- Card 4: Smart Assignment Wizard -->
+                            <div class="col-12 col-md-6">
+                                <div class="shadow"
+                                    style="background-color:#ffffff; border-radius:16px; padding:1.5rem; height:100%;">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="me-3"
+                                            style="font-size: 30px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                            &#x1F3E2;
+                                        </div>
+                                        <div>
+                                            <h3
+                                                style="font-family:'Sora',sans-serif; font-size:20px; font-weight:700; color:#0d0d0d; margin:0;">
+                                                Business Branding</h3>
+                                        </div>
+                                    </div>
+                                    <ul class="d-flex flex-column p-0 m-0" style="list-style:none;">
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#f97316; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Align your Odoo interface with your organization's brand identity.
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#f97316; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Maintain a consistent corporate look across all business modules.
+                                        </li>
+                                        <li class="d-flex align-items-start"
+                                            style="font-size:14px; color:#555; line-height:1.7;">
+                                            <span class="me-3" style="color:#f97316; font-size:20px; flex-shrink:0; margin-top:1px;">&#10003;</span>
+                                            Improve the professional appearance of the ERP system.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCREENSHOTS -->
+                <div id="Screenshots" class="tab-pane fade">
+                    <div class="container-fluid" style="background-color:#ffffff; padding:3rem 0; border-top:2px solid #f5f4f0;">
+
+                        <!-- Section Heading -->
+                        <div class="text-center mb-5">
+                            <p style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                                Visual Walkthrough
+                            </p>
+
+                            <h2 style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:#0d0d0d;">
+                                Screenshots
+                            </h2>
+                        </div>
+
+                        <div class="row d-flex justify-content-center">
+                            <div class="col-lg-10 col-md-12" style="background-color:#f0eeff; border-radius:10px;">
+
+                                <div class="tab-content">
+
+                                    <!-- User Access -->
+                                    <div id="ss-access" class="tab-pane active">
+
+                                        <div class="mb-5">
+                                            <div class="row">
+
+                                                <!-- Title -->
+                                                <h4 class="pt-4"
+                                                    style="font-family:'Sora',sans-serif; font-size:1.1rem; font-weight:700; color:#6c47ff; margin-bottom:20px; display:flex; align-items:center;">
+
+                                                    <span style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:8px; font-size:16px; margin-right:10px;">
+                                                        &#x1F524;
+                                                    </span>
+
+                                                    Google Font Family
+                                                </h4>
+
+                                                <!-- Screenshot 1 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            Click the "Settings" button to navigate to the "Settings page".
+                                                        </p>
+
+                                                        <img src="ss/1.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Users list view"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 2 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            On the Settings page, open the General Settings. In the Google Fonts section, enable the Is Google Fonts option, select your desired font from the available list, and click the Save button to apply and save the changes.
+                                                        </p>
+
+                                                        <img src="ss/2.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Admin access rights"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 3 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            You can now see that the selected font family has been applied successfully.
+                                                        </p>
+
+                                                        <img src="ss/3.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product Brand admin list"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 4 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            Click the Sales menu to navigate to the Sales module.
+                                                        </p>
+
+                                                        <img src="ss/4.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product Brand form"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 5 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            You can now see that the google font family has also been applied to the Sales module.
+                                                        </p>
+
+                                                        <img src="ss/5.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 6 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            Click the "Settings" button to navigate to the "Settings page".
+                                                        </p>
+
+                                                        <img src="ss/6.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 7 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            Now, select Google from the available font list.
+                                                        </p>
+
+                                                        <img src="ss/7.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 8 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            Go to Google Fonts, select your desired font, and copy the font name.
+                                                        </p>
+
+                                                        <img src="ss/8.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 9 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            Paste the copied font name into the newly generated Google Font Name field that appears when you select Google from the font list. Then, click the Save button to save and apply the changes.
+                                                        </p>
+
+                                                        <img src="ss/9.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 10 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            You can now see that the selected Google font family has been successfully applied.
+                                                        </p>
+
+                                                        <img src="ss/10.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Screenshot 11 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            Now, click the Point of Sale menu to navigate to the Point of Sale module.
+                                                        </p>
+
+                                                        <img src="ss/11.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+
+
+                                                <!-- Screenshot 12 -->
+                                                <div class="col-12">
+                                                    <div class="mb-4"
+                                                        style="background-color:#f8f7ff; border:1px solid #ede9fe; border-radius:14px; padding:16px;">
+                                                        <p style="font-size:14px; color:#7c3aed; font-weight:600; margin-bottom:10px;">
+                                                            You can now see that the google font family has been successfully applied throughout the Point of Sale module.
+                                                        </p>
+
+                                                        <img src="ss/12.png"
+                                                            class="img-fluid rounded"
+                                                            alt="Product charts"
+                                                            style="border-radius:8px; border:1px solid #ede9fe;"
+                                                            onerror="this.parentElement.style.minHeight='120px'; this.style.display='none';">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- End Tab -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CHANGELOG -->
+                <div id="Changelog" class="tab-pane fade show">
+                    <div class="container-fluid" style="background-color:#ffffff; padding:3rem 0; border-top:2px solid #f5f4f0;">
+                        <div class="text-center mb-5">
+                            <p
+                                style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                                What&apos;s new</p>
+                            <h2 style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:#0d0d0d;">
+                                Changelog</h2>
+                        </div>
+                        <div class="position-relative ps-4" style="max-width:680px; margin:0 auto; border-left:2px solid #e8e8e4;">
+                            <div class="position-absolute top-0 start-0 bottom-0"
+                            style="background-color: #e8e8e4; width: 0.20rem;">
+                                <div
+                                    style="position:absolute; margin-left:-11px; width:24px; height:24px; background-color:#6c47ff; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+                                    <div style="width:18px; height:18px; margin:auto; background-color:#6c47ff; border-radius:50%; border:3px solid #ffffff;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="position-relative mb-4 pl-4">
+                                <div class="d-flex flex-wrap align-items-center mb-3">
+                                    <span
+                                        style="font-family:'Sora',sans-serif; font-size:17px; font-weight:700; color:#0d0d0d;margin-right:10px;">Version
+                                        18.0.1</span>
+                                    <span
+                                        style="background-color:#f0eeff; color:#5a35d9; border:1px solid #d0c4ff; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:700;margin-right:10px;">Odoo
+                                        18</span>
+                                    <span
+                                        style="background-color:#dcfce7; color:#166534; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:700;">Initial
+                                        Release</span>
+                                    <span style="color:#666; font-size:12px; margin-left:4px;margin-right:10px;">12<sup>th</sup> August
+                                        2026</span>
+                                </div>
+                                <div class="d-flex flex-column"
+                                    style="background-color:#f8f8f6; border:1px solid #e8e8e4; border-radius:12px; padding:18px 20px;">
+                                    <div style="display:flex; align-items:flex-start; margin-bottom: 10px;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#6c47ff; border-radius:50%; flex-shrink:0; margin:6px 10px 0 0;">
+                                        </div><span style="font-size:13px; color:#444;">Initial release of Sales Dashboard module</span>
+                                    </div>
+                                    <div style="display:flex; align-items:flex-start; margin-bottom: 10px;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#6c47ff; border-radius:50%; flex-shrink:0; margin:6px 10px 0 0;">
+                                        </div>
+                                        <span style="font-size:13px; color:#444;">Added interactive Sales Dashboard view with real-time analytics</span>
+                                    </div>
+                                    <div style="display:flex; align-items:flex-start; margin-bottom: 10px;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#6c47ff; border-radius:50%; flex-shrink:0; margin:6px 10px 0 0;">
+                                        </div><span style="font-size:13px; color:#444;">Implemented Top Selling Products by Quantity analysis</span>
+                                    </div>
+                                    <div style="display:flex; align-items:flex-start; margin-bottom: 10px;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#6c47ff; border-radius:50%; flex-shrink:0; margin:6px 10px 0 0;">
+                                        </div><span style="font-size:13px; color:#444;">Added Top Customers by Revenue tracking</span>
+                                    </div>
+                                    <div style="display:flex; align-items:flex-start; margin-bottom: 10px;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#6c47ff; border-radius:50%; flex-shrink:0; margin:6px 10px 0 0;">
+                                        </div><span style="font-size:13px; color:#444;">Introduced multiple chart types (Pie, Donut, Bar)</span>
+                                    </div>
+                                    <div style="display:flex; align-items:flex-start; margin-bottom: 10px;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#6c47ff; border-radius:50%; flex-shrink:0; margin:6px 10px 0 0;">
+                                        </div><span style="font-size:13px; color:#444;">Added Date Range filtering for flexible reporting</span>
+                                    </div>
+                                    <div style="display:flex; align-items:flex-start; margin-bottom: 10px;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#6c47ff; border-radius:50%; flex-shrink:0; margin:6px 10px 0 0;">
+                                        </div><span style="font-size:13px; color:#444;">Implemented KPI summary cards for quick insights</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="position-absolute"
+                                style="margin-top:4px; margin-left:-30px; width:16px; height:16px; background-color:#d0d0c8; border-radius:50%; border:3px solid #ffffff;">
+                            </div>
+                            <div style="position:relative; opacity:.45;">
+                                <div class="d-flex flex-wrap align-items-center mb-3">
+                                    <span
+                                        style="font-family:'Sora',sans-serif; font-size:17px; font-weight:700; color:#0d0d0d;margin-right:10px;">Version
+                                        18.0.2</span>
+                                    <span
+                                        style="background-color:#f0eeff; color:#5a35d9; border:1px solid #d0c4ff; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:700;">Planned</span>
+                                    <span style="color:#666; font-size:12px; margin-left:4px;">Coming soon</span>
+                                </div>
+                                <div
+                                    style="background-color:#f8f8f6; border:1px dashed #e8e8e4; border-radius:12px; padding:18px 20px;">
+                                    <div style="display:flex; align-items:center;">
+                                        <div
+                                            style="width:6px; height:6px; background-color:#ccc; border-radius:50%; margin:7px 10px 0 0;">
+                                        </div><span style="font-size:13px; color:#aaa;"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQS -->
+    <section>
+        <div class="container-fluid" style="background-color:#ffffff; padding:3rem 0; border-top:2px solid #eae9e4;">
+    
+            <div class="text-center mb-5">
+                <p
+                    style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                    Got questions?
+                </p>
+    
+                <h2
+                    style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:#0d0d0d;">
+                    Frequently Asked Questions
+                </h2>
+            </div>
+    
+            <div id="faqAccordion" class="d-flex flex-column" style="max-width:760px; margin:0 auto;">
+    
+                <!-- FAQ 1 -->
+                <div
+                    style="background-color:#ffffff; border:1px solid #e8e8e4; border-radius:14px; overflow:hidden; margin-bottom:10px;">
+    
+                    <a class="d-flex justify-content-between align-items-center" href="#faq1" data-target="#faq1"
+                        data-toggle="collapse" data-bs-toggle="collapse" aria-expanded="false" aria-controls="faq1"
+                        style="padding:20px 24px; text-decoration:none; width:100%;">
+    
+                        <span style="font-size:15px; font-weight:600; color:#0d0d0d;">
+                            How can I get support or request customization?
+                        </span>
+    
+                        <span class="faq-arrow"
+                            style="color:#6c47ff; font-size:20px; font-weight:700; transition:transform .3s; flex-shrink:0; margin-left:12px;">
+                            +
+                        </span>
+                    </a>
+    
+                    <div id="faq1" class="collapse" data-parent="#faqAccordion" data-bs-parent="#faqAccordion">
+                        <div style="padding:0 24px 20px; border-top:1px solid #f0f0ec;">
+                            <p style="color:rgb(102, 102, 102); font-size:14px; line-height:1.7; margin:16px 0 0;">
+                                Please contact us at
+                                <a href="mailto:support@nextflow.in"
+                                    style="color:#6c47ff; text-decoration:none; font-weight:600;">
+                                    support@nextflow.in
+                                </a>
+                                for any support or customization requests.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- FAQ 2 -->
+                <div
+                    style="background-color:#ffffff; border:1px solid #e8e8e4; border-radius:14px; overflow:hidden; margin-bottom:10px;">
+    
+                    <a class="d-flex justify-content-between align-items-center" href="#faq2" data-target="#faq2"
+                        data-toggle="collapse" data-bs-toggle="collapse" aria-expanded="false" aria-controls="faq2"
+                        style="padding:20px 24px; text-decoration:none; width:100%;">
+    
+                        <span style="font-size:15px; font-weight:600; color:#0d0d0d;">
+                            Can I get free support after purchase?
+                        </span>
+    
+                        <span class="faq-arrow"
+                            style="color:#6c47ff; font-size:20px; font-weight:700; transition:transform .3s; flex-shrink:0; margin-left:12px;">
+                            +
+                        </span>
+                    </a>
+    
+                    <div id="faq2" class="collapse" data-parent="#faqAccordion" data-bs-parent="#faqAccordion">
+                        <div style="padding:0 24px 20px; border-top:1px solid #f0f0ec;">
+                            <p style="color:#666; font-size:14px; line-height:1.7; margin:16px 0 0;">
+                                <b>Yes!</b>
+                                You get <b>90 days of free support</b> included with every purchase — no strings
+                                attached.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- FAQ 3 -->
+                <div
+                    style="background-color:#ffffff; border:1px solid #e8e8e4; border-radius:14px; overflow:hidden; margin-bottom:10px;">
+    
+                    <a class="d-flex justify-content-between align-items-center" href="#faq3" data-target="#faq3"
+                        data-toggle="collapse" data-bs-toggle="collapse" aria-expanded="false" aria-controls="faq3"
+                        style="padding:20px 24px; text-decoration:none; width:100%;">
+    
+                        <span style="font-size:15px; font-weight:600; color:#0d0d0d;">
+                            What is the Custom Font Family module used for?
+                        </span>
+    
+                        <span class="faq-arrow"
+                            style="color:#6c47ff; font-size:20px; font-weight:700; transition:transform .3s; flex-shrink:0; margin-left:12px;">
+                            +
+                        </span>
+                    </a>
+    
+                    <div id="faq3" class="collapse" data-parent="#faqAccordion" data-bs-parent="#faqAccordion">
+                        <div style="padding:0 24px 20px; border-top:1px solid #f0f0ec;">
+                            <p style="color:#666; font-size:14px; line-height:1.7; margin:16px 0 0;">
+                                The Custom Font Family module allows you to customize the typography of your Odoo application by applying your preferred font family. It supports both predefined fonts and custom Google Fonts, helping you create a consistent and professional user interface.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- FAQ 4 -->
+                <div
+                    style="background-color:#ffffff; border:1px solid #e8e8e4; border-radius:14px; overflow:hidden; margin-bottom:10px;">
+    
+                    <a class="d-flex justify-content-between align-items-center collapsed" href="#faq4"
+                        data-toggle="collapse" data-target="#faq4" aria-expanded="false" data-bs-toggle="collapse"
+                        aria-controls="faq4" style="padding:20px 24px; text-decoration: none;">
+    
+                        <span style="font-size:15px; font-weight:600; color:#0d0d0d;">
+                            Can I use Google Fonts with this module?
+                        </span>
+    
+                        <span class="faq-arrow"
+                            style="color:#6c47ff; font-size:20px; font-weight:700; transition:transform .3s; flex-shrink:0; margin-left:12px;">
+                            +
+                        </span>
+                    </a>
+    
+                    <div id="faq4" class="collapse" data-parent="#faqAccordion" data-bs-parent="#faqAccordion">
+                        <div style="padding:0 24px 20px; border-top:1px solid #f0f0ec;">
+                            <p style="color:#666; font-size:14px; line-height:1.7; margin:16px 0 0;">
+                                <b>Yes</b>, The module supports Google Fonts, allowing you to apply any font by simply entering its font name in the Google Font Name field. No coding or theme customization is required.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- FAQ 5 -->
+                <div
+                    style="background-color:#ffffff; border:1px solid #e8e8e4; border-radius:14px; overflow:hidden; margin-bottom:10px;">
+    
+                    <a class="d-flex justify-content-between align-items-center collapsed" href="#faq5"
+                        data-toggle="collapse" data-bs-toggle="collapse" aria-expanded="false" aria-controls="faq5"
+                        style="padding:20px 24px; text-decoration: none;">
+    
+                        <span style="font-size:15px; font-weight:600; color:#0d0d0d;">
+                            Does the selected font apply to all Odoo modules?
+                        </span>
+    
+                        <span class="faq-arrow"
+                            style="color:#6c47ff; font-size:20px; font-weight:700; transition:transform .3s; flex-shrink:0; margin-left:12px;">
+                            +
+                        </span>
+                    </a>
+    
+                    <div id="faq5" class="collapse" data-parent="#faqAccordion" data-bs-parent="#faqAccordion">
+                        <div style="padding:0 24px 20px; border-top:1px solid #f0f0ec;">
+                            <p style="color:#666; font-size:14px; line-height:1.7; margin:16px 0 0;">
+                                <b>Yes</b>, Once the font is configured and saved, it is applied across the supported Odoo interface, including modules such as Sales and Point of Sale, ensuring a consistent user experience.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+
+    <!-- MULTI LANGUAGE -->
+    <section style="background-color: #f0f3fe; padding:30px; font-family:'Segoe UI',sans-serif; overflow:hidden; margin-top: 20px;">
+        <div class="container-fluid">
+
+            <div class="container-fluid text-center mb-4">
+                <p
+                    style="font-size:11px; font-weight:600; color:rgb(153, 153, 153); text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                    Available worldwide
+                </p>
+                <h2
+                    style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,3rem); font-weight:700; color:#50545d; margin-bottom:20px;">
+                    Multi-Language Support
+                </h2>
+            </div>
+
+            <!-- FLAGS -->
+            <div class="row justify-content-center text-center mb-5 mt-5 mb-sm-0">
+
+                <!-- FLAG -->
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div style="animation:float 3s ease-in-out infinite; transition:0.3s;">
+                        <img src="flags/eng.png" class="img-fluid" alt="US Flag Image"
+                            style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:6px solid #ffffff; box-shadow:0 10px 25px rgba(0,0,0,0.08);">
+
+                        <h6 style="margin-top:15px; font-weight:700; color:#1a202c;">
+                            English
+                        </h6>
+                    </div>
+                </div>
+
+                <!-- FLAG -->
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div style="animation:float 4s ease-in-out infinite;">
+                        <img src="flags/ger.png" class="img-fluid" alt="German Flag Image"
+                            style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:6px solid #ffffff; box-shadow:0 10px 25px rgba(0,0,0,0.08);">
+
+                        <h6 style="margin-top:15px; font-weight:700; color:#1a202c;">
+                            German
+                        </h6>
+                    </div>
+                </div>
+
+                <!-- FLAG -->
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div style="animation:float 5s ease-in-out infinite;">
+                        <img src="flags/arb.png" class="img-fluid" alt="Arabic Flag Image"
+                            style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:6px solid #ffffff; box-shadow:0 10px 25px rgba(0,0,0,0.08);">
+
+                        <h6 style="margin-top:15px; font-weight:700; color:#1a202c;">
+                            Arabic
+                        </h6>
+                    </div>
+                </div>
+
+                <!-- FLAG -->
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div style="animation:float 3.5s ease-in-out infinite;">
+                        <img src="flags/chi.png" class="img-fluid" alt="Chinese Flag Image"
+                            style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:6px solid #ffffff; box-shadow:0 10px 25px rgba(0,0,0,0.08);">
+
+                        <h6 style="margin-top:15px; font-weight:700; color:#1a202c;">
+                            Chinese
+                        </h6>
+                    </div>
+                </div>
+
+                <!-- FLAG -->
+                <div class="col-lg-2 col-md-4 col-6 mb-4">
+                    <div style="animation:float 4.5s ease-in-out infinite;">
+                        <img src="flags/fre.png" class="img-fluid" alt="French Flag Image"
+                            style="width:90px; height:90px; object-fit:cover; border-radius:50%; border:6px solid #ffffff; box-shadow:0 10px 25px rgba(0,0,0,0.08);">
+
+                        <h6 style="margin-top:15px; font-weight:700; color:#1a202c;">
+                            French
+                        </h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="nf_services" style="background-color:#ffffff; padding:15px 0; border-top:2px solid #f5f4f0;padding: 50px 0;">
+        <div class="container-fluid">
+            <div class="text-center mb-5">
+                <p
+                    style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                    What we offer</p>
+                <h2
+                    style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,3rem); font-weight:700; color:#505450; margin-bottom:12px;">
+                    Our Services</h2>
+                <p class="mb-md-3" style="color:#888; font-size:16px; max-width:520px; margin:0 auto;">
+                    Expert Odoo services tailored to
+                    grow your business from migration to full implementation and beyond.</p>
+            </div>
+            <div class="row g-3 g-md-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="overflow-hidden position-relative"
+                        style="background-color:#ffffff; border:1px solid #e8e8e4; border-top:3px solid #6c47ff; border-radius:16px; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin:auto;">
+                            &#128260;
+                        </div>
+                        <h4
+                            style="font-family:'Sora',sans-serif; font-size:18px; font-weight:700; margin:16px 0 8px; color:#0d0d0d; text-align: center;">
+                            Odoo Migration</h4>
+                        <p style="color:#777; font-size:14px; line-height:1.7; margin-bottom:16px; text-align: center;">
+                            Seamlessly migrate
+                            your Odoo database and modules from older versions to the latest. We handle the entire
+                            process &mdash; data, customizations, and configurations.
+                        </p>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -10%; margin-left: 68%; width:120px; height:120px; background-color:rgba(108, 71, 255, 0.275); border-radius:50%;">
+                        </div>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -8%; margin-left: 63%; width:50px; height:50px; background-color:rgba(108, 71, 255, 0.275); border-radius:50%;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="overflow-hidden position-relative"
+                        style="background-color:#ffffff; border:1px solid #e8e8e4; border-top:3px solid #f59e0b; border-radius:16px; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:48px; height:48px; border-radius:12px; font-size:30px; margin: auto;">
+                            &#128295;
+                        </div>
+                        <h4
+                            style="font-family:'Sora',sans-serif; font-size:18px; font-weight:700; margin:16px 0 8px; color:#0d0d0d; text-align: center;">
+                            Odoo Customization</h4>
+                        <p style="color:#777; font-size:14px; line-height:1.7; margin-bottom:16px; text-align: center;">
+                            Modify existing Odoo
+                            modules &mdash; CRM, Sales, Inventory, Accounting &mdash; to fit your operations. Add
+                            new
+                            fields, change workflows, and create custom business rules.
+                        </p>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -10%; margin-left: 68%; width:120px; height:120px; background-color:rgba(245, 158, 11, 0.275); border-radius:50%;">
+                        </div>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -8%; margin-left: 63%; width:50px; height:50px; background-color:rgba(245, 158, 11, 0.275); border-radius:50%;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="overflow-hidden position-relative"
+                        style="background-color:#ffffff; border:1px solid #e8e8e4; border-top:3px solid #10b981; border-radius:16px; padding:1.5rem; height:100%;">
+                        <div
+                            style="width:48px; height:48px; border-radius:12px; font-size:30px; margin:auto;">
+                            &#127760;
+                        </div>
+                        <h4
+                            style="font-family:'Sora',sans-serif; font-size:18px; font-weight:700; margin:16px 0 8px; color:#0d0d0d; text-align: center;">
+                            Web Development in Odoo</h4>
+                        <p style="color:#777; font-size:14px; line-height:1.7; margin-bottom:16px; text-align: center;">
+                            We build powerful,
+                            user-friendly websites fully integrated with your Odoo system &mdash; from landing pages
+                            to
+                            full e-commerce storefronts.
+                        </p>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -3%; margin-left: 68%; width:120px; height:120px; background-color:rgba(16, 185, 129, 0.275); border-radius:50%;">
+                        </div>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-left: 62%; width:50px; height:50px; background-color:rgba(16, 185, 129, 0.275); border-radius:50%;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="mt-sm-0 position-relative overflow-hidden"
+                        style="background-color:#ffffff; border:1px solid #e8e8e4; border-top:3px solid #ef4444; border-radius:16px; padding:1.5rem; height:100%;margin-top: 30px;">
+                        <div
+                            style="width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin:auto;">
+                            &#9881;
+                        </div>
+                        <h4
+                            style="font-family:'Sora',sans-serif; font-size:18px; font-weight:700; margin:16px 0 8px; color:#0d0d0d; text-align: center;">
+                            Odoo Implementation</h4>
+                        <p style="color:#777; font-size:14px; line-height:1.7; margin-bottom:16px; text-align: center;">
+                            End-to-end Odoo
+                            integration with e-commerce platforms, payment gateways, shipping carriers, and more.
+                            Robust
+                            connections for your critical systems.
+                        </p>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -10%; margin-left: 68%; width:120px; height:120px; background-color:rgba(239, 68, 68, 0.275); border-radius:50%;">
+                        </div>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -8%; margin-left: 63%; width:50px; height:50px; background-color:rgba(239, 68, 68, 0.275); border-radius:50%;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="mt-sm-0 overflow-hidden position-relative"
+                        style="background-color:#ffffff; border:1px solid #e8e8e4; border-top:3px solid #3b82f6; border-radius:16px; padding:1.5rem; height:100%;margin-top: 30px;">
+                        <div
+                            style="width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin:auto;">
+                            &#128247;
+                        </div>
+                        <h4
+                            style="font-family:'Sora',sans-serif; font-size:18px; font-weight:700; margin:16px 0 8px; color:#0d0d0d;text-align: center;">
+                            Odoo Support &amp; Maintenance</h4>
+                        <p style="color:#777; font-size:13px; line-height:1.7; margin-bottom:16px;text-align: center;">
+                            Expert technical
+                            assistance, proactive security updates, performance monitoring, and user support to keep
+                            your Odoo system reliable and effective.
+                        </p>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -3%; margin-left: 68%; width:120px; height:120px; background-color:rgba(59, 130, 246, 0.275); border-radius:50%;">
+                        </div>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-left: 62%; width:50px; height:50px; background-color:rgba(59, 130, 246, 0.275); border-radius:50%;">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="mt-sm-0 overflow-hidden position-relative"
+                        style="background-color:#ffffff; border:1px solid #e8e8e4; border-top:3px solid #ec4899; border-radius:16px; padding:1.5rem; height:100%;margin-top: 30px;">
+                        <div
+                            style="width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; margin:auto;">
+                            &#127891;
+                        </div>
+                        <h4
+                            style="font-family:'Sora',sans-serif; font-size:18px; font-weight:700; margin:16px 0 8px; color:#0d0d0d;text-align: center;">
+                            Odoo Training</h4>
+                        <p style="color:#777; font-size:13px; line-height:1.7; margin-bottom:16px;text-align: center;">
+                            Comprehensive
+                            functional and technical Odoo training to help your teams understand, implement, and
+                            effectively use Odoo for business operations.
+                        </p>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-top: -3%; margin-left: 68%; width:120px; height:120px; background-color:rgba(236, 72, 153, 0.275); border-radius:50%;">
+                        </div>
+                        <div class="position-absolute d-none d-lg-block"
+                            style="margin-left: 62%; width:50px; height:50px; background-color:rgba(236, 72, 153, 0.275); border-radius:50%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== APPS FOR YOU SECTION ===== -->
+    <section id="sh_most_demanded_apps"
+        style="background-color:#f0f3fe; padding:20px 0; font-family:'Segoe UI',sans-serif;">
+        <div class="container-fluid px-lg-5 px-3 mt-4">
+            <div class="text-center mb-3">
+                <p
+                    style="font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">
+                    From our catalog</p>
+                <h2
+                    style="font-family:'Sora',sans-serif; font-size:clamp(1.5rem,3vw,3rem); font-weight:700; color:#505450; margin-bottom:12px;">
+                    Apps For You</h2>
+            </div>
+ 
+            <div class="d-flex align-items-center justify-content-end mb-4">
+                <!-- TITLE -->
+                <a href="https://apps.odoo.com/apps/modules/browse?author=NextFlowIT" target="_blank"
+                    style="display:inline-flex; align-items:center; border:1.5px solid #ddd; border-radius:9px; padding:10px 20px; font-size:13px; font-weight:600; color:#1a1a1a; text-decoration:none; background-color:#fff;">
+                    View All Apps
+                    <span style="font-size:11px; color:#5a35d9; margin-left:8px;">
+                        >>
+                    </span>
+                </a>
+            </div>
+ 
+            <!-- APP CARDS -->
+            <div class="row">
+ 
+                <!-- CARD 1 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="h-100" style="background-color:#fff;border-radius:24px;overflow:hidden;
+                                        box-shadow:0 15px 40px rgba(0,0,0,0.06);transition:0.4s;">
+ 
+                        <a href="https://apps.odoo.com/apps/modules/18.0/nf_price_checker_kiosk" target="_blank"
+                            style="text-decoration:none;">
+ 
+                            <!-- IMAGE -->
+                            <div class="d-flex flex-column">
+ 
+                                <!-- IMAGE -->
+                                <img src="releted_apps/price_checker_kiosk.gif"
+                                    class="img-fluid" alt="Barcode App" style="width:100%;
+                                                    height:100%;
+                                                    object-fit:cover;
+                                                    transition:.4s;
+                                                    border-radius: 24px 24px 0 0;">
+ 
+                            </div>
+ 
+                            <!-- CONTENT -->
+                            <div style="padding:20px;">
+                                <h4 style="font-weight:700;color:#1a202c;margin-bottom:15px;">
+                                    Price Checker Kiosk
+                                </h4>
+ 
+                                <p style="color:#718096;margin-bottom:25px;">
+                                    The Price Checker Kiosk module provides a simple and efficient interface to quickly view product information in Odoo. Users can scan or enter product barcodes to instantly see details such as product name, price, stock quantity, and variants. The module supports both light and dark modes, ensuring a comfortable viewing experience in any environment. Display options are customizable, allowing the company logo and relevant product fields to be shown according to your needs.
+                                </p>
+                            </div>
+ 
+                        </a>
+                    </div>
+                </div>
+ 
+                <!-- CARD 2 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="h-100" style="background-color:#fff;border-radius:24px;overflow:hidden;
+                                        box-shadow:0 15px 40px rgba(0,0,0,0.06);transition:0.4s;">
+ 
+                        <a href="https://apps.odoo.com/apps/modules/18.0/nf_pos_dashboard" target="_blank"
+                            style="text-decoration:none;">
+ 
+                            <!-- IMAGE -->
+                            <div class="d-flex flex-column">
+ 
+                                <!-- IMAGE -->
+                                <img src="releted_apps/point_of_sale_dashboard.gif"
+                                    class="img-fluid" alt="Accounting App" style="width:100%;
+                                                    height:100%;
+                                                    object-fit:cover;
+                                                    transition:.4s;
+                                                    border-radius: 24px 24px 0 0;">
+ 
+                            </div>
+ 
+                            <!-- CONTENT -->
+                            <div style="padding:20px;">
+                                <h4 style="font-weight:700;color:#1a202c;margin-bottom:15px;">
+                                    Point of Sale Dashboard
+                                </h4>
+ 
+                                <p style="color:#718096;margin-bottom:25px;">
+                                    The POS (Point of Sale) Dashboard module is a crucial feature designed to provide an overview of sales and operations in real time within a retail or hospitality environment. It integrates with the Odoo POS system, offering a user-friendly interface to track and manage sales data.
+                                </p>
+                            </div>
+ 
+                        </a>
+                    </div>
+                </div>
+ 
+                <!-- CARD 3 -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="h-100" style="background-color:#fff;border-radius:24px;overflow:hidden;
+                                        box-shadow:0 15px 40px rgba(0,0,0,0.06);transition:0.4s;">
+ 
+                        <a href="https://apps.odoo.com/apps/modules/18.0/nf_tailor_management" target="_blank"
+                            style="text-decoration:none;">
+ 
+                            <!-- IMAGE -->
+                            <div class="d-flex flex-column">
+                                <!-- IMAGE -->
+                                <img src="releted_apps/tailor_order_management.gif"
+                                    class="img-fluid" alt="Payment Gateway App" style="width:100%;
+                                                    height:100%;
+                                                    object-fit:cover;
+                                                    transition:.4s;
+                                                    border-radius: 24px 24px 0 0;">
+                            </div>
+ 
+                            <!-- CONTENT -->
+                            <div style="padding:20px;">
+                                <h4 style="font-weight:700;color:#1a202c;margin-bottom:15px;">
+                                    Tailor Order Management
+                                </h4>
+ 
+                                <p style="color:#718096;margin-bottom:25px;">
+                                    The Tailor Management System in Odoo streamlines the entire tailoring process, from designing clothes to order management. It includes dynamic measurements, sale orders, invoicing, and manufacturing orders for efficient production. The system features chatter for communication, fabric selection, and custom design options. With built-in reporting and analytics, tailors can track sales, customer preferences, and workflow seamlessly.
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+
+</html>

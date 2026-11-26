@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Dashboard Kanban View -->
+    <record id="view_analytical_dashboard_kanban" model="ir.ui.view">
+        <field name="name">analytical.dashboard.kanban</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard o_analytical_dashboard" 
+                    create="false" 
+                    edit="false" >
+<!--                    js_class="analytical_dashboard" >-->
+                <field name="project_id"/>
+                <field name="project_name"/>
+                <field name="expenses"/>
+                <field name="real_income"/>
+                <field name="expected_income"/>
+                <field name="real_profit"/>
+                <field name="expected_profit"/>
+                <field name="total_income"/>
+                <field name="total_profit"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary">
+                                        <field name="project_name"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="container o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <button class="btn btn-primary" name="action_view_expenses" type="object">
+                                            <i class="fa fa-credit-card"/> Expenses
+                                        </button>
+                                        <div class="mt8">
+                                            <field name="expenses" widget="monetary"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-success" name="action_view_real_income" type="object">
+                                            <i class="fa fa-money"/> Real Income
+                                        </button>
+                                        <div class="mt8">
+                                            <field name="real_income" widget="monetary"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt16">
+                                    <div class="col-6">
+                                        <button class="btn btn-info" name="action_view_expected_income" type="object">
+                                            <i class="fa fa-shopping-cart"/> Expected
+                                        </button>
+                                        <div class="mt8">
+                                            <field name="expected_income" widget="monetary"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <button class="btn btn-warning" name="action_view_real_profit_details" type="object">
+                                            <i class="fa fa-line-chart"/> Profit
+                                        </button>
+                                        <div class="mt8">
+                                            <field name="real_profit" widget="monetary"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="o_kanban_card_footer">
+                                <div class="o_kanban_card_manage_pane dropdown-menu" role="menu">
+                                    <a role="menuitem" type="object" name="action_view_project" class="dropdown-item">
+                                        View Project Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Dashboard Action -->
+    <record id="action_analytical_dashboard" model="ir.actions.act_window">
+        <field name="name">Analytical Dashboard</field>
+        <field name="res_model">analytical.report</field>
+        <field name="view_mode">kanban,list,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_analytical_report_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Welcome to your Analytical Dashboard!
+            </p>
+            <p>
+                Track your project profitability in real-time with:
+                <ul>
+                    <li><b>Expenses</b> - From vendor bills</li>
+                    <li><b>Real Income</b> - From posted invoices</li>
+                    <li><b>Expected Income</b> - From confirmed quotations</li>
+                    <li><b>Real &amp; Expected Profit</b> - Calculated automatically</li>
+                </ul>
+            </p>
+            <p>
+                Start by creating analytic accounts and linking them to your transactions.
+            </p>
+        </field>
+    </record>
+
+</odoo>

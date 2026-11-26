@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="save_discard_btton.FormStatusIndicator" t-inherit="web.FormStatusIndicator" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_form_button_save')]" position="replace">
+            <button
+                    type="button"
+                    class="o_form_button_save btn btn-primary border-0 me-2"
+                    data-hotkey="s"
+                    t-on-click.stop="save"
+                    data-tooltip="Save manually"
+                    aria-label="Save manually"
+                    t-ref="save">
+                    Save
+                </button>
+        </xpath>
+        <xpath expr="//button[hasclass('o_form_button_cancel')]" position="replace">
+            <button
+                    type="button"
+                    class="o_form_button_cancel btn btn-secondary border-0 me-2"
+                    data-hotkey="j"
+                    t-on-click.stop="discard"
+                    data-tooltip="Discard all changes"
+                    aria-label="Discard all changes">
+                    Discard
+                </button>
+        </xpath>
+        </t>
+</templates>

@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_order_salesman,purchase.order.salesman,purchase.model_purchase_order,group_purchase_hr_salesman,1,0,0,0
+access_purchase_order_manager,purchase.order.manager,purchase.model_purchase_order,group_purchase_hr_manager,1,1,1,0
+access_purchase_order_super_manager,purchase.order.super_manager,purchase.model_purchase_order,group_purchase_hr_super_manager,1,1,1,1
+access_purchase_order_director,purchase.order.director,purchase.model_purchase_order,group_purchase_hr_director,1,1,1,1
+access_hr_employee_salesman,hr.employee.salesman,hr.model_hr_employee,group_purchase_hr_salesman,1,0,0,0
+access_hr_employee_manager,hr.employee.manager,hr.model_hr_employee,group_purchase_hr_manager,1,1,0,0
+access_hr_employee_super_manager,hr.employee.super_manager,hr.model_hr_employee,group_purchase_hr_super_manager,1,1,1,0
+access_hr_employee_director,hr.employee.director,hr.model_hr_employee,group_purchase_hr_director,1,1,1,1
+access_account_move_salesman,account.move.salesman,account.model_account_move,group_purchase_hr_salesman,1,0,0,0
+access_account_move_manager,account.move.manager,account.model_account_move,group_purchase_hr_manager,1,1,1,0
+access_account_move_super_manager,account.move.super_manager,account.model_account_move,group_purchase_hr_super_manager,1,1,1,1
+access_account_move_director,account.move.director,account.model_account_move,group_purchase_hr_director,1,1,1,1
+access_attachment_salesman,ir.attachment salesman,base.model_ir_attachment,purchase_hr_custom.group_purchase_hr_salesman,1,0,0,0

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data  >
+        
+        <!-- Default Service Product for Auto-creation -->
+        <record id="product_default_service" model="product.product">
+            <field name="name">Default Purchase Service</field>
+            <field name="type">service</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="sale_ok" eval="False"/>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">0.0</field>
+            <field name="description">Auto-generated service product for purchase orders</field>
+        </record>
+
+        <record id="partner_default_vendor" model="res.partner">
+    <field name="name">Default Vendor</field>
+    <field name="supplier_rank">1</field>
+    <field name="company_type">company</field>
+</record>
+
+
+    </data>
+</odoo>

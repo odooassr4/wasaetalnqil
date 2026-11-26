@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="sh_external_layout_standard"> 
+            <link rel="stylesheet" href="sh_electronic_invoice_qr_saudi_invoice/static/src/css/style.css"/>
+       
+            <div class="header" style="font-size: 12px; margin-bottom:-50px; ">
+                <div class="row" style="border:1px solid #777777;" >
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 pt-1 pb-1 text-left">
+                        <span t-if = "company.name">
+                            <b><span t-esc="company.name"/></b><br/>
+                        </span>
+
+                        <span t-if = "company.street">
+                            <span t-esc="company.street"/><br/>
+                        </span>
+
+                        <span t-if = "company.street2">
+                            <span t-esc="company.street2"/><br/>
+                        </span>
+
+                        <span t-if = "company.city or company.zip" >
+                            <span t-esc="company.city"/>
+                            <span t-esc="company.zip"/><br/>
+                        </span>
+
+                        <span t-if = "company.country_id">
+                            <span t-esc="company.country_id.name"/>
+                        </span>
+
+                    </div>
+
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center d-flex justify-content-center align-items-center pt-1">
+                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo" style="width: 80%;max-width: 80%;" />
+                    </div>
+
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 pt-1 pb-1" style = "text-align:right;">
+                        <span t-if = "company.sh_name">
+                            <b><span t-esc="company.sh_name"/></b><br/>
+                        </span>
+
+                        <span t-if = "company.sh_street">
+                            <span t-esc="company.sh_street"/><br/>
+                        </span>
+
+                        <span t-if = "company.sh_street2">
+                            <span t-esc="company.sh_street2"/><br/>
+                        </span>
+
+                        <span t-if = "company.sh_city or company.sh_zip" >
+                            <span t-esc="company.sh_city"/>
+                            <span t-esc="company.sh_zip"/><br/>
+                        </span>
+
+                        <span t-if = "company.sh_country_id">
+                            <span t-esc="company.sh_country_id"/>
+                        </span>
+                    </div>
+                </div>
+
+                <div class = "row">
+                    <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6" style="border:1px solid #777777; border-top:0px;">
+                        <table class="table border-top-0" style="margin-bottom: 0px;">
+                            <tr>
+                                <td style="border-top: 0px;padding: 1px 8px;  ">CR No.:</td>
+                                <td style="border-top: 0px;padding: 1px 8px;"><span t-if = "company.company_registry" t-esc="company.company_registry" /></td>
+                                <td style="border-top: 0px;padding: 1px 2px; text-align:right;font-family:'DroidArabicKufiBold'">السجل التجاري</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6" style="border:1px solid #777777; border-left:0px; border-top:0px;">
+                        <table class="table border-top-0" style="margin-bottom: 0px;">
+                            <tr>
+                                <td style="border-top: 0px;padding: 1px 8px;">VAT No.:</td>
+                                <td style="border-top: 0px;padding: 1px 8px;"><span t-if = "company.vat" t-esc="company.vat" /></td>
+                                <td style="border-top: 0px;padding: 1px 2px; text-align:right;font-family:'DroidArabicKufiBold'"> الرقم الضريبي  </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div t-attf-class="article o_report_layout_standard o_company_#{company.id}_layout"  t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id" t-att-data-oe-lang="o and o.env.context.get('lang')">
+                <t t-raw="0"/>
+            </div>
+
+             <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">
+            <div class="text-center" style="border-top: 1px solid black;">
+                <ul class="list-inline mb4">
+                    <div t-field="company.report_footer"/>
+                </ul>
+
+                <div t-if="report_type == 'pdf'" class="text-muted">
+                    Page: <span class="page"/> / <span class="topage"/>
+                </div>
+            </div>
+        </div>
+<!--            <div t-attf-class="footer o_standard_footer o_company_#{company.id}_layout">-->
+<!--                <div class="text-center" style="border: 1px solid #777777; margin:0px -15px; margin-bottom:20px !important;">-->
+<!--                    <ul class="list-inline" style="margin-bottom: 0px;">-->
+<!--                        <li t-if="company.phone" class="list-inline-item d-inline"><span class="o_force_ltr" t-field="company.phone"/></li>-->
+<!--                        <li t-if="company.email" class="list-inline-item d-inline"><span t-field="company.email"/></li>-->
+<!--                        <li t-if="company.website" class="list-inline-item d-inline"><span t-field="company.website"/></li>-->
+<!--                        <li t-if="company.vat" class="list-inline-item d-inline"><t t-esc="'Tax ID'"/>: <span t-field="company.vat"/></li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!--            </div>-->
+        </template>
+
+        <template id="sh_external_layout">
+            <t t-if="not o" t-set="o" t-value="doc"/>
+
+            <t t-if="not company">
+                <!-- Multicompany -->
+                <t t-if="company_id">
+                    <t t-set="company" t-value="company_id"/>
+                </t>
+                <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
+                    <t t-set="company" t-value="o.company_id.sudo()"/>
+                </t>
+                <t t-else="else">
+                    <t t-set="company" t-value="res_company"/>
+                </t>
+            </t>
+            <t t-call="sh_electronic_invoice_qr_saudi_invoice.sh_external_layout_standard">
+            <t t-raw="0"/></t>
+        </template>
+
+        <template id="report_simplified_invoice_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="sh_electronic_invoice_qr_saudi_invoice.sh_simplified_invoice_report_doc" t-lang="o.partner_id.lang" />
+                </t>
+            </t>
+        </template>
+
+
+
+            <template id="stock_delivery_note">
+
+            <table style="border:1pt solid grey;width:100%;color:black;margin-top:5px; color:black;"
+                   class="table table-bordered table-sm stub_lines">
+                <thead>
+                    <tr class="text-center">
+                        <td colspan="3">
+                            <strong style="font-family:'DroidArabicKufiBold'">
+                                أقر بأننى استلمت البضاعة الموضحة كميتها كاملة وبحالة جيدة
+                            </strong>
+                            <br></br>
+                            <strong>
+                                I acknowledge that I have received the goods in full quantity and in good
+                                condition
+                            </strong>
+                        </td>
+                    </tr>
+                    <tr class="text-center">
+                        <td style="font-weight: bold;border-right:1pt solid grey;text-align:left;padding:3pt">
+                            <strong>
+                                Name
+                            </strong>
+                            <br></br>
+                            <strong>
+                                ID No.
+                            </strong>
+                            <br></br>
+                            <strong>
+                                Signature
+                            </strong>
+                            <br></br>
+                            <strong>
+                                Date
+                            </strong>
+                            <br></br>
+                            <strong>
+                                Stamp
+                            </strong>
+                        </td>
+                        <td style="border-right:1pt solid grey;text-align:center;padding:3pt"
+                            class="text-center">
+                            <strong>
+                                ................................................................
+                            </strong>
+                            <br></br>
+                            <strong>
+                                ................................................................
+                            </strong>
+                            <br></br>
+                            <strong>
+                                ................................................................
+                            </strong>
+                            <br></br>
+                            <strong>
+                                ................................................................
+                            </strong>
+                            <br></br>
+                            <strong>
+                                ................................................................
+                            </strong>
+                        </td>
+                        <td class="text-end arabic"
+                            style="border-right:1pt solid grey;text-align:right;padding:3pt">
+                            <strong style="font-family:'DroidArabicKufiBold'">
+                                اسم المستلم
+                            </strong>
+                            <br></br>
+                            <strong style="font-family:'DroidArabicKufiBold'">
+                                رقم الهوية
+                            </strong>
+                            <br></br>
+                            <strong style="font-family:'DroidArabicKufiBold'">
+                                التوقيع
+                            </strong>
+                            <br></br>
+                            <strong style="font-family:'DroidArabicKufiBold'">
+                                التاريخ
+                            </strong>
+                            <br></br>
+                            <strong style="font-family:'DroidArabicKufiBold'" >
+                                الختم
+                            </strong>
+                        </td>
+                    </tr>
+                </thead>
+            </table>
+
+        </template>
+
+<template id="partner_info">
+      <div class="row mt-2">
+                <div t-if="o.partner_id.company_type == 'company'" class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 pl-0 pr-2">
+                    <table class="table table-bordered" style="font-size: 10px;">
+                        <t t-if="o.move_type == 'in_invoice' or o.move_type == 'in_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Supplier</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">المورد
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="o.move_type == 'out_invoice' or o.move_type == 'out_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Customer</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">العميل
+                                </td>
+                            </tr>
+                        </t>
+
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Vat No</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                          <t t-if="o.partner_id.vat">
+                                    <t t-esc="o.partner_id.vat"/>
+                                  </t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">الرقم الضريبي
+                            </td>
+                        </tr>
+
+
+
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">CR No</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                 <t t-if="o.partner_id.company_registry">
+                                    <t t-esc="o.partner_id.company_registry"/>
+                                </t>
+
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">رقم السجل
+                            </td>
+                        </tr>
+                         <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">National Unified No</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                 <t t-if="o.partner_id.CR_Number2">
+                                    <t t-esc="o.partner_id.CR_Number2"/>
+                                </t>
+
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">  رقم السجل الموحد
+                            </td>
+                        </tr>
+
+
+
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Contact Phone</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                       <t t-if="o.partner_id.phone">
+                                    <t t-esc="o.partner_id.phone"/>
+                                 </t>
+
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">رقم التليفون
+                            </td>
+                        </tr>
+
+
+
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Mobile No</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                   <t t-if="o.partner_id.mobile">
+                                    <t t-esc="o.partner_id.mobile"/>
+                                   </t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">رقم الجوال
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </div>
+
+                <div t-if="o.partner_id.company_type == 'company'" class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 pl-2 pr-0">
+                    <table class="table table-bordered" style="font-size: 10px;">
+                        <t t-if="o.move_type == 'in_invoice' or o.move_type == 'in_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Supplier</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">المورد
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="o.move_type == 'out_invoice' or o.move_type == 'out_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Customer</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">العميل
+                                </td>
+                            </tr>
+                        </t>
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Name</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                <t t-if="o.partner_id.name">
+                                    <t t-esc="o.partner_id.name"/>
+                                </t>
+                                 <t t-if="o.partner_id.name_ar and o.partner_id.name_ar !=o.partner_id.name  ">
+                                    <t t-esc="'-'+ o.partner_id.name_ar"/>
+                                </t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">الاسم
+                            </td>
+                        </tr>
+
+              <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Address</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+
+     <t t-if="o.partner_id.l10n_sa_edi_building_number">
+    <t t-esc="o.partner_id.l10n_sa_edi_building_number" />
+</t>
+    <t t-if="o.partner_id.street">
+    <t t-esc="', ' + o.partner_id.street" />
+</t>
+<t t-if="o.partner_id.street2">
+    <t t-esc="', ' + o.partner_id.street2" />
+</t>
+<t t-if="o.partner_id.city">
+    <t t-esc="', ' + o.partner_id.city" />
+</t>
+     <t t-if="o.partner_id.zip">
+    <t t-esc="', ' + o.partner_id.zip" />
+  </t>
+<t t-if="o.partner_id.state_id">
+    <t t-esc="', ' + o.partner_id.state_id.name" />
+</t>
+
+<t t-if="o.partner_id.country_id">
+    <t t-esc="', ' + o.partner_id.country_id.name" />
+</t>
+
+          </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">عنوان الشركة
+                            </td>
+                        </tr>
+
+
+                         <tr>
+                           <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Delivery</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                <t t-if="o.partner_shipping_id">
+                                    <t t-esc="o.partner_shipping_id.name"/><br/>
+                                    <t t-esc="o.partner_shipping_id.name_ar"/>
+                                    <t t-esc="o.partner_shipping_id.ref"/>
+                                </t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">التوصيل
+                            </td>
+
+                        </tr>
+
+
+
+
+<!--                        <tr>-->
+<!--                            <th scope="row" style="text-align: left;padding: 2px 8px;border:1px solid #777777;">City</th>-->
+<!--                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">-->
+<!--                                      <t t-if="o.partner_id.city">-->
+<!--                                    <t t-esc="o.partner_id.city"/>-->
+<!--                                     </t>-->
+<!--                                <t t-if="o.partner_id.zip">-->
+<!--                                        - -->
+<!--                                           <t t-esc="o.partner_id.zip"/>-->
+<!--                                 </t>-->
+<!--                            </td>-->
+<!--                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;">المدينة-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+
+                          <t t-if="o.move_type != 'out_refund'">
+                                   <tr>
+
+
+
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Delivery Address</th>
+                            <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0;">
+                                    <t t-if="o.partner_shipping_id.l10n_sa_edi_building_number">
+    <t t-esc="o.partner_shipping_id.l10n_sa_edi_building_number" />
+</t>
+<t t-if="o.partner_shipping_id.street">
+    <t t-esc="', ' + o.partner_shipping_id.street" />
+</t>
+<t t-if="o.partner_shipping_id.street2">
+    <t t-esc="', ' + o.partner_shipping_id.street2" />
+</t>
+<t t-if="o.partner_shipping_id.city">
+    <t t-esc="', ' + o.partner_shipping_id.city" />
+</t>
+<t t-if="o.partner_shipping_id.zip">
+    <t t-esc="', ' + o.partner_shipping_id.zip" />
+</t>
+<t t-if="o.partner_shipping_id.state_id">
+    <t t-esc="', ' + o.partner_shipping_id.state_id.name" />
+</t>
+<t t-if="o.partner_shipping_id.country_id">
+    <t t-esc="', ' + o.partner_shipping_id.country_id.name" />
+</t>
+<t t-if="o.partner_shipping_id.mobile">
+    <t t-esc="',Mobile No:- ' + o.partner_shipping_id.mobile" />
+</t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">عنوان التوصيل
+                            </td>
+                        </tr>
+<!--                        <tr>-->
+<!--                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Country</th>-->
+<!--                            <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0;">-->
+<!--                                    <t t-if="o.partner_id.country_id.name">-->
+<!--                                    <t t-esc="o.partner_id.country_id.name"/>-->
+<!--                                   </t>-->
+<!--                            </td>-->
+<!--                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;">الدولة-->
+<!--                            </td>-->
+<!--                        </tr>-->
+                          </t>
+
+                    </table>
+                </div>
+            </div>
+
+        </template>
+
+<template id="simple_partner_info">
+      <div class="row mt-2">
+                <div t-if="o.partner_id.company_type == 'person'" class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 pl-0 pr-2">
+                    <table class="table table-bordered" style="font-size: 10px;">
+                        <t t-if="o.move_type == 'in_invoice' or o.move_type == 'in_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Supplier</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">المورد
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="o.move_type == 'out_invoice' or o.move_type == 'out_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Customer</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">العميل
+                                </td>
+                            </tr>
+                        </t>
+
+
+                           <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Vat No</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+<!--                          <t t-if="o.partner_id.vat">-->
+<!--                                    <t t-esc="o.partner_id.vat"/>-->
+<!--                                  </t>-->
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">الرقم الضريبي
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">CR No</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                 <t t-if="o.partner_id.company_registry">
+                                    <t t-esc="o.partner_id.company_registry"/>
+                                </t>
+
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">رقم السجل
+                            </td>
+                        </tr>
+
+
+
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Contact Phone</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                       <t t-if="o.partner_id.phone">
+                                    <t t-esc="o.partner_id.phone"/>
+                                 </t>
+
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">رقم التليفون
+                            </td>
+                        </tr>
+
+
+
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Mobile No</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                   <t t-if="o.partner_id.mobile">
+                                    <t t-esc="o.partner_id.mobile"/>
+                                   </t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">رقم الجوال
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </div>
+
+                <div t-if="o.partner_id.company_type == 'person'" class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 pl-2 pr-0">
+                    <table class="table table-bordered" style="font-size: 10px;">
+                        <t t-if="o.move_type == 'in_invoice' or o.move_type == 'in_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Supplier</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">المورد
+                                </td>
+                            </tr>
+                        </t>
+                        <t t-if="o.move_type == 'out_invoice' or o.move_type == 'out_refund'">
+                            <tr style="background:#DEDEDE;padding:1px">
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;border-right:0">Customer</th>
+                                <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0; border-right:0">
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">العميل
+                                </td>
+                            </tr>
+                        </t>
+                        <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Name</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                <t t-if="o.partner_id.name">
+                                    <t t-esc="o.partner_id.name"/>
+                                </t>
+                                 <t t-if="o.partner_id.name_ar and o.partner_id.name_ar !=o.partner_id.name  ">
+                                    <t t-esc="'-'+ o.partner_id.name_ar"/>
+                                </t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">الاسم
+                            </td>
+                        </tr>
+                         <tr>
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Address</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+
+     <t t-if="o.partner_id.l10n_sa_edi_building_number">
+    <t t-esc="o.partner_id.l10n_sa_edi_building_number" />
+</t>
+    <t t-if="o.partner_id.street">
+    <t t-esc="', ' + o.partner_id.street" />
+</t>
+<t t-if="o.partner_id.street2">
+    <t t-esc="', ' + o.partner_id.street2" />
+</t>
+<t t-if="o.partner_id.city">
+    <t t-esc="', ' + o.partner_id.city" />
+</t>
+     <t t-if="o.partner_id.zip">
+    <t t-esc="', ' + o.partner_id.zip" />
+  </t>
+<t t-if="o.partner_id.state_id">
+    <t t-esc="', ' + o.partner_id.state_id.name" />
+</t>
+
+<t t-if="o.partner_id.country_id">
+    <t t-esc="', ' + o.partner_id.country_id.name" />
+</t>
+
+          </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">عنوان الشركة
+                            </td>
+                        </tr>
+
+
+
+
+
+                         <tr>
+                           <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Delivery</th>
+                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                <t t-if="o.partner_shipping_id">
+                                    <t t-esc="o.partner_shipping_id.name"/><br/>
+                                    <t t-esc="o.partner_shipping_id.name_ar"/>
+                                    <t t-esc="o.partner_shipping_id.ref"/>
+                                </t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px;border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">التوصيل
+                            </td>
+
+                        </tr>
+
+
+
+
+<!--                        <tr>-->
+<!--                            <th scope="row" style="text-align: left;padding: 2px 8px;border:1px solid #777777;">City</th>-->
+<!--                            <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">-->
+<!--                                      <t t-if="o.partner_id.city">-->
+<!--                                    <t t-esc="o.partner_id.city"/>-->
+<!--                                     </t>-->
+<!--                                <t t-if="o.partner_id.zip">-->
+<!--                                        - -->
+<!--                                           <t t-esc="o.partner_id.zip"/>-->
+<!--                                 </t>-->
+<!--                            </td>-->
+<!--                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;">المدينة-->
+<!--                            </td>-->
+<!--                        </tr>-->
+
+
+                          <t t-if="o.move_type != 'out_refund'">
+                                   <tr>
+
+
+
+                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Delivery Address</th>
+                            <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0;">
+                                    <t t-if="o.partner_shipping_id.l10n_sa_edi_building_number">
+    <t t-esc="o.partner_shipping_id.l10n_sa_edi_building_number" />
+</t>
+<t t-if="o.partner_shipping_id.street">
+    <t t-esc="', ' + o.partner_shipping_id.street" />
+</t>
+<t t-if="o.partner_shipping_id.street2">
+    <t t-esc="', ' + o.partner_shipping_id.street2" />
+</t>
+<t t-if="o.partner_shipping_id.city">
+    <t t-esc="', ' + o.partner_shipping_id.city" />
+</t>
+<t t-if="o.partner_shipping_id.zip">
+    <t t-esc="', ' + o.partner_shipping_id.zip" />
+</t>
+<t t-if="o.partner_shipping_id.state_id">
+    <t t-esc="', ' + o.partner_shipping_id.state_id.name" />
+</t>
+<t t-if="o.partner_shipping_id.country_id">
+    <t t-esc="', ' + o.partner_shipping_id.country_id.name" />
+</t>
+<t t-if="o.partner_shipping_id.mobile">
+    <t t-esc="',Mobile No:- ' + o.partner_shipping_id.mobile" />
+</t>
+                            </td>
+                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold'">عنوان التوصيل
+                            </td>
+                        </tr>
+<!--                        <tr>-->
+<!--                            <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Country</th>-->
+<!--                            <td style="text-align: center;padding: 2px 8px;border:1px solid #777777; border-left:0;">-->
+<!--                                    <t t-if="o.partner_id.country_id.name">-->
+<!--                                    <t t-esc="o.partner_id.country_id.name"/>-->
+<!--                                   </t>-->
+<!--                            </td>-->
+<!--                            <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;">الدولة-->
+<!--                            </td>-->
+<!--                        </tr>-->
+                          </t>
+
+                    </table>
+                </div>
+            </div>
+
+        </template>
+
+    </data>
+</odoo>    

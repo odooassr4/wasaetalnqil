@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Tree View -->
+    <record id="view_analytical_report_list" model="ir.ui.view">
+        <field name="name">analytical.report.list</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <list string="Analytical Report"
+                  create="false" 
+                  edit="false" 
+                  delete="false"
+                decoration-success="real_profit &gt; 0"
+                decoration-danger="real_profit &lt; 0">
+                <field name="project_name" string="Project"/>
+                <field name="expenses" sum="Total Expenses" widget="monetary"/>
+                <field name="real_income" sum="Total Real Income" widget="monetary"/>
+                <field name="expected_income" sum="Total Expected Income" widget="monetary"/>
+                <field name="total_income" sum="Total Income" widget="monetary"/>
+                <field name="real_profit" sum="Total Real Profit" widget="monetary"/>
+                <field name="expected_profit" sum="Total Expected Profit" widget="monetary"/>
+                <field name="total_profit" sum="Total Profit" widget="monetary"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_analytical_report_form" model="ir.ui.view">
+        <field name="name">analytical.report.form</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <form string="Analytical Report" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_view_project" 
+                            string="View Project" 
+                            type="object" 
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_expenses" 
+                                type="object" 
+                                class="oe_stat_button" 
+                                icon="fa-credit-card">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="expenses" widget="monetary"/>
+                                </span>
+                                <span class="o_stat_text">Expenses</span>
+                            </div>
+                        </button>
+                        <button name="action_view_real_income" 
+                                type="object" 
+                                class="oe_stat_button" 
+                                icon="fa-money">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="real_income" widget="monetary"/>
+                                </span>
+                                <span class="o_stat_text">Real Income</span>
+                            </div>
+                        </button>
+                        <button name="action_view_expected_income" 
+                                type="object" 
+                                class="oe_stat_button" 
+                                icon="fa-shopping-cart">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="expected_income" widget="monetary"/>
+                                </span>
+                                <span class="o_stat_text">Expected Income</span>
+                            </div>
+                        </button>
+                        <button name="action_view_real_profit_details" 
+                                type="object" 
+                                class="oe_stat_button" 
+                                icon="fa-line-chart">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="real_profit" widget="monetary"/>
+                                </span>
+                                <span class="o_stat_text">Real Profit</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <group>
+                        <group string="Project Information">
+                            <field name="project_id" readonly="1"/>
+                            <field name="project_name" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                        <group string="Financial Metrics">
+                            <field name="expenses" widget="monetary" readonly="1"/>
+                            <field name="real_income" widget="monetary" readonly="1"/>
+                            <field name="expected_income" widget="monetary" readonly="1"/>
+                            <field name="total_income" widget="monetary" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+    <group string="Profitability">
+
+        <!-- Real Profit (Positive) -->
+        <field name="real_profit"
+               widget="monetary"
+               readonly="1"
+               class="text-success"
+               invisible="real_profit &lt;= 0"/>
+
+        <!-- Real Profit (Negative) -->
+        <field name="real_profit"
+               widget="monetary"
+               readonly="1"
+               class="text-danger"
+               invisible="real_profit &gt;= 0"/>
+
+        <!-- Expected Profit -->
+        <field name="expected_profit"
+               widget="monetary"
+               readonly="1"/>
+
+        <!-- Total Profit -->
+        <field name="total_profit"
+               widget="monetary"
+               readonly="1"/>
+
+    </group>
+</group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_analytical_report_pivot" model="ir.ui.view">
+        <field name="name">analytical.report.pivot</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Analytical Report Pivot" 
+                   display_quantity="true" 
+                   sample="1">
+                <field name="project_name" type="row"/>
+                <field name="expenses" type="measure"/>
+                <field name="real_income" type="measure"/>
+                <field name="expected_income" type="measure"/>
+                <field name="total_income" type="measure"/>
+                <field name="real_profit" type="measure"/>
+                <field name="expected_profit" type="measure"/>
+                <field name="total_profit" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View - Bar Chart -->
+    <record id="view_analytical_report_graph_bar" model="ir.ui.view">
+        <field name="name">analytical.report.graph.bar</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <graph string="Analytical Report" 
+                   type="bar" 
+                   stacked="False" 
+                   sample="1">
+                <field name="project_name"/>
+                <field name="expenses" type="measure"/>
+                <field name="real_income" type="measure"/>
+                <field name="expected_income" type="measure"/>
+                <field name="real_profit" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graph View - Pie Chart -->
+    <record id="view_analytical_report_graph_pie" model="ir.ui.view">
+        <field name="name">analytical.report.graph.pie</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <graph string="Profit Distribution" 
+                   type="pie" 
+                   sample="1">
+                <field name="project_name"/>
+                <field name="real_profit" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_analytical_report_search" model="ir.ui.view">
+        <field name="name">analytical.report.search</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <search string="Analytical Report">
+                <field name="project_name" string="Project" filter_domain="[('project_name', 'ilike', self)]"/>
+                <field name="project_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                
+                <filter string="Profitable" name="profitable" 
+                        domain="[('real_profit', '&gt;', 0)]"/>
+                <filter string="Loss Making" name="loss_making" 
+                        domain="[('real_profit', '&lt;', 0)]"/>
+                <filter string="Break Even" name="break_even" 
+                        domain="[('real_profit', '=', 0)]"/>
+                
+                <separator/>
+                <filter string="Has Expenses" name="has_expenses" 
+                        domain="[('expenses', '&gt;', 0)]"/>
+                <filter string="Has Real Income" name="has_real_income" 
+                        domain="[('real_income', '&gt;', 0)]"/>
+                <filter string="Has Expected Income" name="has_expected_income" 
+                        domain="[('expected_income', '&gt;', 0)]"/>
+                
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="company" 
+                            context="{'group_by': 'company_id'}" 
+                            groups="base.group_multi_company"/>
+                    <filter string="Currency" name="currency" 
+                            context="{'group_by': 'currency_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_analytical_report" model="ir.actions.act_window">
+        <field name="name">Analytical Reports</field>
+        <field name="res_model">analytical.report</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="search_view_id" ref="view_analytical_report_search"/>
+        <field name="context">{
+            'search_default_profitable': 1,
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No analytical data found!
+            </p>
+            <p>
+                Analytical reports will appear here once you have:
+                <ul>
+                    <li>Created analytic accounts (projects)</li>
+                    <li>Posted vendor bills with analytic distribution</li>
+                    <li>Posted customer invoices with analytic distribution</li>
+                    <li>Created confirmed sale orders with analytic distribution</li>
+                </ul>
+            </p>
+        </field>
+    </record>
+
+    <!-- Extended Analytic Account Form View -->
+    <record id="view_account_analytic_account_form_inherit" model="ir.ui.view">
+        <field name="name">account.analytic.account.form.inherit</field>
+        <field name="model">account.analytic.account</field>
+        <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_analytical_report" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-bar-chart">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Analytical</span>
+                        <span class="o_stat_text">Report</span>
+                    </div>
+                </button>
+            </xpath>
+            
+            <xpath expr="//group[@name='main']" position="after">
+                <group string="Financial Overview" name="financial_overview">
+                    <group>
+                        <field name="expenses_total" widget="monetary"/>
+                        <field name="real_income_total" widget="monetary"/>
+                        <field name="expected_income_total" widget="monetary"/>
+                    </group>
+                    <group>
+                        <field name="real_profit_total" widget="monetary"/>
+                        <field name="expected_profit_total" widget="monetary"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

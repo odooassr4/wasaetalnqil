@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Odoo 18 view inheritance notes:
+          - attrs="" is deprecated; use invisible="condition" directly.
+          - oe_button_box div is still the standard smart-button container.
+          - web_ribbon uses bg_color="text-bg-*" classes (Bootstrap 5).
+    -->
+    <record id="view_project_form_remote_sync" model="ir.ui.view">
+        <field name="name">project.project.form.remote_sync</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+
+            <!-- ── Smart button ──────────────────────────────────────────── -->
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_send_to_remote"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-cloud-upload"
+                        title="Send to Remote Server">
+                    <field name="sync_status" widget="badge"
+                           decoration-success="sync_status == 'synced'"
+                           decoration-warning="sync_status == 'not_synced'"
+                           decoration-danger="sync_status == 'error'"/>
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Remote Sync</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <!-- ── Remote Sync notebook tab ──────────────────────────────── -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Remote Sync" name="page_remote_sync">
+                    <group>
+                        <group string="Sync Status">
+                            <field name="sync_status"   readonly="1"/>
+                            <field name="remote_sync_id" readonly="1"/>
+                            <field name="last_sync_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <div>
+                        <button name="action_send_to_remote"
+                                type="object"
+                                string="Send to Remote Server"
+                                class="btn btn-primary"
+                                icon="fa-cloud-upload"/>
+                    </div>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

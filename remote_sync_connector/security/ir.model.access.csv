@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_remote_sync_config_admin,remote.sync.config (admin),model_remote_sync_config,base.group_system,1,1,1,1
+access_remote_sync_log_user,remote.sync.log (user read-only),model_remote_sync_log,base.group_user,1,0,0,0
+access_remote_sync_log_admin,remote.sync.log (admin full),model_remote_sync_log,base.group_system,1,1,1,1
+access_remote_sync_service_user,remote.sync.service (user),model_remote_sync_service,base.group_user,1,1,1,1
+access_remote_sync_service_admin,remote.sync.service (admin),model_remote_sync_service,base.group_system,1,1,1,1

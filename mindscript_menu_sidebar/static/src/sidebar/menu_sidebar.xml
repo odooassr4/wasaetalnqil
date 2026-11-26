@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="mindscript_menu_sidebar.Sidebar">
+        <aside t-if="isVisible" class="o_mindscript_sidebar">
+            <!-- Home + app name: click to go back to the home dashboard -->
+            <div class="o_mindscript_sidebar_header" t-on-click="goHome"
+                 title="Back to home dashboard">
+                <span class="o_mindscript_home_icon"><i class="fa fa-home"/></span>
+                <span class="o_mindscript_sidebar_app text-truncate" t-esc="state.appName"/>
+            </div>
+
+            <div t-if="state.sections.length > 1" class="o_mindscript_sidebar_search">
+                <i class="fa fa-search"/>
+                <input type="text" placeholder="Filter menus…" t-model="state.query"/>
+            </div>
+
+            <nav class="o_mindscript_sidebar_items">
+                <t t-foreach="displayedSections" t-as="item" t-key="item.id">
+                    <t t-call="mindscript_menu_sidebar.Item">
+                        <t t-set="depth" t-value="0"/>
+                    </t>
+                </t>
+                <div t-if="!displayedSections.length" class="o_mindscript_sidebar_empty">
+                    No menu matches
+                </div>
+            </nav>
+        </aside>
+    </t>
+
+    <!-- recursive menu item -->
+    <t t-name="mindscript_menu_sidebar.Item">
+        <div class="o_mindscript_item" t-att-data-menu-id="item.id">
+            <div class="o_mindscript_row"
+                 t-att-class="{ o_mindscript_active: state.activeId === item.id, o_mindscript_root: depth === 0 }"
+                 t-attf-style="--mindscript-depth: {{depth}};"
+                 t-att-data-mindscript-color="colorOf(item)"
+                 t-on-click="() => this.onItemClick(item)">
+                <!-- top-level: colored initial badge · children: colored dot -->
+                <span t-if="depth === 0" class="o_mindscript_badge" t-esc="initialOf(item)"/>
+                <span t-else="" class="o_mindscript_dot"/>
+                <span class="o_mindscript_label text-truncate" t-esc="item.name"/>
+                <button t-if="item.childrenTree and item.childrenTree.length"
+                        class="o_mindscript_chevron"
+                        t-att-class="{ o_mindscript_rotated: isOpen(item) }"
+                        t-on-click.stop="() => this.toggleOpen(item)">
+                    <i class="fa fa-chevron-right"/>
+                </button>
+            </div>
+            <!-- animated accordion (grid-rows 0fr -> 1fr) -->
+            <div t-if="item.childrenTree and item.childrenTree.length"
+                 class="o_mindscript_children"
+                 t-att-class="{ o_mindscript_open: isOpen(item) }">
+                <div>
+                    <t t-foreach="item.childrenTree" t-as="child" t-key="child.id">
+                        <t t-call="mindscript_menu_sidebar.Item">
+                            <t t-set="item" t-value="child"/>
+                            <t t-set="depth" t-value="depth + 1"/>
+                        </t>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

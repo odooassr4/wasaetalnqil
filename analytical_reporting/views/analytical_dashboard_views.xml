@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard View -->
+    <record id="view_analytical_dashboard_kanban" model="ir.ui.view">
+    <field name="name">analytical.dashboard.kanban</field>
+    <field name="model">analytical.report</field>
+    <field name="arch" type="xml">
+        <kanban class="o_kanban_dashboard" create="false">
+            <field name="analytic_account_id"/>
+            <field name="expenses"/>
+            <field name="real_income"/>
+            <field name="expected_income"/>
+            <field name="real_profit"/>
+            <field name="expected_profit"/>
+            <field name="currency_id"/>
+
+            <templates>
+                <t t-name="kanban-box">
+                    <div class="o_kanban_record">
+                        <strong><field name="analytic_account_id" /></strong>
+
+                        <div class="text-danger">
+                            Expenses:
+                            <field name="expenses" widget="monetary"/>
+                        </div>
+
+                        <div class="text-success">
+                            Real Income:
+                            <field name="real_income" widget="monetary"/>
+                        </div>
+
+                        <div class="text-info">
+                            Expected Income:
+                            <field name="expected_income" widget="monetary"/>
+                        </div>
+
+                        <div class="fw-bold">
+                            Real Profit:
+                            <field name="real_profit" widget="monetary"/>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+<!--    <record id="view_analytical_dashboard" model="ir.ui.view">-->
+<!--        <field name="name">analytical.dashboard</field>-->
+<!--        <field name="model">analytical.report</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <dashboard string="Analytical Dashboard">-->
+<!--                <view type="graph" ref="view_analytical_report_graph"/>-->
+<!--                <view type="pivot" ref="view_analytical_report_pivot"/>-->
+<!--                <group>-->
+<!--                    <aggregate name="total_expenses" field="expenses" group_operator="sum"-->
+<!--                               help="Total expenses from vendor bills"-->
+<!--                               widget="monetary" clickable="1"/>-->
+<!--                    <aggregate name="total_real_income" field="real_income" group_operator="sum"-->
+<!--                               help="Total real income from posted invoices"-->
+<!--                               widget="monetary" clickable="1"/>-->
+<!--                    <aggregate name="total_expected_income" field="expected_income" group_operator="sum"-->
+<!--                               help="Total expected income from quotations"-->
+<!--                               widget="monetary" clickable="1"/>-->
+<!--                    <aggregate name="total_real_profit" field="real_profit" group_operator="sum"-->
+<!--                               help="Total real profit (Real Income - Expenses)"-->
+<!--                               widget="monetary" clickable="1"/>-->
+<!--                    <aggregate name="total_expected_profit" field="expected_profit" group_operator="sum"-->
+<!--                               help="Total expected profit (Expected Income - Expenses)"-->
+<!--                               widget="monetary" clickable="1"/>-->
+<!--                </group>-->
+<!--            </dashboard>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <!-- Dashboard Action -->
+    <record id="action_analytical_dashboard" model="ir.actions.act_window">
+    <field name="name">Analytical Dashboard</field>
+    <field name="res_model">analytical.report</field>
+    <field name="view_mode">pivot,kanban,graph</field>
+    <field name="view_id" ref="view_analytical_dashboard_kanban"/>
+</record>
+<!--    <record id="action_analytical_dashboard" model="ir.actions.act_window">-->
+<!--        <field name="name">Analytical Dashboard</field>-->
+<!--        <field name="res_model">analytical.report</field>-->
+<!--        <field name="view_mode">dashboard,graph,pivot,list,form</field>-->
+<!--        <field name="view_id" ref="view_analytical_dashboard_kanban"/>-->
+<!--    </record>-->
+</odoo>

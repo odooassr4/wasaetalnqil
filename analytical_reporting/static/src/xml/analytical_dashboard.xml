@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="analytical_reporting.Dashboard" owl="1">
+        <div class="o_analytical_dashboard">
+            <div class="o_dashboard_header">
+                <h2>Analytical Reporting Dashboard</h2>
+            </div>
+
+            <div class="o_dashboard_content">
+                <div class="alert alert-info">
+                    <h4>📊 Welcome to Analytical Reporting Dashboard</h4>
+                    <p>
+                        Use the <strong>Reports</strong> menu to view detailed analytics, 
+                        or navigate to <strong>Dashboard</strong> to see project cards 
+                        with drill-down functionality.
+                    </p>
+                    <div class="mt-3">
+                        <button class="btn btn-primary me-2" t-on-click="drillDownExpenses">
+                            <i class="fa fa-credit-card"/> View All Expenses
+                        </button>
+                        <button class="btn btn-success me-2" t-on-click="drillDownRealIncome">
+                            <i class="fa fa-money"/> View All Income
+                        </button>
+                        <button class="btn btn-info" t-on-click="drillDownExpectedIncome">
+                            <i class="fa fa-shopping-cart"/> View Expected Income
+                        </button>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    <strong>💡 Quick Tip:</strong> For the best analytical experience, use the 
+                    <strong>Tree View</strong>, <strong>Pivot View</strong>, and 
+                    <strong>Graph View</strong> from the Reports menu.
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

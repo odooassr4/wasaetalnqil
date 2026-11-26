@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        Automated actions (base.automation) that provide a visible, configurable
+        trigger layer on top of the Python model overrides.
+
+        Odoo 18 notes:
+          - base.automation replaces ir.automation (renamed in Odoo 16).
+          - trigger field values: 'on_create', 'on_write', 'on_create_or_write',
+            'on_unlink', 'on_change', 'on_time', 'on_stage_set', 'on_state_set',
+            'on_priority_set', 'on_user_set'.
+          - 'on_state_set' fires when the 'state' field changes to the value
+            specified in filter_domain.
+          - The Python model overrides already handle these events; these records
+            make the triggers inspectable / toggleable in the UI without code changes.
+    -->
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         PROJECT
+    ══════════════════════════════════════════════════════════════════════ -->
+    <record id="auto_project_on_create" model="base.automation">
+        <field name="name">[RemoteSync] Project – On Create</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="trigger">on_create</field>
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(4, ref('action_server_project_send_remote'))]"/>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SALE ORDER
+    ══════════════════════════════════════════════════════════════════════ -->
+    <record id="auto_sale_on_confirm" model="base.automation">
+        <field name="name">[RemoteSync] Sale Order – On Confirm (state=sale)</field>
+        <field name="model_id" ref="sale_management.model_sale_order"/>
+        <field name="trigger">on_state_set</field>
+        <field name="filter_domain">[('state', '=', 'sale')]</field>
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(4, ref('action_server_sale_send_remote'))]"/>
+    </record>
+
+    <record id="auto_sale_on_done" model="base.automation">
+        <field name="name">[RemoteSync] Sale Order – On Done (state=done)</field>
+        <field name="model_id" ref="sale_management.model_sale_order"/>
+        <field name="trigger">on_state_set</field>
+        <field name="filter_domain">[('state', '=', 'done')]</field>
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(4, ref('action_server_sale_send_remote'))]"/>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         PURCHASE ORDER
+    ══════════════════════════════════════════════════════════════════════ -->
+    <record id="auto_purchase_on_confirm" model="base.automation">
+        <field name="name">[RemoteSync] Purchase Order – On Confirm (state=purchase)</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_state_set</field>
+        <field name="filter_domain">[('state', '=', 'purchase')]</field>
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(4, ref('action_server_purchase_send_remote'))]"/>
+    </record>
+
+    <record id="auto_purchase_on_done" model="base.automation">
+        <field name="name">[RemoteSync] Purchase Order – On Done (state=done)</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="trigger">on_state_set</field>
+        <field name="filter_domain">[('state', '=', 'done')]</field>
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(4, ref('action_server_purchase_send_remote'))]"/>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         INVOICE / BILL
+    ══════════════════════════════════════════════════════════════════════ -->
+    <record id="auto_invoice_on_post" model="base.automation">
+        <field name="name">[RemoteSync] Invoice – On Post (state=posted)</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="trigger">on_state_set</field>
+        <field name="filter_domain">[
+            ('state', '=', 'posted'),
+            ('move_type', 'in', ['out_invoice', 'in_invoice', 'out_refund', 'in_refund'])
+        ]</field>
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(4, ref('action_server_invoice_send_remote'))]"/>
+    </record>
+
+    <!-- ══════════════════════════════════════════════════════════════════════
+         PAYMENT
+    ══════════════════════════════════════════════════════════════════════ -->
+    <record id="auto_payment_on_post" model="base.automation">
+        <field name="name">[RemoteSync] Payment – On Post (state=posted)</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="trigger">on_state_set</field>
+        <field name="filter_domain">[('state', '=', 'posted')]</field>
+        <field name="active">True</field>
+        <field name="action_server_ids" eval="[(4, ref('action_server_payment_send_remote'))]"/>
+    </record>
+
+</odoo>

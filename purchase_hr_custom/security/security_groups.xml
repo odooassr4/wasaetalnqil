@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+    <record id="module_category_purchase_hr" model="ir.module.category">
+    <field name="name">Purchase HR Custom</field>
+    <field name="sequence" eval="10"/>
+</record>
+
+<!-- Security Group: Salesman -->
+<record id="group_purchase_hr_salesman" model="res.groups">
+    <field name="name">Purchase HR: Salesman</field>
+    <field name="category_id" ref="module_category_purchase_hr"/>
+    <field name="comment">Limited view access to purchase and HR data</field>
+</record>
+
+<!-- Security Group: Manager -->
+<record id="group_purchase_hr_manager" model="res.groups">
+    <field name="name">Purchase HR: Manager</field>
+    <field name="category_id" ref="module_category_purchase_hr"/>
+    <field name="implied_ids" eval="[(4, ref('group_purchase_hr_salesman'))]"/>
+    <field name="comment">Can view and edit limited purchase and HR fields</field>
+</record>
+
+<!-- Security Group: Super Manager -->
+<record id="group_purchase_hr_super_manager" model="res.groups">
+    <field name="name">Purchase HR: Super Manager</field>
+    <field name="category_id" ref="module_category_purchase_hr"/>
+    <field name="implied_ids" eval="[(4, ref('group_purchase_hr_manager'))]"/>
+    <field name="comment">Can view and edit all fields</field>
+</record>
+
+<!-- Security Group: Director -->
+<record id="group_purchase_hr_director" model="res.groups">
+    <field name="name">Purchase HR: Director</field>
+    <field name="category_id" ref="module_category_purchase_hr"/>
+    <field name="implied_ids" eval="[(4, ref('group_purchase_hr_super_manager'))]"/>
+    <field name="comment">Full administrative access to everything</field>
+</record>
+    </data>
+</odoo>

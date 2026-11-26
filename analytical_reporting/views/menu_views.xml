@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_analytical_reporting_root"
+              name="Analytical Reporting"
+              sequence="50"
+              web_icon="analytical_reporting,static/description/icon.png" groups="analytical_reporting.group_analytical_user"/>
+  <!-- Reports Menu -->
+    <menuitem id="menu_analytical_reports"
+              name="Reports"
+              parent="menu_analytical_reporting_root"
+              action="action_analytical_report"
+              sequence="1"/>
+
+    <!-- Dashboard Menu -->
+    <menuitem id="menu_analytical_dashboard"
+              name="Dashboard"
+              parent="menu_analytical_reporting_root"
+              action="action_analytical_dashboard"
+              sequence="10"/>
+
+
+</odoo>

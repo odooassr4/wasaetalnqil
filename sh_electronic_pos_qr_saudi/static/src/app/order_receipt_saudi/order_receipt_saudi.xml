@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="sh_electronic_pos_qr_saudi.SaudiOrderReceipt">
+        <div class="pos-receipt sh_pos_receipt">
+            <img
+                t-attf-src="/web/image?model=res.company&amp;id={{props.data.headerData.company.id}}&amp;field=logo"
+                alt="Logo" class="sh-pos-receipt-logo" />
+            <div class='sh-company-name'>
+                <h5>
+                    <t t-out='props.data.headerData.company.name'></t>
+                </h5>
+            </div>
+            <div class="sh_address">
+                <t t-if="props.data.headerData.company.street">
+                    <div>
+                        <t t-out="props.data.headerData.company.street" />
+                        <t t-if='props.data.headerData.company.city'>
+                            <t t-out='props.data.headerData.company.city' />
+                        </t>
+                        <t t-if='props.data.headerData.company.zip'>
+                            <t t-out='props.data.headerData.company.zip' />
+                        </t>
+                    </div>
+                </t>
+                <div class='sh-company-name' t-if='props.data.config.sh_display_arabic_address'>
+                    <h5>
+                        <t t-if="props.data.headerData.company.sh_arabic_name">
+                            <t t-out='props.data.headerData.company.sh_arabic_name'></t>
+                        </t>
+                    </h5>
+                </div>
+                <div clas='arabic_name' t-if='props.data.config.sh_display_arabic_address'>
+                    <t
+                        t-if=' props.data.headerData.company and props.data.headerData.company.arabic_street'>
+                        <t t-out='props.data.headerData.company.arabic_street' /> , </t>
+                    <t
+                        t-if=' props.data.headerData.company and props.data.headerData.company.arabic_street2'>
+                        <t t-out='props.data.headerData.company.arabic_street2' /> , </t>
+                    <t
+                        t-if=' props.data.headerData.company and props.data.headerData.company.arabic_city'>
+                        <t t-out='props.data.headerData.company.arabic_city' /> , </t>
+                    <t
+                        t-if=' props.data.headerData.company and props.data.headerData.company.arabic_zip'>
+                        <t t-out='props.data.headerData.company.arabic_zip' /> , </t>
+                </div>
+                <t t-if="props.data?.headerData?.header">
+                    <div style="white-space:pre-line">
+                        <t t-out="props.data.headerData.header" />
+                    </div>
+                </t>
+            </div>
+            <br />
+
+            <div class='pos-receipt-header'>
+                <table class='sh-receipt-header'>
+
+                    <colgroup>
+                        <col width='24%'/>
+                        <col width='1%'/>
+                        <col width='49%'/>
+                        <col width='1%'/>
+                        <col width='25%'/>
+                    </colgroup>
+                    <tr>
+                        <td style="vertical-align:left;padding-top:0pt;font-size:10px;">CR No</td>
+                        <td style="padding-left:3pt">:</td>
+                        <td style="text-align:center;padding-right:5pt;font-size:10px;">
+                                <t t-if='props.data.headerData.company.company_registry'>
+                                    <t t-out='props.data.headerData.company.company_registry' />
+                                </t>
+                        </td>
+                        <td style="padding-right:3pt">:</td>
+                        <td style="text-align:right;text-size:7pt;  font-size:10px;  font-family: droidarabickufiregular !important; ">السجل التجاري</td>
+                    </tr>
+
+                    <tr>
+                        <td style="vertical-align:left;padding-top:0pt;font-size:10px;">VAT Reg No</td>
+                        <td style="padding-left:3pt">:</td>
+                        <td style="text-align:center;padding-right:5pt;font-size:10px;">
+                            <t t-if='props.data.headerData.company.vat'>
+                                <t t-out='props.data.headerData.company.vat' />
+                            </t>
+                            <t t-else="">
+                                -
+                            </t>
+                        </td>
+                        <td style="padding-right:3pt">:</td>
+                        <td style="text-align:right;text-size:7pt;  font-size:10px;  font-family: droidarabickufiregular !important; ">الرقم الضريبي</td>
+                    </tr>
+
+                    <tr>
+                        <td style="vertical-align:left;padding-top:0pt;font-size:10px;">Shop name</td>
+                        <td style="padding-left:3pt">:</td>
+                        <td style="text-align:center;padding-right:5pt;font-size:10px">
+                                <t t-if='props.data.config.name'>
+                                    <t t-out='props.data.config.name'></t>
+                                </t>
+                        </td>
+                        <td style="padding-right:3pt">:</td>
+                        <td style="text-align:right;text-size:7pt; font-size:10px;font-family:droidarabickufiregular !important;">اسم المحل</td>
+                    </tr>
+
+                    <t
+                        t-if="props?.data?.order?.get_refunded_order_ref and (props.data?.order?.get_refunded_order_ref()?.length || 0) > 0">
+                        <tr>
+                            <td class="sh_text_left sh_width_28">
+                                <span style="border-bottom:1pt dashed black; text-align:center; font-weight:bold;padding-bottom:15pt;padding-top:5pt;font-family:droidarabickufiregular !important;" class="sh_receipt_header_fix_width">Simplified Invoiced
+                                    Reference </span>
+                            </td>
+                            <td class="sh_text_center sh_width_3">
+                                <span class="sh_separator">:</span>
+                            </td>
+                            <td class="sh_text_center sh_width_38">
+                                <span class="sh_receipt_header_fix_width">
+                                    <t t-if='props.data.order.get_refunded_order_ref().length > 0'>
+                                        <t t-foreach="props.data.order.get_refunded_order_ref()"
+                                            t-as="each_ref" t-key="each_ref">
+                                            <t t-out='each_ref'></t>, </t>
+                                    </t>
+                                </span>
+                            </td>
+                            <td class="sh_text_center sh_width_3">
+                                <span class="sh_separator">:</span>
+                            </td>
+                            <td class="sh_text_right sh_width_28">
+                                <span class="sh_receipt_header_fix_width">مرجع مبسط مفوتر</span>
+                            </td>
+                        </tr>
+                    </t>
+                </table>
+            </div>
+            <t t-if='props.data.config.qr_code_setting == "top"'>
+                <img t-if="props.data.qr_code" id="qrcode" t-att-src="props.data.qr_code"
+                    class="pos-receipt-qrcode"
+                    t-attf-style="height:{{ props.data.config.qr_code_size }}px; width:{{ props.data.config.qr_code_size }}px;" />
+            </t>
+            <div class="sh_invoice_header" style='text-align:center;'>
+
+                <t
+                    t-if="props.data?.order?.get_refunded_order_ref() and props.data?.order?.get_refunded_order_ref().length > 0">
+                    Simplified Credit Note - مذكرة ائتمان مبسطة
+                </t>
+                <t t-else="">
+                    Simplified Tax Invoice - فاتورة ضريبية مبسطة
+                </t>
+            </div>
+            <div class='pos-invoice-header'>
+                <table style="border-bottom:1pt dashed black;padding:5pt;font-size:9pt" class='pos-invoice-content sh-receipt-header'>
+					<colgroup>
+						<col width='24%'/>
+						<col width='1%'/>
+						<col width='49%'/>
+						<col width='1%'/>
+						<col width='25%'/>
+					</colgroup>
+					<tr>
+
+						<td>
+							Invoice No
+						</td>
+						<td style="padding-left:3pt">:</td>
+
+						<td style="text-align:center;padding-right:5pt">
+                            <t t-out='props.data.name' />
+						</td>
+						<td style="padding-right:3pt">:</td>
+						<td style="text-align:right;text-size:7pt; font-family:droidarabickufiregular !important;">رقم الفاتورة</td>
+
+					</tr>
+
+					<tr>
+						<td style="padding-top:0pt;padding-bottom:0pt">Date</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-left:3pt">:</td>
+						<td style="text-align:center;padding-top:5pt;padding-bottom:0pt;padding-right:3pt">
+                                <t t-if='props.data.date'>
+                                    <t t-out='props.data.date'></t>
+                                </t>						
+                        </td>
+						<td style="padding-top:0pt;padding-bottom:0pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt;padding-right:3pt; font-family:droidarabickufiregular !important;">التاريخ</td>
+					</tr>
+
+					<tr>
+						<td style="padding-top:0pt;padding-bottom:0pt">Cashier</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-left:3pt">:</td>
+						<td style="text-align:center;padding-right:5pt;padding-top:0pt;padding-bottom:0pt">
+                                <t t-if='props.data.cashier'>
+                                    <t t-set="cashier" t-value="props.data.cashier" />
+                                    <t t-out='cashier'></t>
+                                </t>
+						</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-right:3pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt;font-family:droidarabickufiregular !important;">البائع</td>
+					</tr>
+
+					<tr t-if="props.data.order.partner">
+						<!-- <t t-if="props.data.order.partner"> -->
+						<td style="padding-top:0pt;padding-bottom:0pt">Customer</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-left:3pt">:</td>
+						<td style="text-align:center;padding-right:5pt;padding-top:0pt;padding-bottom:0pt">
+                                <t t-if='props.data.order.partner'>
+                                    <t t-out='props.data.order.partner.name'></t>
+                                </t>
+
+						</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-right:3pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt; font-family:droidarabickufiregular !important;">العميل</td>
+					</tr>
+
+					<tr t-if="props.data.order.partner">
+						<td style="padding-top:0pt;padding-bottom:0pt">Mobile</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-left:3pt">:</td>
+						<td style="text-align:center;padding-right:5pt;padding-top:0pt;padding-bottom:0pt">
+                                    <t t-if='props.data.order.partner.mobile'>
+                                        <t t-out='props.data.order.partner.mobile'></t>
+                                    </t>
+                                    <t t-else=''>
+                                        -
+                                    </t>
+                                
+						</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-right:3pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt;font-family:droidarabickufiregular !important;">الهاتف</td>
+					</tr>
+					<tr t-if="props.data.order.partner">
+						<td style="padding-top:0pt;padding-bottom:0pt">العنوان</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-left:3pt">:</td>
+						<td style="text-align:center;padding-right:5pt;padding-top:0pt;padding-bottom:0pt">
+                                <t t-if='props.data.order.partner'>
+                                    <t t-if='props.data.order.partner.street'>
+                                        <t t-out='props.data.order.partner.address'></t>
+
+                                    </t>
+                                    <t t-else=''>
+                                        -
+                                    </t>
+                                </t>
+						</td>
+						<td style="padding-top:0pt;padding-bottom:0pt;padding-right:3pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt;font-family:droidarabickufiregular !important;">Address</td>
+					</tr>
+
+
+                </table>
+            </div>
+
+            <div class='sh-orderline-header '>
+                <table style="padding:5pt;border-bottom:1pt solid black;font-size:9pt;width:100%;" class='orderline-tbl sh_orderline_table'>
+
+					 <colgroup>
+						<col width='22%'/>
+						<col width='12%'/>
+						<col width='21%'/>
+						<col width='45%'/>
+					</colgroup>
+					<tr>
+						 <th style="border-bottom:1pt dashed black;text-align:left;margin-bottom:5pt;padding-bottom:0pt;    font-family: droidarabickufiregular !important;">المبلغ<br/>AMOUNT
+						</th>
+
+						<th style="border-bottom:1pt dashed black;text-align:center;margin-bottom:5pt;padding-bottom:0pt;    font-family: droidarabickufiregular !important;">الكمية<br/>Qty.
+						</th>
+						<th style="border-bottom:1pt dashed black;text-align:center;margin-bottom:5pt;padding-bottom:0pt;    font-family: droidarabickufiregular !important;">المبلغ<br/>Price
+						</th>
+						 <th style="border-bottom:1pt dashed black;text-align:right;margin-bottom:5pt;padding-bottom:0pt;    font-family: droidarabickufiregular !important;">اسم الصنف<br/>Item Name
+						</th>
+					</tr>
+                    <t t-set="line_key" t-value="0"/>
+                    <tr t-foreach="props.data.orderlines" t-as="line" t-key="line_key">
+                        <t t-set="line_key" t-value="line_key+1"/>
+
+						<td style="padding-bottom:0pt;padding-top:2pt;vertical-align:top">
+                            <span t-out="line.unitPrice" />
+						</td>
+						<td style="padding-bottom:0pt;padding-top:2pt;vertical-align:top" class="pos-center-align">
+                            <span t-out="line.qty" />
+						</td>
+						<td style="padding-bottom:0pt;padding-top:2pt;vertical-align:top" class="pos-center-align">
+                            <span t-out="line.price" />
+						</td>
+
+
+						<td style="text-align:right;padding-bottom:0pt;padding-top:2pt;vertical-align:top">
+                            <t t-out="line.productName" />
+                            <div class="sh_discount" t-if="line.discount and line.discount !== '0'">
+                                With a <t t-out="line.discount" /> % Discount </div>
+                            <t t-if='props.data.config.sh_display_arabic_name'>
+                                <t t-if='line.sh_arabic_name'>
+                                    <div>
+                                        <t t-out="line.sh_arabic_name" />
+                                    </div>
+                                </t>
+                            </t>
+                            <div style="margin-top: 3px;">
+                                <t t-if='line.customerNote'>
+                                    <span>
+                                        <t t-out="line.customerNote" />
+                                    </span>
+                                    <span class="sh_edit_icon">
+                                        <i class='fa fa-edit' style='font-weight: bold;' />
+                                    </span>
+                                </t>
+                            </div>
+                            <div style="margin-top: 3px;">
+                                <t t-if="line.customer_note">
+                                    <div class="pos-receipt-left-padding pos-receipt-customer-note">
+                                        <t t-out="line.customer_note" />
+                                        <span class="sh_edit_icon">
+                                            <i class='fa fa-tag' style='font-weight: bold;' />
+                                        </span>
+                                    </div>
+                                </t>
+                            </div>
+						</td>
+                    </tr>
+                </table>
+            </div>
+            <div class='pos-amount-content'>
+                <table style="border-bottom:1pt dashed black;font-size:7pt;width: 100%;" class='sh-amount-content sh-receipt-header'>
+
+					<colgroup>
+						<col width='34%'/>
+						<col width='1%'/>
+						<col width='30%'/>
+						<col width='1%'/>
+						<col width='34%'/>
+					</colgroup>
+
+					<tr>
+						<td style="padding-top:0pt;padding-bottom:0pt">Total Before Discount</td>
+						<td style="padding-top:0pt;padding-bottom:0pt">:</td>
+						<td style="text-align:center;padding-bottom:0pt;padding-top:0pt;padding-right:0pt">
+                                <t t-out='props.formatCurrency(props.data.total_without_tax)'></t>
+						</td>
+						<td style="padding-bottom:0pt;padding-top:0pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt;font-family:droidarabickufiregular !important;">الاجمالي قبل الخصم</td>
+					</tr>
+					 <tr>
+						<td style="padding-top:0pt;padding-bottom:0pt">Total Discount Value</td>
+						<td style="padding-bottom:0pt;padding-top:0pt">:</td>
+						<td style="text-align:center;padding-bottom:0pt;padding-top:0pt;padding-right:0pt">
+                                <t t-out="props.formatCurrency(props.data.total_discount)"></t>
+						</td>
+						<td style="padding-bottom:0pt;padding-top:0pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt;font-family:droidarabickufiregular !important;">اجمالي الخصم</td>
+					</tr>
+					<tr>
+						<td style="padding-top:0pt;padding-bottom:0pt">Total After Discount</td>
+						<td style="padding-bottom:0pt;padding-top:0pt">:</td>
+						<td style="text-align:center;padding-bottom:0pt;padding-top:0pt;padding-right:6pt">
+                            <span>
+                                <t t-if='props.data.total_discount'>
+                                    <t
+                                        t-out='props.formatCurrency(props.data.total_without_tax - props.data.total_discount)'></t>
+                                </t>
+                                <t t-else=''>
+                                    <t t-out='props.formatCurrency(props.data.total_without_tax)'></t>
+                                </t>
+                            </span>						</td>
+						<td style="padding-bottom:0pt;padding-top:0pt">:</td>
+						<td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt; font-family:droidarabickufiregular !important;">الاجمالي بعد الخصم</td>
+					</tr>
+
+                    <tr>
+                        <td style="padding-top:0pt;padding-bottom:0pt">
+                           VAT 15 %
+                        </td>
+                        <td style="padding-bottom:0pt;padding-top:0pt">:</td>
+                        <td style="text-align:center;padding-bottom:0pt;padding-top:0pt;padding-right:6pt">
+                        <span>
+                            <t t-out="props.formatCurrency(props.data.amount_tax)"></t>
+                        </span>							</td>
+                        <td style="padding-bottom:0pt;padding-top:0pt">:</td>
+                        <td style="text-align:right;text-size:7pt;padding-top:0pt;padding-bottom:0pt; font-family:droidarabickufiregular !important;">الضريبة</td>
+                    </tr>
+				   
+					<tr style="border-bottom:1pt dashed black">
+						<td style="padding-bottom:5pt;">NET AMOUNT</td>
+						<td style="padding-bottom:5pt">:</td>
+						<td style="font-weight:bold;text-align:center;padding-bottom:5pt;padding-right:6pt">
+                            <span>
+                                <t t-set="total_with_tax"
+                                    t-value="props.formatCurrency(props.data.amount_total)" />
+                                <t t-out='total_with_tax'></t>
+                            </span>
+                        </td>
+						<td style="padding-bottom:5pt">:</td>
+						<td style="text-align:right;padding-bottom:5pt;font-family: droidarabickufiregular !important;">الصافي</td>
+					</tr>
+
+                </table>
+            </div>
+
+            <div class='sh-change'>
+                <table class='sh-change-content sh-receipt-header'>
+                    <t t-set="p_key" t-value="0"/>
+                    <tr t-foreach="props.data.paymentlines" t-as="line" t-key="p_key">
+                            <t t-set="p_key" t-value="p_key+1"/>
+
+							<td style="vertical-align:bottom;font-size:10px;">
+								<t t-esc="line.name"/>
+							</td>
+							<td style="vertical-align:bottom">:</td>
+							<td style="vertical-align:bottom;padding-right:6pt;font-size:10px;" class="pos-center-align">
+								<t t-esc="props.formatCurrency(line.amount)"/>
+							</td>
+							<td style="vertical-align:bottom">:</td>
+							<td style="text-align:right;vertical-align:bottom;font-size:10px;   font-family: droidarabickufiregular !important;">استلم</td>
+                    </tr>
+                    <tr>
+                        <td class="sh_text_left sh_width_28" style="vertical-align:bottom;font-size:10px;">
+                            <span>Change</span>
+                        </td>
+                        <td class="sh_text_center sh_width_3" style="vertical-align:bottom">
+                            <span class="sh_separator">:</span>
+                        </td>
+                        <td class="sh_text_center sh_width_38" style="font-size:10px;">
+                            <span>
+                                <t t-set="change" t-value="props.formatCurrency(props.data.change)" />
+                                <span t-out="change" />
+                            </span>
+                        </td>
+                        <td class="sh_text_center sh_width_3">
+                            <span class="sh_separator" style="vertical-align:bottom">:</span>
+                        </td>
+                        <td class="sh_text_right sh_width_28">
+                            <span>الباقي</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div t-if="!props.data.footer_html and props.data.footer"
+                class="pos-receipt-center-align" style="white-space:pre-line ;font-size:10px;font-family: 'Cairo', sans-serif;text-align: right;" dir="rtl">
+                <t t-out="props.data.footer" />
+                <br />
+            </div>
+            <t t-if='props.data.config.qr_code_setting == "bottom"'>
+                <br />
+                <img t-if="props.data.qr_code" id="qrcode" t-att-src="props.data.qr_code"
+                    class="pos-receipt-qrcode"
+                    t-attf-style="height:{{ props.data.config.qr_code_size }}px; width:{{ props.data.config.qr_code_size }}px; " />
+                <div id='qr_image' style="text-align: center; margin: 10px"></div>
+            </t>
+            <div class="after-footer"></div>
+            <div class="pos-receipt-order-data"></div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+
+    <t t-inherit="base_import.ImportRecords" t-inherit-mode="extension" owl="1">
+        <xpath expr="//DropdownItem" position="replace">
+            <t t-if="hasimportmenu">
+                <DropdownItem class="'o_import_menu'" onSelected.bind="importRecords">
+            Import records
+        </DropdownItem>
+            </t>
+
+        </xpath>
+    </t>
+
+    <t t-inherit="web.ExportAll" t-inherit-mode="extension" owl="1">
+        <xpath expr="//DropdownItem" position="replace">
+            <t t-if="hasexportmenu">
+                <DropdownItem class="'o_export_all_menu'" onSelected.bind="onDirectExportData">
+            Export All
+        </DropdownItem>
+            </t>
+
+        </xpath>
+    </t>
+
+
+    <t t-inherit="web.ActionMenus" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div" position="replace">
+        <t t-set="data" t-value="this.user.hasGroup('bi_advance_hide_show_menu.group_hide_print_btn')"/>
+            <t t-log="this.printGroup"/>
+            <t t-if="!this.printGroup">
+                 <div t-if="props.items.print?.length" class="d-inline-block">
+                    <Dropdown beforeOpen.bind="loadPrintItems">
+                        <button class="btn btn-secondary" data-hotkey="shift+u">
+                            <i class="fa fa-print me-1"/>
+                            <span class="o_dropdown_title" t-out="props.printDropdownTitle"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <t t-foreach="state.printItems" t-as="item" t-key="item.key">
+                                <DropdownItem
+                                        class="item.class"
+                                        onSelected="() => this.onItemSelected(item)"
+                                        t-out="item.description"/>
+                            </t>
+                        </t>
+                    </Dropdown>
+                </div>
+
+        <t t-set="data" t-value="this.user.hasGroup('bi_advance_hide_show_menu.group_hide_action_btn')"/>
+            <t t-log="this.actionGroup"/>
+            <t t-if="!this.actionGroup">
+                <div t-if="actionItems.length" class="d-inline-block">
+                <Dropdown>
+                    <button class="btn btn-secondary" data-hotkey="u">
+                        <i class="fa fa-cog me-1"/>
+                        <span class="o_dropdown_title">Actions</span>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="actionItems" t-as="item" t-key="item.key">
+                            <t t-if="currentGroup !== null and currentGroup !== item.groupNumber">
+                                <div role="separator" class="dropdown-divider"/>
+                            </t>
+                            <t t-if="item.Component" t-component="item.Component" t-props="item.props" />
+                            <DropdownItem t-else="" class="'o_menu_item'" onSelected="() => this.onItemSelected(item)">
+                                <i t-if="item.icon" t-att-class="item.icon + ' me-1 fa-fw oi-fw'"/>
+                                <t t-esc="item.description"/>
+                            </DropdownItem>
+                            <t t-set="currentGroup" t-value="item.groupNumber"/>
+                        </t>
+                    </t>
+                </Dropdown>
+                </div>
+            </t>
+        </t>
+        </xpath>
+    </t>
+
+</templates>

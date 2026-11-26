@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Record Rules for Purchase Order -->
+        <record id="purchase_order_salesman_rule" model="ir.rule">
+            <field name="name">Purchase Order: Salesman - Read Own</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="groups" eval="[(4, ref('group_purchase_hr_salesman'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="purchase_order_manager_rule" model="ir.rule">
+            <field name="name">Purchase Order: Manager - Read/Write Own</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+             <field name="domain_force">
+                    [
+                        '|',
+                        ('user_id', '=', user.id),
+                        ('user_id.employee_id.parent_id.user_id', '=', user.id)
+                    ]
+                </field>
+            <field name="groups" eval="[(4, ref('group_purchase_hr_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="purchase_order_super_manager_rule" model="ir.rule">
+            <field name="name">Purchase Order: Super Manager - Full Access</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_purchase_hr_super_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="purchase_order_director_rule" model="ir.rule">
+            <field name="name">Purchase Order: Director - Full Access</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_purchase_hr_director'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+<!--        &lt;!&ndash; Record Rules for HR Employee &ndash;&gt;-->
+<!--        <record id="hr_employee_salesman_rule" model="ir.rule">-->
+<!--            <field name="name">Employee: Salesman - Read Own</field>-->
+<!--            <field name="model_id" ref="hr.model_hr_employee"/>-->
+<!--            <field name="domain_force">[('user_id', '=', user.id)]</field>-->
+<!--            <field name="groups" eval="[(4, ref('group_purchase_hr_salesman'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="False"/>-->
+<!--            <field name="perm_create" eval="False"/>-->
+<!--            <field name="perm_unlink" eval="False"/>-->
+<!--        </record>-->
+
+<!--        <record id="hr_employee_manager_rule" model="ir.rule">-->
+<!--            <field name="name">Employee: Manager - Read/Write Own Department</field>-->
+<!--            <field name="model_id" ref="hr.model_hr_employee"/>-->
+<!--            <field name="domain_force">['|', ('user_id', '=', user.id), ('department_id.manager_id.user_id', '=', user.id)]</field>-->
+<!--            <field name="groups" eval="[(4, ref('group_purchase_hr_manager'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="True"/>-->
+<!--            <field name="perm_create" eval="False"/>-->
+<!--            <field name="perm_unlink" eval="False"/>-->
+<!--        </record>-->
+
+<!--        <record id="hr_employee_super_manager_rule" model="ir.rule">-->
+<!--            <field name="name">Employee: Super Manager - Full Access</field>-->
+<!--            <field name="model_id" ref="hr.model_hr_employee"/>-->
+<!--            <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--            <field name="groups" eval="[(4, ref('group_purchase_hr_super_manager'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="True"/>-->
+<!--            <field name="perm_create" eval="True"/>-->
+<!--            <field name="perm_unlink" eval="False"/>-->
+<!--        </record>-->
+
+<!--        <record id="hr_employee_director_rule" model="ir.rule">-->
+<!--            <field name="name">Employee: Director - Full Access</field>-->
+<!--            <field name="model_id" ref="hr.model_hr_employee"/>-->
+<!--            <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--            <field name="groups" eval="[(4, ref('group_purchase_hr_director'))]"/>-->
+<!--            <field name="perm_read" eval="True"/>-->
+<!--            <field name="perm_write" eval="True"/>-->
+<!--            <field name="perm_create" eval="True"/>-->
+<!--            <field name="perm_unlink" eval="True"/>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

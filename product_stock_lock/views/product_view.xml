@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_product_template_form_inherit_lock" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.rtf</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_label_layout']" position="after">
+                    <button name="action_lock" string="Lock"
+                        class="oe_highlight" type="object"
+                        invisible="lock_state not in ['unlock']"
+                        groups="product_stock_lock.group_lock_products"
+                        />
+
+                    <button name="action_unlock" string="Un Lock"
+                         type="object"
+                            invisible="lock_state not in ['lock']"
+                            groups="product_stock_lock.group_lock_products"
+
+                        />
+
+                    <field name="lock_state" widget="statusbar" />
+
+            </xpath>
+
+
+        </field>
+    </record>
+</odoo>
+

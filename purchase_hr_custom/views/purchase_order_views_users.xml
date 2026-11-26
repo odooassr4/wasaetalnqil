@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+<!--        <record id="view_account_analytic_account_kanban_inherit_hide_balance" model="ir.ui.view">-->
+<!--    <field name="name">account.analytic.account.kanban.inherit.hide.balance</field>-->
+<!--    <field name="model">account.analytic.account</field>-->
+<!--    <field name="inherit_id" ref="analytic.view_account_analytic_account_kanban"/>-->
+<!--    <field name="arch" type="xml">-->
+
+<!--        &lt;!&ndash; Remove the hr separator if it exists &ndash;&gt;-->
+<!--        <xpath expr="//hr[@class='mt-2 mb-2']" position="attributes">-->
+<!--            <attribute name="class">mt-2 mb-2 d-none</attribute>-->
+<!--        </xpath>-->
+
+<!--        &lt;!&ndash; Remove the balance div if it exists &ndash;&gt;-->
+<!--        <xpath expr="//div[contains(text(), 'Balance:')]" position="attributes">-->
+<!--            <attribute name="class">d-none</attribute>-->
+<!--        </xpath>-->
+<!--    </field>-->
+<!--</record>-->
+
+<!--      <record id="view_account_analytic_account_kanban_inherit_hide_balance" model="ir.ui.view">-->
+<!--    <field name="name">account.analytic.account.kanban.inherit.hide.balance</field>-->
+<!--    <field name="model">account.analytic.account</field>-->
+<!--    <field name="inherit_id" ref="analytic.view_account_analytic_account_kanban"/>-->
+<!--    <field name="arch" type="xml">-->
+
+<!--        &lt;!&ndash; Hide the hr separator &ndash;&gt;-->
+<!--        <xpath expr="//hr[@class='mt-2 mb-2']" position="attributes">-->
+<!--            <attribute name="class">mt-2 mb-2 d-none</attribute>-->
+<!--        </xpath>-->
+
+<!--        &lt;!&ndash; Hide the balance div &ndash;&gt;-->
+<!--        <xpath expr="//div[t-attf-class][contains(., 'Balance:')]" position="attributes">-->
+<!--            <attribute name="class">d-none</attribute>-->
+<!--        </xpath>-->
+
+<!--    </field>-->
+<!--</record>-->
+
+<record id="view_account_analytic_account_kanban_inherit_hide_balance" model="ir.ui.view">
+    <field name="name">account.analytic.account.kanban.inherit.hide.balance</field>
+    <field name="model">account.analytic.account</field>
+    <field name="inherit_id" ref="analytic.view_account_analytic_account_kanban"/>
+    <field name="arch" type="xml">
+
+        <!-- Remove the hr separator if it exists -->
+        <xpath expr="//kanban[@class='o_kanban_mobile']" position="replace" >
+                <kanban class="o_kanban_mobile">
+                   <field name="currency_id"/>
+                   <templates>
+                        <t t-name="card">
+                            <div t-attf-class="#{!selection_mode ? 'text-center' : ''}">
+                                <field class="fw-bold fs-5" name="display_name"/>
+                            </div>
+
+                        </t>
+                    </templates>
+                </kanban>
+        </xpath>
+
+<!--        &lt;!&ndash; Remove the balance div if it exists &ndash;&gt;-->
+<!--        <xpath expr="//div[contains(text(), 'Balance:')]" position="replace" />-->
+
+    </field>
+</record>
+
+        <record id="view_account_analytic_account_list_inherit_hide_columns"
+        model="ir.ui.view">
+    <field name="name">account.analytic.account.list.inherit.hide.columns</field>
+    <field name="model">account.analytic.account</field>
+    <field name="inherit_id" ref="analytic.view_account_analytic_account_list"/>
+    <field name="arch" type="xml">
+
+        <!-- Hide debit -->
+        <xpath expr="//field[@name='debit']" position="attributes">
+            <attribute name="column_invisible">True</attribute>
+        </xpath>
+
+        <!-- Hide credit -->
+        <xpath expr="//field[@name='credit']" position="attributes">
+            <attribute name="column_invisible">True</attribute>
+        </xpath>
+
+        <!-- Hide balance -->
+        <xpath expr="//field[@name='balance']" position="attributes">
+            <attribute name="column_invisible">True</attribute>
+        </xpath>
+
+    </field>
+</record>
+
+        <record id="view_account_analytic_account_form_inherit_add_close" model="ir.ui.view">
+    <field name="name">analytic.account.form.inherit.add.close</field>
+    <field name="model">account.analytic.account</field>
+    <field name="inherit_id" ref="analytic.view_account_analytic_account_form"/>
+    <field name="arch" type="xml">
+
+        <xpath expr="//field[@name='partner_id']" position="after">
+            <field name="close_analytical"/>
+        </xpath>
+
+    </field>
+</record>
+
+<!--          <record id="view_account_analytic_account_kanban2" model="ir.ui.view">-->
+<!--            <field name="name">account.analytic.account.kanban</field>-->
+<!--            <field name="model">account.analytic.account</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--               <kanban class="o_kanban_mobile">-->
+<!--                   <field name="currency_id"/>-->
+<!--                   <templates>-->
+<!--                        <t t-name="card">-->
+<!--                            <div t-attf-class="#{!selection_mode ? 'text-center' : ''}">-->
+<!--                                <field class="fw-bold fs-5" name="display_name"/>-->
+<!--                            </div>-->
+
+<!--                        </t>-->
+<!--                    </templates>-->
+<!--                </kanban>-->
+<!--            </field>-->
+<!--        </record>-->
+
+
+
+            <record id="view_purchase_order_tree_inherit_user_ids" model="ir.ui.view">
+            <field name="name">purchase.order.tree.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+            <field name="arch" type="xml">
+
+                  <xpath expr="//field[@name='user_id']" position="after">
+                <field name="user_ids" widget="many2many_tags"  options="{'color_field': 'color'}"/>
+            </xpath>
+        </field>
+    </record>
+
+      <record id="view_purchase_order_tree_kpis_user_ids" model="ir.ui.view">
+            <field name="name">purchase.order.tree.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+            <field name="arch" type="xml">
+
+                  <xpath expr="//field[@name='user_id']" position="after">
+                <field name="user_ids"   widget="many2many_tags" options="{'color_field': 'color'}" />
+            </xpath>
+        </field>
+    </record>
+
+
+    !-- Search view with filters and group by -->
+    <record id="view_purchase_order_filter_inherit_user_ids" model="ir.ui.view">
+        <field name="name">purchase.order.filter.inherit.user_ids</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+
+            <!-- Make field searchable -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="user_ids" string="Assigned User"/>
+            </xpath>
+
+            <!-- Add filters -->
+            <xpath expr="//filter" position="inside">
+                <separator/>
+                <filter string="Assigned to Me"
+                        name="my_assigned_orders"
+                        domain="[('user_ids', 'in', [uid]),('state', '=', 'waiting_for_approval')]" />
+
+            </xpath>
+
+            <!-- Add Group By -->
+            <xpath expr="//group" position="inside">
+                <filter string="Assigned Users"
+                        name="groupby_user_ids"
+                        context="{'group_by': 'user_ids'}"
+                        domain="[('state', '=', 'waiting_for_approval')]"/>
+            </xpath>
+
+        </field>
+    </record>
+    </data>
+</odoo>

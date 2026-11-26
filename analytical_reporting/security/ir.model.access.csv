@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_analytical_report_accountant,analytical.report.accountant,model_analytical_report,account.group_account_user,1,0,0,0
+access_analytical_report_manager,analytical.report.manager,model_analytical_report,account.group_account_manager,1,1,1,1
+access_analytical_report_project,analytical.report.project,model_analytical_report,project.group_project_manager,1,0,0,0

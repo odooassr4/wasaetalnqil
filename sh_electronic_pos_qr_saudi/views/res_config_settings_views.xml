@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sh_element_pos_qr_saudi_res_config" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.qr.saudi</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block id="pos_interface_section" position="after">
+                <block title="Arabic Receipt Configuration" name="sh_arabic_receipt">
+                    <setting>
+                        <field name="display_qr_code" />
+                    </setting>
+                    <setting invisible="not display_qr_code">
+                        <field name="sh_display_arabic_name" />
+                    </setting>
+                    <setting invisible="not display_qr_code">
+                        <field name="sh_display_arabic_address" />
+                    </setting>
+                    <setting invisible="not display_qr_code">
+                        <field name="qr_code_setting" />
+                    </setting>
+                    <setting invisible="not display_qr_code">
+                        <field name="qr_code_size" />
+                    </setting>
+                    <setting invisible="not display_qr_code">
+                        <field name="show_return_order_ref" />
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

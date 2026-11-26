@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- list View -->
+    <record id="view_analytical_report_list" model="ir.ui.view">
+        <field name="name">analytical.report.list</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <list string="Analytical Reports" create="false" edit="false" delete="false">
+                <field name="analytic_account_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="expenses" sum="Total Expenses" widget="monetary"/>
+                <field name="real_income" sum="Total Real Income" widget="monetary"/>
+                <field name="expected_income" sum="Total Expected Income" widget="monetary"/>
+                <field name="real_profit" sum="Total Real Profit" widget="monetary"/>
+                <field name="expected_profit" sum="Total Expected Profit" widget="monetary"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_analytical_report_form" model="ir.ui.view">
+        <field name="name">analytical.report.form</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <form string="Analytical Report" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_view_expenses" string="View Expenses" type="object" class="oe_highlight"/>
+                    <button name="action_view_real_income" string="View Real Income" type="object" class="oe_highlight"/>
+                    <button name="action_view_expected_income" string="View Expected Income" type="object" class="oe_highlight"/>
+                    <button name="action_view_profit_details" string="View All Details" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_expenses" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="expenses" widget="statinfo" string="Expenses"/>
+                        </button>
+                        <button name="action_view_real_income" type="object" class="oe_stat_button" icon="fa-dollar">
+                            <field name="real_income" widget="statinfo" string="Real Income"/>
+                        </button>
+                        <button name="action_view_expected_income" type="object" class="oe_stat_button" icon="fa-line-chart">
+                            <field name="expected_income" widget="statinfo" string="Expected Income"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="analytic_account_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <group string="Financial Metrics">
+                        <group>
+                            <field name="expenses" widget="monetary"/>
+                            <field name="real_income" widget="monetary"/>
+                            <field name="expected_income" widget="monetary"/>
+                        </group>
+                        <group>
+                            <field name="real_profit" widget="monetary"/>
+                            <field name="expected_profit" widget="monetary"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pivot View -->
+    <record id="view_analytical_report_pivot" model="ir.ui.view">
+        <field name="name">analytical.report.pivot</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Analytical Analysis">
+                <field name="analytic_account_id" type="row"/>
+                <field name="expenses" type="measure"/>
+                <field name="real_income" type="measure"/>
+                <field name="expected_income" type="measure"/>
+                <field name="real_profit" type="measure"/>
+                <field name="expected_profit" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_analytical_report_graph" model="ir.ui.view">
+        <field name="name">analytical.report.graph</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <graph string="Analytical Charts" type="bar" stacked="False">
+                <field name="analytic_account_id"/>
+                <field name="expenses" type="measure"/>
+                <field name="real_income" type="measure"/>
+                <field name="expected_income" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_analytical_report_search" model="ir.ui.view">
+        <field name="name">analytical.report.search</field>
+        <field name="model">analytical.report</field>
+        <field name="arch" type="xml">
+            <search string="Analytical Reports">
+                <field name="analytic_account_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Profitable" name="profitable" domain="[('real_profit', '>', 0)]"/>
+                <filter string="Loss Making" name="loss_making" domain="[('real_profit', '&lt;', 0)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Project" name="group_project" context="{'group_by': 'analytic_account_id'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_analytical_report" model="ir.actions.act_window">
+        <field name="name">Analytical Reports</field>
+        <field name="res_model">analytical.report</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_analytical_report_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No analytical data found
+            </p>
+            <p>
+                This report shows financial analysis by project based on analytic accounts.
+            </p>
+        </field>
+    </record>
+</odoo>

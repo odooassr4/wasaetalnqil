@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.module.category" id="assr_honor_pos.module_category_sales_point_of_sale_extra">
+        <field name="name">Assr Honor Point Of sale</field> 
+        <field name="description">Point of sale Assr</field>
+        <field name="sequence">21</field>
+    </record>
+
+    <record id="group_price_control" model="res.groups">
+        <field name="name">Price Control</field>
+        <field name="category_id" ref="assr_honor_pos.module_category_sales_point_of_sale_extra"/>
+    </record>
+
+    <record id="group_discount_control" model="res.groups">
+        <field name="name">Discount Control</field>
+        <field name="category_id" ref="assr_honor_pos.module_category_sales_point_of_sale_extra"/>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form View -->
+    <record id="view_remote_sync_config_form" model="ir.ui.view">
+        <field name="name">remote.sync.config.form</field>
+        <field name="model">remote.sync.config</field>
+        <field name="arch" type="xml">
+            <form string="Remote Sync Configuration">
+                <sheet>
+                        <header>
+                    <button name="action_test_connection"
+                            type="object"
+                            string="Test Connection"
+                            class="btn-primary"
+                            icon="fa-plug"
+                            data-hotkey="q"/>
+                    <button name="cancel" string="Close" class="btn-secondary"/>
+                </header>
+                    <widget name="web_ribbon" title="Connected" bg_color="text-bg-success"
+                            invisible="connection_status != 'success'"/>
+                    <widget name="web_ribbon" title="Failed" bg_color="text-bg-danger"
+                            invisible="connection_status != 'failed'"/>
+                    <widget name="web_ribbon" title="Not Tested" bg_color="text-bg-secondary"
+                            invisible="connection_status != 'not_tested'"/>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="My Remote Odoo 18 Server"/></h1>
+                    </div>
+
+                    <!-- ── Server Connection ──────────────────────────────── -->
+                    <group string="Server Connection">
+                        <group>
+                            <field name="remote_url"
+                                   placeholder="https://erp.company.com"
+                                   required="1"/>
+                            <field name="remote_db"
+                                   placeholder="production_db (case-sensitive)"
+                                   required="1"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <!-- ── Authentication ─────────────────────────────────── -->
+                    <group string="Authentication">
+                        <group>
+                            <field name="remote_username"
+                                   placeholder="admin@company.com"
+                                   required="1"/>
+                            <field name="remote_password" password="True"
+                                   invisible="use_api_key"
+                                   placeholder="Password"/>
+                            <field name="use_api_key"/>
+                            <field name="remote_api_key" password="True"
+                                   invisible="not use_api_key"
+                                   placeholder="Paste API key from remote server"/>
+                        </group>
+                        <group>
+                            <!-- Help text for API key -->
+                            <div class="alert alert-info" role="alert"
+                                 invisible="not use_api_key">
+                                <strong>How to get an API Key on the remote server:</strong><br/>
+                                Settings → Users → (select user) → Account Security → API Keys → New
+                            </div>
+                            <div class="alert alert-warning" role="alert"
+                                 invisible="use_api_key or not remote_url or 'https' in (remote_url or '')">
+                                <strong>Warning:</strong> Your URL uses <code>http://</code>.
+                                Cloud Odoo servers require <code>https://</code>.
+                                If connection fails, change the URL scheme.
+                            </div>
+                        </group>
+                    </group>
+
+                    <!-- ── Sync Options ───────────────────────────────────── -->
+                    <group string="Sync Options">
+                        <group>
+                            <field name="sync_attachments"/>
+                            <field name="max_attachment_size_mb"
+                                   invisible="not sync_attachments"/>
+                            <field name="rpc_timeout"/>
+                        </group>
+                        <group>
+                            <field name="skip_ssl_verify"/>
+                            <div class="alert alert-danger" role="alert"
+                                 invisible="not skip_ssl_verify">
+                                <strong>Security warning:</strong>
+                                SSL verification is disabled. Only use this for
+                                self-signed certificates in development environments.
+                            </div>
+                        </group>
+                    </group>
+
+                    <!-- ── Connection Test Result ─────────────────────────── -->
+                    <group string="Connection Status">
+                        <group>
+                            <field name="connection_status" readonly="1"/>
+                            <field name="last_test_date"    readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="last_test_message" readonly="1"
+                                   widget="text" nolabel="1"/>
+                        </group>
+                    </group>
+                </sheet>
+
+
+            </form>
+        </field>
+    </record>
+
+    <!-- List View -->
+    <record id="view_remote_sync_config_list" model="ir.ui.view">
+        <field name="name">remote.sync.config.list</field>
+        <field name="model">remote.sync.config</field>
+        <field name="arch" type="xml">
+            <list string="Remote Sync Configurations"
+                  decoration-success="connection_status == 'success'"
+                  decoration-danger="connection_status == 'failed'"
+                  decoration-muted="connection_status == 'not_tested'">
+                <field name="sequence"              widget="handle"/>
+                <field name="name"/>
+                <field name="remote_url"/>
+                <field name="remote_db"/>
+                <field name="remote_username"/>
+                <field name="use_api_key"           optional="hide"/>
+                <field name="sync_attachments"/>
+                <field name="skip_ssl_verify"       optional="hide"/>
+                <field name="rpc_timeout"           optional="hide"/>
+                <field name="max_attachment_size_mb" optional="hide"/>
+                <field name="connection_status"/>
+                <field name="last_test_date"        optional="show"/>
+                <field name="active"                optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_remote_sync_config" model="ir.actions.act_window">
+        <field name="name">Remote Sync Configuration</field>
+        <field name="res_model">remote.sync.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first Remote Sync Configuration
+            </p>
+            <p>
+                Enter the <strong>URL, database, and credentials</strong> of your
+                remote Odoo 18 server, then click <strong>Test Connection</strong>.
+                <br/><br/>
+                Cloud servers: use <code>https://</code> — not <code>http://</code>.
+            </p>
+        </field>
+    </record>
+
+</odoo>

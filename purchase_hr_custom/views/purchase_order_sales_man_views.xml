@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Inherit Purchase Order Form View -->
+        <record id="view_purchase_order_form_custom" model="ir.ui.view">
+    <field name="name">purchase.order.form.custom</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+
+        <!-- HEADER BUTTONS -->
+        <xpath expr="//header" position="inside">
+
+
+
+            <field name="state" widget="statusbar"
+                   statusbar_visible="draft,waiting_for_approval,purchase,reject"/>
+        </xpath>
+
+        <!-- MAIN FORM CONTENT -->
+        <xpath expr="//sheet" position="inside">
+            <group>
+                <group>
+                    <field name="project_id"/>
+                    <field name="amount_total" readonly="1"/>
+                </group>
+                <group>
+                    <field name="partner_id"/>
+                    <field name="date_order"/>
+                </group>
+            </group>
+
+            <!-- ATTACHMENTS -->
+            <group string="Attachments">
+                <field name="attachment_ids"
+                       widget="many2many_binary"/>
+            </group>
+            <group>
+                  <button name="button_confirm"
+                    string="Confirm"
+                    type="object"
+                    class="oe_highlight"
+                    invisible="state not in ['draft']"/>
+
+            <button class="oe_highlight"
+                    string="Approve"
+                    type="object"
+                    name="action_approve_order"
+                    invisible="state not in ['waiting_for_approval'] or not is_boolean_dynamic"/>
+
+            <button string="Reject"
+                    type="action"
+                    name="%(sh_purchase_dynamic_approval.sh_rejection_reason_action)d"
+                    invisible="state not in ['waiting_for_approval'] or not is_boolean_dynamic"/>
+
+            <button string="Reset to Draft"
+                    type="object"
+                    name="action_reset_to_draft"
+                    invisible="state not in ['reject']"/>
+            </group>
+        </xpath>
+
+    </field>
+</record>
+        <record id="view_purchase_order_tree_custom" model="ir.ui.view">
+    <field name="name">purchase.order.tree.custom</field>
+    <field name="model">purchase.order</field>
+    <field name="arch" type="xml">
+        <list string="Purchase Orders">
+            <field name="name"/>
+            <field name="partner_id"/>
+            <field name="project_id"/>
+            <field name="amount_total"/>
+            <field name="state"/>
+            <field name="date_order"/>
+        </list>
+    </field>
+</record>
+
+       <record id="view_purchase_order_kanban_custom" model="ir.ui.view">
+    <field name="name">purchase.order.kanban.custom</field>
+    <field name="model">purchase.order</field>
+    <field name="arch" type="xml">
+        <kanban default_group_by="state">
+            <field name="name"/>
+            <field name="partner_id"/>
+            <field name="amount_total"/>
+            <field name="project_id"/>
+            <field name="state"/>
+
+            <templates>
+                <t t-name="kanban-box">
+                    <div class="oe_kanban_global_click o_kanban_card">
+                        <strong>
+                            <field name="name"/>
+                        </strong>
+
+                        <div>
+                            Vendor:
+                            <field name="partner_id"/>
+                        </div>
+
+                        <div>
+                            Project:
+                            <field name="project_id"/>
+                        </div>
+
+                        <div>
+                            Amount:
+                            <field name="amount_total"/>
+                        </div>
+
+                        <div>
+                            <field name="state"
+                                   widget="badge"
+                                   decoration-success="state == 'purchase'"
+                                   decoration-warning="state == 'waiting_for_approval'"
+                                   decoration-danger="state == 'reject'"/>
+                        </div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+
+        <record id="action_purchase_order_custom" model="ir.actions.act_window">
+    <field name="name">Purchase Orders</field>
+    <field name="res_model">purchase.order</field>
+    <field name="view_mode">kanban,tree,form</field>
+</record>
+
+
+
+    </data>
+</odoo>

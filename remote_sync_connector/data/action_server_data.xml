@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        Action Server records for manual bulk-push from list/form views.
+        Each one appears in the ⚙ Actions menu on the relevant model.
+
+        Odoo 18 note: ir.actions.server binding_model_id + binding_view_types
+        is unchanged from Odoo 17.
+    -->
+
+    <!-- ── Project ─────────────────────────────────────────────────────────── -->
+    <record id="action_server_project_send_remote" model="ir.actions.server">
+        <field name="name">Send Project to Remote Server</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="binding_model_id" ref="project.model_project_project"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_send_to_remote()
+        </field>
+    </record>
+
+    <!-- ── Sale Order ──────────────────────────────────────────────────────── -->
+    <record id="action_server_sale_send_remote" model="ir.actions.server">
+        <field name="name">Send Sale Order to Remote Server</field>
+        <field name="model_id" ref="sale_management.model_sale_order"/>
+        <field name="binding_model_id" ref="sale_management.model_sale_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_send_to_remote()
+        </field>
+    </record>
+
+    <!-- ── Purchase Order ─────────────────────────────────────────────────── -->
+    <record id="action_server_purchase_send_remote" model="ir.actions.server">
+        <field name="name">Send Purchase Order to Remote Server</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_send_to_remote()
+        </field>
+    </record>
+
+    <!-- ── Invoice / Bill ─────────────────────────────────────────────────── -->
+    <record id="action_server_invoice_send_remote" model="ir.actions.server">
+        <field name="name">Send Invoice / Bill to Remote Server</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+INVOICE_TYPES = ('out_invoice', 'in_invoice', 'out_refund', 'in_refund')
+for record in records:
+    if record.move_type in INVOICE_TYPES:
+        record.action_send_to_remote()
+        </field>
+    </record>
+
+    <!-- ── Payment ─────────────────────────────────────────────────────────── -->
+    <record id="action_server_payment_send_remote" model="ir.actions.server">
+        <field name="name">Send Payment to Remote Server</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_send_to_remote()
+        </field>
+    </record>
+
+</odoo>

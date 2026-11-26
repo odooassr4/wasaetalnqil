@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="attachment_viewer.AttachmentViewerField">
+        <div class="o_attachment_viewer_widget">
+            <!-- Loading Spinner -->
+            <t t-if="state.loading">
+                <div class="o_attachment_viewer_loading">
+                    <i class="fa fa-spinner fa-spin fa-3x"/>
+                    <p>Loading attachments...</p>
+                </div>
+            </t>
+
+            <!-- No Attachments Message -->
+            <t t-if="!state.loading and state.attachments.length === 0">
+                <div class="o_attachment_viewer_empty">
+                    <i class="fa fa-file-o fa-3x text-muted"/>
+                    <p class="text-muted">No attachments available</p>
+                </div>
+            </t>
+
+            <!-- Attachments Viewer -->
+            <t t-if="!state.loading and state.attachments.length > 0">
+                <div class="o_attachment_viewer_container">
+                    
+                    <!-- Main Preview Area -->
+                    <div class="o_attachment_viewer_preview">
+                        <div class="o_attachment_viewer_toolbar">
+                            <div class="o_attachment_viewer_info">
+                                <span class="o_attachment_name" t-esc="state.selectedAttachment?.name"/>
+                                <span class="o_attachment_size text-muted" t-esc="state.selectedAttachment?.size"/>
+                            </div>
+                            <div class="o_attachment_viewer_actions">
+                                <button class="btn btn-sm btn-secondary" 
+                                        t-on-click="(ev) => this.downloadAttachment(state.selectedAttachment, ev)"
+                                        title="Download">
+                                    <i class="fa fa-download"/>
+                                </button>
+                                <button class="btn btn-sm btn-secondary" 
+                                        t-on-click="(ev) => this.openFullscreen(state.selectedAttachment, ev)"
+                                        title="Open in new tab">
+                                    <i class="fa fa-external-link"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="o_attachment_viewer_content">
+                            <!-- Navigation Buttons -->
+                            <t t-if="state.attachments.length > 1 and state.selectedIndex > 0">
+                                <button class="o_attachment_nav o_attachment_nav_left"
+                                        t-on-click="() => this.onPrevious()">
+                                    <i class="fa fa-chevron-left"/>
+                                </button>
+                            </t>
+
+                            <!-- Image Preview -->
+                            <t t-if="state.selectedAttachment?.isImage">
+                                <div class="o_attachment_image_container">
+                                    <img t-att-src="state.selectedAttachment.previewUrl" 
+                                         t-att-alt="state.selectedAttachment.name"
+                                         class="o_attachment_image"/>
+                                </div>
+                            </t>
+
+                            <!-- PDF Preview -->
+                            <t t-if="state.selectedAttachment?.isPdf">
+                                <div class="o_attachment_pdf_container">
+                                    <object t-att-data="state.selectedAttachment.pdfEmbedUrl"
+                                            type="application/pdf"
+                                            class="o_attachment_pdf">
+                                        <iframe t-att-src="state.selectedAttachment.url" 
+                                                class="o_attachment_pdf"
+                                                frameborder="0"/>
+                                    </object>
+                                </div>
+                            </t>
+
+                            <!-- Other File Types -->
+                            <t t-if="state.selectedAttachment and !state.selectedAttachment.isImage and !state.selectedAttachment.isPdf">
+                                <div class="o_attachment_file_container">
+                                    <div class="o_attachment_file_icon">
+                                        <i class="fa fa-file-o fa-5x text-muted"/>
+                                        <p class="mt-3">
+                                            <strong t-esc="state.selectedAttachment.name"/>
+                                        </p>
+                                        <p class="text-muted">
+                                            Preview not available for this file type
+                                        </p>
+                                        <button class="btn btn-primary mt-3" 
+                                                t-on-click="(ev) => this.downloadAttachment(state.selectedAttachment, ev)">
+                                            <i class="fa fa-download"/> Download
+                                        </button>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Navigation Buttons -->
+                            <t t-if="state.attachments.length > 1 and state.selectedIndex &lt; state.attachments.length - 1">
+                                <button class="o_attachment_nav o_attachment_nav_right"
+                                        t-on-click="() => this.onNext()">
+                                    <i class="fa fa-chevron-right"/>
+                                </button>
+                            </t>
+                        </div>
+
+                        <!-- Attachment Counter -->
+                        <t t-if="state.attachments.length > 1">
+                            <div class="o_attachment_counter">
+                                <span t-esc="state.selectedIndex + 1"/> / <span t-esc="state.attachments.length"/>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Thumbnails Gallery -->
+                    <t t-if="state.attachments.length > 1">
+                        <div class="o_attachment_viewer_thumbnails">
+                            <div class="o_attachment_thumbnails_container">
+                                <t t-foreach="state.attachments" t-as="attachment" t-key="attachment.id">
+                                    <div class="o_attachment_thumbnail"
+                                         t-att-class="{'o_attachment_thumbnail_active': attachment_index === state.selectedIndex}"
+                                         t-on-click="() => this.onThumbnailClick(attachment_index)">
+                                        <!-- Image Thumbnail -->
+                                        <t t-if="attachment.isImage">
+                                            <div class="o_attachment_thumbnail_image">
+                                                <img t-att-src="attachment.previewUrl" 
+                                                     t-att-alt="attachment.name"/>
+                                            </div>
+                                        </t>
+                                        <!-- PDF Thumbnail -->
+                                        <t t-if="attachment.isPdf">
+                                            <div class="o_attachment_thumbnail_icon">
+                                                <i class="fa fa-file-pdf-o fa-2x text-danger"/>
+                                            </div>
+                                        </t>
+                                        <!-- Other Files Thumbnail -->
+                                        <t t-if="!attachment.isImage and !attachment.isPdf">
+                                            <div class="o_attachment_thumbnail_icon">
+                                                <i class="fa fa-file-o fa-2x text-muted"/>
+                                            </div>
+                                        </t>
+                                        <div class="o_attachment_thumbnail_name" t-esc="attachment.name"/>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

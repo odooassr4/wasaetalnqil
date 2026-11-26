@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="account.account_invoices" model="ir.actions.report">
+        <field name="paperformat_id" ref="sh_electronic_invoice_qr_saudi_invoice.paperformat_custom_saudi" />
+    </record>
+    <template id = "inherit_report_invoice_document" inherit_id = "account.report_invoice_document">
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">sh_electronic_invoice_qr_saudi_invoice.sh_external_layout</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('page')]" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[hasclass('page')]" position="before">
+            <link rel="stylesheet" href="sh_electronic_invoice_qr_saudi_invoice/static/src/css/style.css"/>
+            <div class="row border " >
+                <div t-if ="o.partner_id.company_type == 'company' " class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center pt-1 pb-1 " style = "background:#DEDEDE;border: 1px solid #777777;">
+                    <t t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-family:'DroidArabicKufiBold';font-size: 12px;"> Tax Invoice /   فاتورة ضريبية
+                        </h5>
+                    </t>
+                     <t t-if="o.move_type == 'out_invoice' and o.state == 'draft'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">Draft Invoice / مسودة فاتوره
+                        </h5>
+                    </t>
+                     <t t-if="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">Cancelled Invoice /  فاتورة ملغاه
+                        </h5>
+                    </t>
+                    <t t-if="o.move_type == 'out_refund'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">TAx Credit Note /  اشعار دائن ضريبي
+                        </h5>
+                    </t>
+                    <t t-if="o.move_type == 'in_invoice'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">Bill / فاتورة المورد
+                        </h5>
+                    </t>
+                    <t t-if="o.move_type == 'in_refund'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">TAx Debit Note / اشعار مدين ضريبي
+                        </h5>
+                    </t>
+                </div>
+                <div t-if ="o.partner_id.company_type == 'person' " class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center pt-1 pb-1 " style = "background:#DEDEDE;border: 1px solid #777777;">
+                    <t t-if="o.move_type == 'out_invoice' and o.state == 'posted'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';"> Simplified Tax Invoice /  فاتورة ضريبية مبسطة
+                        </h5>
+                    </t>
+                     <t t-if="o.move_type == 'out_invoice' and o.state == 'draft'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">Draft Invoice / مسودة فاتوره
+                        </h5>
+                    </t>
+                     <t t-if="o.move_type == 'out_invoice' and o.state == 'cancel'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">Cancelled Invoice /  فاتورة ملغاه
+                        </h5>
+                    </t>
+                    <t t-if="o.move_type == 'out_refund'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">TAx Credit Note /  اشعار دائن ضريبي
+                        </h5>
+                    </t>
+                    <t t-if="o.move_type == 'in_invoice'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">Bill / فاتورة المورد
+                        </h5>
+                    </t>
+                    <t t-if="o.move_type == 'in_refund'">
+                        <h5 style="margin-bottom: 0px;font-weight: bold;font-size: 12px;font-family:'DroidArabicKufiBold';">TAx Debit Note / اشعار مدين ضريبي
+                        </h5>
+                    </t>
+                </div>
+            </div>
+
+
+            <div class="row mt-2" >
+
+                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 col-xl-10 pl-0 pr-0">
+                        <table class="table table-bordered" style="font-size: 10px;">
+                              <t t-if="o.move_type == 'out_refund'">
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Trans Number  </th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.name"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">رقم الحركة
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;"> Date</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.invoice_date"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">التاريخ
+                                </td>
+                            </tr>
+                              </t>
+               <t t-if="o.move_type != 'out_refund'">
+                    <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Invoice Number  </th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.name"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">رقم الفاتورة
+                                </td>
+                            </tr>
+                           <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Invoice Date</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.invoice_date"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">تاريخ الفاتورة
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Due Date</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.invoice_date_due"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">تاريخ الاستحقاق
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Payment Terms</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.invoice_payment_term_id.name"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">شروط الدفع
+                                </td>
+                            </tr>
+
+
+                 </t>
+                              <t t-if="o.move_type == 'out_refund'">
+                                    <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Related Invoice No.  </th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.ref"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';"> من فاتورة رقم
+                                </td>
+                            </tr>
+                                  <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Description </th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.client_tender_ref"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';"> الوصف
+                                </td>
+                            </tr>
+                              </t>
+                        </table>
+                    </div>
+                    <div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 d-flex justify-content-end text-right"  >
+                        <div class="text-center" style="display: flex;justify-content: center;">
+                            <t t-if="o.sh_qr_code">
+                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('QR', o.sh_qr_code, 100, 100)" />
+                            </t>
+                        </div>
+                    </div>
+
+
+
+                <t t-if="o.move_type in ['in_invoice','in_refund']">
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 pl-0 pr-0">
+                        <table class="table table-bordered" style="font-size: 10px;">
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Number Invoice</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.name"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">رقم الفاتورة
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Invoice Date</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.invoice_date"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">تاريخ الفاتورة
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Due Date</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.invoice_date_due"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">تاريخ الاستحقاق
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row" style="text-align: left;padding: 2px 8px; border:1px solid #777777;">Payment Terms</th>
+                                <td style="text-align: center;padding: 2px 8px; border:1px solid #777777; border-left:0;">
+                                    <t t-esc="o.invoice_payment_term_id.name"/>
+                                </td>
+                                <td style="text-align: right;padding: 2px 8px; border:1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">شروط الدفع
+                                </td>
+                            </tr>
+
+                        </table>
+                    </div>
+                </t>
+            </div>
+<!--t-lang="o.partner_id.lang"-->
+
+                <t  t-call="sh_electronic_invoice_qr_saudi_invoice.partner_info"  />
+            <t t-if="o.partner_id.company_type == 'person'">
+                <t  t-call="sh_electronic_invoice_qr_saudi_invoice.simple_partner_info"  />
+            </t>
+
+
+            <div class="row mt-2">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style = "background:#DEDEDE; border: 1px solid #777777; padding:0px 10px;">
+                    <span style="margin-bottom: 1px;font-weight: bold;font-size: 12px; text-align:left;">Line Items
+                    </span>
+                    <span style="margin-bottom: 1px;font-weight: bold;font-size: 12px; text-align:left;float:right;font-family:'DroidArabicKufiBold';">تفاصيل الاصناف
+                    </span>
+                </div>
+            </div>
+            <div class="row" >
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 pl-0 pr-0">
+                    <table class="table table-bordered" style="font-size: 10px;">
+                        <tr style = "background:#DEDEDE;">
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">Ref<br/>
+                                رقم الصنف
+                            </th>
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">Barcode<br/>
+                                الباركود
+                            </th>
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">Item Description<br/>
+                               اسم الصنف
+
+                            </th>
+
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">U.Price<br/>
+                                سعر الوحدة
+                            </th>
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">Qty<br/>
+                                كمية
+                            </th>
+                            <th scope="row"   style = "border:1px solid #777777;text-align: center;">Total before Vat<br/>
+                                الاجمالي قبل الضريبة
+                            </th>
+<!--                        <th scope="row" style = "border:0px solid #777777;text-align: center;">-->
+<!--                            </th>-->
+
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">Discount<br/>
+                                خصم
+                            </th>
+
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">Vat Rate<br/>
+                                نسبة الضريبة
+                            </th>
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;">Vat Amount<br/>
+                                قيمة الضريبة
+                            </th>
+                            <th scope="row" style = "border:1px solid #777777;text-align: center;" >Net Value<br />
+                                الصافي بعد الضريبة
+
+                            </th>
+                        </tr>
+
+                        <t t-set="lines" t-value="o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name, -l.id), reverse=True)"/>
+
+                        <t t-foreach="lines" t-as="line">
+
+                            <tr>
+                                 <t t-if="line.display_type not in ('line_note', 'line_section')" name="account_invoice_line_accountable">
+                                      <t t-if="line.product_id">
+                                     <td  style="padding: 2px 10px;border:1px solid #777777">
+                                         <span class="text-nowrap" t-field="line.product_id.default_code"
+                                                      t-options="{'widget': 'text'}"/>
+                                       </td>
+                                           <td  style="padding: 2px 10px;border:1px solid #777777">
+                                         <span  class="text-nowrap" t-field="line.product_id.barcode"
+                                                      t-options="{'widget': 'text'}"/>
+                                       </td>
+                                      </t>
+                                <td  style="padding: 2px 10px;border:1px solid #777777">
+                                    <t t-if="line.product_id">
+                                            <t t-set="arabic_name" t-value="line.with_context(lang='ar_001').product_id.name"/>
+                                            <t t-set="english_name" t-value="line.with_context(lang='en_US').product_id.name"/>
+
+
+                                                <span t-field="line.product_id.name"
+                                                      t-options="{'widget': 'text'}"/>
+
+                                              <t t-if="arabic_name != english_name">
+                                                     <br/>
+                                            <span t-out="line.with_context(lang='ar_001').product_id.name"
+                                                  t-options="{'widget': 'text'}"/>
+                                              </t>
+
+
+                                        </t>
+                                     <t t-else="">
+                                            <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                        </t>
+                                </td>
+
+                                <td t-esc="line.price_subtotal/line.quantity" t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                    class="text-center" style="padding: 2px 2px;border:1px solid #777777">
+
+                                </td>
+
+                                <td class=" text-nowrap text-center" style="padding: 2px 2px;border:1px solid #777777">
+                                    <t t-esc="line.quantity"/>
+<!--                                    <t t-if="line.product_uom_id">  <![CDATA[&nbsp;]]>-->
+<!--                                        <t t-esc="line.product_uom_id.name"/>-->
+<!--                                    </t>-->
+                                </td>
+
+<!--                                <td  t-options='{"widget": "monetary", "display_currency": o.currency_id}' class=" text-nowrap text-center" style="padding: 2px 2px;border:1px solid #777777">-->
+                                <td  class="text-center" style="padding: 2px 2px;border:1px solid #777777">
+                                 <t t-esc="line.price_subtotal" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+
+                                </td>
+<!--                            <td  class="text-center" style="padding: 2px 2px;border:1px solid #777777">-->
+<!--                              <t t-esc="line.discount"/>-->
+
+<!--                            </td>-->
+<!--                                <td    class="text-center" style="padding: 2px 2px;border:1px solid #777777">-->
+<!--                                    <t t-esc="line.discount"/> %-->
+<!--                                </td>-->
+
+                                  <td  class="text-center" style="padding: 2px 2px;border:1px solid #777777">
+                                 <t t-esc="line.discount"/>
+
+                                </td>
+
+                                <td class=" text-nowrap text-center" style="padding: 2px 2px;border:1px solid #777777">
+                                    <t t-foreach="line.tax_ids" t-as="tax">
+                                        <t t-esc="tax.amount"/> %
+                                    </t>
+                                </td>
+
+                                <td t-esc="line.line_tax_Amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}' class=" text-nowrap text-center" style="padding: 2px 2px;border:1px solid #777777">
+
+                                </td>
+
+                                <td t-esc="line.price_subtotal + line.line_tax_Amount" t-options='{"widget": "monetary", "display_currency": o.currency_id}' class=" text-nowrap text-center" style="padding: 2px 8px;border:1px solid #777777">
+
+                                </td>
+                                 </t>
+
+                                <t t-if="line.display_type == 'line_section'">
+                                    <td colspan="99">
+                                        <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                    </td>
+                                    <t t-set="current_section" t-value="line"/>
+                                    <t t-set="current_subtotal" t-value="0"/>
+                                </t>
+                                <t t-if="line.display_type == 'line_note'">
+                                    <td colspan="99">
+                                        <span t-field="line.name" t-options="{'widget': 'text'}"/>
+                                    </td>
+                                </t>
+                            </tr>
+
+                            <t t-if="current_section and (line_last or lines[line_index+1].display_type == 'line_section')">
+                                <tr class="is-subtotal text-end">
+                                    <td colspan="99">
+                                        <strong class="mr16" style="display: inline-block;font-family:'DroidArabicKufiBold';">Subtotal/الإجمالي الفرعي</strong>
+                                        <span
+                                                t-out="current_subtotal"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                        />
+                                    </td>
+                                </tr>
+                            </t>
+
+
+
+                 </t>
+                    </table>
+                </div>
+            </div>
+
+            <div class="row mt-2 " style="page-break-inside: avoid; ">
+                  <div class="col-6"></div>
+                <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6" style = "background:#DEDEDE; border: 1px solid #777777; padding:0px 10px;">
+                    <span style="margin-bottom: 1px;font-weight: bold;font-size: 12px;">Total Amounts
+                    </span>
+                    <span style="margin-bottom: 1px;font-weight: bold;font-size: 12px;float:right;font-family:'DroidArabicKufiBold';">المبلغ الإجمالي
+                    </span>
+                </div>
+            </div>
+
+            <div class="row" >
+                <div class="col-6"></div>
+                <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 pl-0 pr-0">
+                    <table class="table table-bordered" style="font-size: 10px;">
+                        <tr>
+                            <th scope="row" style="text-align: Center;padding: 2px 10px;  border: 1px solid #777777; text-align:left;">Total (Excluding VAT)</th>
+                            <td style="text-align: Center;padding: 2px 2px;  border: 1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">الاجمالي قبل الضريبة
+                            </td>
+                            <td style="text-align: Center;padding: 2px 2px;  border: 1px solid #777777; text-align:right; border-left:0;" t-esc = "o.amount_untaxed + (o.amount_move_undiscounted - o.amount_untaxed)" t-options='{"widget": "monetary", "display_currency": o.currency_id}' class = "border-left-0">
+
+                            </td>
+                        </tr>
+            <t t-if="(o.amount_move_undiscounted - o.amount_untaxed)!=0">
+                        <tr>
+                            <th scope="row" style="text-align: Center;padding: 2px 10px; text-align:left; border: 1px solid #777777;">Discount</th>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">خصم
+                            </td>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0; text-align:right;" t-esc = "o.amount_move_undiscounted - o.amount_untaxed" t-options='{"widget": "monetary", "display_currency": o.currency_id}' class = "border-left-0">
+
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <th scope="row" style="text-align: Center;padding: 2px 10px; border: 1px solid #777777; text-align:left;">Total Excluding VAT </th>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">الاجمالي بعد الخصم
+                            </td>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0; text-align:right;" t-esc = "o.amount_untaxed" t-options='{"widget": "monetary", "display_currency": o.currency_id}' class = "border-left-0">
+
+                            </td>
+                        </tr>
+                </t>
+   <t t-if="o.move_type == 'out_refund'">
+                         <tr>
+                            <th scope="row" style="text-align: Center;padding: 2px 10px; text-align:left; border: 1px solid #777777;">VAT Rate</th>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">
+                               نسبة الضريبة
+                            </td>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0; text-align:right;"  t-options='{"widget": "monetary", "display_currency": o.currency_id}' class = "border-left-0">
+                             15%
+                            </td>
+                        </tr>
+   </t>
+                        <tr>
+                            <th scope="row" style="text-align: Center;padding: 2px 10px; text-align:left; border: 1px solid #777777;">VAT Value(15%)</th>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">
+                                (15%)قيمة الضريبة
+                            </td>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0; text-align:right;" t-esc = "o.amount_tax" t-options='{"widget": "monetary", "display_currency": o.currency_id}' class = "border-left-0">
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row" style="text-align: Center;padding: 2px 10px; text-align:left; border: 1px solid #777777;">Total Value</th>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0;font-family:'DroidArabicKufiBold';">
+                                الاجمالى بعد الضريبة
+                            </td>
+                            <td style="text-align: Center;padding: 2px 2px; border: 1px solid #777777; border-left:0; text-align:right;" t-esc = "o.amount_total" t-options='{"widget": "monetary", "display_currency": o.currency_id}' class = "border-left-0">
+
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+               <div style="margin-right: 110px;">
+<!--            <div class="clearfix" />-->
+                <div class="row">
+                    <div class="col-2"></div>
+                    <div class="col-10">
+                        <div class="row border border-top-0">
+                            <div style="background-color:#ddd">
+                                <Strong>Amount Invoiced:-</Strong>
+                                <span t-field="o.amount_in_words"/>.
+                            </div>
+                            <div class="col-2 text-center" style="width:5%"></div>
+                        </div>
+                        <div class="row border border-top-0"
+                             style="direction: rtl; text-align: right;background-color:#ddd">
+                            <div class="col-4" style="width:5%"></div>
+                            <div>
+                                <Strong style="font-family:'DroidArabicKufiBold';">المبالغ المفوترة :-</Strong>
+                                <span t-field="o.amount_in_words_ar"/>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="oe_structure"/>
+            </div>
+
+             <t t-if="o.move_type != 'out_refund' and o.company_id.sudo().sh_delivery_note ==False"  >
+               <t t-call="sh_electronic_invoice_qr_saudi_invoice.stock_delivery_note"  />
+             </t>
+
+        </xpath>
+    </template>
+</odoo>

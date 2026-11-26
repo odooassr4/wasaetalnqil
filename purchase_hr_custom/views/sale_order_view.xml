@@ -1,0 +1,92 @@
+<odoo>
+  <data>
+    <odoo>
+      <record id="sale_order_form_add_project" model="ir.ui.view">
+    <field name="name">sale.order.form.add.project</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+
+<!--<xpath expr="//field[@name='project_id']" position="attributes">&ndash;&gt;-->
+
+<!--                    <attribute name="options">{'no_create': True}</attribute>-->
+<!--                </xpath>-->
+
+<!--        <xpath expr="//field[@name='project_id']" position="attributes">-->
+<!--    <attribute name="options">-->
+<!--        {'no_create': True, 'no_open': True, 'no_edit': True}-->
+<!--    </attribute>-->
+<!--</xpath>-->
+
+        <!-- Add project after Payment Terms -->
+     <xpath expr="//field[@name='payment_term_id']" position="after">
+    <field name="project_id"
+
+    />
+</xpath>
+
+
+
+
+    </field>
+</record>
+</odoo>
+
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="purchase_hr_custom.list">
+      <field name="name">purchase_hr_custom list</field>
+      <field name="model">purchase_hr_custom.purchase_hr_custom</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </list>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="purchase_hr_custom.action_window">
+      <field name="name">purchase_hr_custom window</field>
+      <field name="res_model">purchase_hr_custom.purchase_hr_custom</field>
+      <field name="view_mode">list,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="purchase_hr_custom.action_server">
+      <field name="name">purchase_hr_custom server</field>
+      <field name="model_id" ref="model_purchase_hr_custom_purchase_hr_custom"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "list,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="purchase_hr_custom" id="purchase_hr_custom.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="purchase_hr_custom.menu_1" parent="purchase_hr_custom.menu_root"/>
+    <menuitem name="Menu 2" id="purchase_hr_custom.menu_2" parent="purchase_hr_custom.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="purchase_hr_custom.menu_1_list" parent="purchase_hr_custom.menu_1"
+              action="purchase_hr_custom.action_window"/>
+    <menuitem name="Server to list" id="purchase_hr_custom" parent="purchase_hr_custom.menu_2"
+              action="purchase_hr_custom.action_server"/>
+-->
+  </data>
+</odoo>

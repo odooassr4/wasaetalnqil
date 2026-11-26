@@ -1,0 +1,84 @@
+.o_analytical_dashboard {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+
+.o_dashboard_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.o_dashboard_header h2 {
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.o_dashboard_content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Kanban Dashboard Styles */
+.o_kanban_dashboard.o_analytical_dashboard .o_kanban_card_header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 15px;
+    border-radius: 8px 8px 0 0;
+}
+
+.o_kanban_dashboard.o_analytical_dashboard .o_kanban_card_content {
+    padding: 20px;
+}
+
+.o_kanban_dashboard.o_analytical_dashboard .btn {
+    font-size: 12px;
+    padding: 8px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.o_kanban_dashboard.o_analytical_dashboard .o_primary {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.o_kanban_dashboard.o_analytical_dashboard .oe_kanban_global_click {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.o_kanban_dashboard.o_analytical_dashboard .oe_kanban_global_click:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+/* Tree View Decorations */
+.o_list_table tbody tr.text-success {
+    background-color: #d4edda !important;
+}
+
+.o_list_table tbody tr.text-danger {
+    background-color: #f8d7da !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .o_analytical_dashboard {
+        padding: 10px;
+    }
+    
+    .o_dashboard_header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

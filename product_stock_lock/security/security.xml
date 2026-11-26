@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data >
+
+
+        <record id="module_category_product_lock" model="ir.module.category">
+            <field name="name">Product Stock Lock</field>
+        </record>
+
+
+        <record id="group_lock_products" model="res.groups">
+            <field name="name">lock / Un lock product profile</field>
+
+            <field name="category_id" ref="product_stock_lock.module_category_product_lock"/>
+        </record>
+
+
+    </data>
+</odoo>

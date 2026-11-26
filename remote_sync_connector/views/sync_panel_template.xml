@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    sync_panel_template.xml
+    -----------------------
+    Reusable QWeb template for the "Remote Sync" notebook page.
+    Each model's form-view inherits this snippet via xpath rather than
+    duplicating the markup, keeping views DRY.
+
+    Usage: referenced from model-specific view files.
+-->
+<odoo>
+    <!-- Intentionally empty – each view inlines the panel for clarity and
+         correct xpath targeting.  See model-specific view files. -->
+</odoo>

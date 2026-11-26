@@ -1,0 +1,50 @@
+.o_analytical_dashboard {
+    padding: 20px;
+}
+
+.o_analytical_dashboard .o_aggregate {
+    border-radius: 8px;
+    padding: 20px;
+    margin: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.o_analytical_dashboard .o_aggregate:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.o_analytical_dashboard .o_aggregate[name="total_expenses"] {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+}
+
+.o_analytical_dashboard .o_aggregate[name="total_real_income"] {
+    background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+    color: white;
+}
+
+.o_analytical_dashboard .o_aggregate[name="total_expected_income"] {
+    background: linear-gradient(135deg, #4dabf7 0%, #228be6 100%);
+    color: white;
+}
+
+.o_analytical_dashboard .o_aggregate[name="total_real_profit"] {
+    background: linear-gradient(135deg, #2f9e44 0%, #2b8a3e 100%);
+    color: white;
+}
+
+.o_analytical_dashboard .o_aggregate[name="total_expected_profit"] {
+    background: linear-gradient(135deg, #ff922b 0%, #fd7e14 100%);
+    color: white;
+}
+
+.o_analytical_dashboard .o_graph_view,
+.o_analytical_dashboard .o_pivot_view {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

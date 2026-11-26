@@ -1,0 +1,12 @@
+// ============================================================================
+//  Elegant Menu Sidebar — dark color-scheme overrides
+//  Odoo 18 has no `:root[data-bs-theme="dark"]` attribute (that is a 19.0
+//  mechanism). Dark mode on 18 is a separate `web.assets_web_dark` bundle
+//  that recompiles the backend styles, so the dark variant ships as this
+//  `*.dark.scss` file registered only in that bundle.
+// ============================================================================
+
+.o_mindscript_sidebar {
+    background: rgba(24, 24, 36, 0.9);
+    border-right-color: rgba(148, 163, 184, 0.12);
+}

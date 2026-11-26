@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Inherit Purchase Order Form View -->
+        <record id="view_purchase_order_form_inherit" model="ir.ui.view">
+            <field name="name">purchase.order.form.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                
+                <!-- Add custom fields in header area -->
+ <xpath expr="//field[@name='partner_id']" position="after">
+    <div>
+        <label for="att_project_ids"/>
+        <field name="att_project_ids"
+               widget="analytic_distribution"
+
+               options="{ 'business_domain': 'close_analytical'
+                   'no_create': True,
+                   'no_edit': True,
+                   'no_open': True
+               }"/>
+    </div>
+</xpath>
+                <xpath expr="//field[@name='partner_ref']" position="after">
+
+                    <group>
+                    <field name="amount"
+                            />
+                    <field name="total_balance"
+                           widget="monetary"
+                          />
+                  <!-- user_id with all restrictions -->
+                        <field name="user_id" readonly="1" options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>
+
+
+                    </group>
+                    <group string="Attachments"  >
+                        <field name="attachment_ids" widget="many2many_attachment_preview" nolabel="1"/>
+
+<!--                   <field name="att_project_ids"-->
+<!--       widget="many2many_tags"-->
+<!--       options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>-->
+         <button name="button_confirm" type="object" invisible="state != 'draft'" string="Confirm Order" context="{'validate_analytic': True}" class="oe_highlight" />
+
+
+                    </group>
+
+                </xpath>
+
+         <xpath expr="//field[@name='project_id']" position="attributes">
+    <attribute name="invisible">
+        True
+    </attribute>
+</xpath>
+
+<!--                 <xpath expr="//field[@name='project_id']" position="after">-->
+
+<!--<field name="att_project_ids"-->
+<!--       widget="many2many_tags"-->
+<!--       options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>-->
+<!--         <button name="button_confirm" type="object" invisible="state != 'draft'" string="Confirm Order" context="{'validate_analytic': True}" class="oe_highlight" />-->
+<!--             </xpath>-->
+
+<xpath expr="//notebook" position="before">
+
+
+
+        <div
+             style="max-width:600px; max-height:400px; overflow:auto;">
+
+            <field name="attachment_ids"
+                   widget="attachment_viewer"
+                   nolabel="1"/>
+        </div>
+
+            </xpath>
+                <!--<xpath expr="//notebook" position="inside">-->
+<!--                <page string="Attachment Viewer" name="attachment_viewer">-->
+<!--                    <group>-->
+
+<!--                        <field name="attachment_ids" widget="attachment_viewer" nolabel="1" colspan="2"/>-->
+<!--                    </group>-->
+<!--                </page>-->
+<!--            </xpath>-->
+
+
+            </field>
+        </record>
+
+
+        <record id="purchase_order_tree_inherit_custom" model="ir.ui.view">
+    <field name="name">purchase.order.tree.inherit.custom</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+    <field name="arch" type="xml">
+
+        <!-- Add fields after vendor -->
+        <xpath expr="//field[@name='user_id']" position="before">
+            <field name="amount"/>
+            <field name="att_project_ids"
+               widget="analytic_distribution"
+               options="{
+                   'force_applicability': 'optional',
+                   'no_create': True,
+                   'no_edit': True,
+                   'no_open': True
+       }"/>
+<!--            <field name="att_project_ids"/>-->
+            <field name="state"/>
+
+        </xpath>
+
+    </field>
+</record>
+
+
+        <record id="purchase_order_kanban_inherit_custom" model="ir.ui.view">
+    <field name="name">purchase.order.kanban.inherit.custom</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.view_purchase_order_kanban"/>
+    <field name="arch" type="xml">
+
+         <!-- Make fields available to kanban -->
+        <xpath expr="//kanban" position="inside">
+           <field name="att_project_ids"
+               widget="analytic_distribution"
+               options="{
+                   'force_applicability': 'optional',
+                   'no_create': True,
+                   'no_edit': True,
+                   'no_open': True
+       }"/>
+
+            <field name="amount"/>
+            <field name="state"/>
+            <field name="total_balance"/>
+        </xpath>
+
+        <!-- Add Project under partner -->
+        <xpath expr="//t[@t-name='card']//div[field[@name='partner_id']]" position="after">
+              <strong><field name="user_id"
+                      /></strong>
+
+<!--            <div class="text-muted small">-->
+<!--               <field name="att_project_ids"-->
+<!--               widget="analytic_distribution"-->
+<!--               options="{-->
+<!--                   'force_applicability': 'optional',-->
+<!--                   'no_create': True,-->
+<!--                   'no_edit': True,-->
+<!--                   'no_open': True-->
+<!--       }"/>-->
+<!--            </div>-->
+            <div>
+                <strong>Project:</strong>
+               <field name="att_project_ids"
+               widget="analytic_distribution"
+               options="{
+                   'force_applicability': 'optional',
+                   'no_create': True,
+                   'no_edit': True,
+                   'no_open': True
+       }"/>
+            </div>
+            <div>
+                <strong> </strong>
+<!--                <field name="amount"/>-->
+            </div>
+            <div>
+<!--                <strong>Total Balance:</strong>-->
+<!--                <field name="total_balance"/>-->
+            </div>
+            <div>
+                <strong>Amount:</strong>
+                <field name="amount"/>
+            </div>
+              <div>
+                <strong>Total Balance:</strong>
+                <field name="total_balance"/>
+            </div>
+        </xpath>
+
+        <!-- (Optional) Adjust state styling -->
+        <xpath expr="//t[@t-name='card']//field[@name='state']" position="attributes">
+            <attribute name="widget">badge</attribute>
+            <attribute name="decoration-success">state == 'purchase'</attribute>
+            <attribute name="decoration-warning">state in ('waiting_for_approval','approved')</attribute>
+            <attribute name="decoration-danger">state == 'cancel'</attribute>
+        </xpath>
+
+
+
+    </field>
+</record>
+
+
+        <!-- Inherit Purchase Order Tree View -->
+        <record id="view_purchase_order_tree_inherit" model="ir.ui.view">
+            <field name="name">purchase.order.tree.inherit</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+            <field name="arch" type="xml">
+
+                  <xpath expr="//field[@name='user_id']" position="before">
+            <field name="amount"/>
+            <field name="att_project_ids"
+               widget="analytic_distribution"
+               options="{
+                   'force_applicability': 'optional',
+                   'no_create': True,
+                   'no_edit': True,
+                   'no_open': True
+       }"/>
+<!--            <field name="att_project_ids"/>-->
+            <field name="state"/>
+           <field name="total_balance"/>
+
+        </xpath>
+
+
+            </field>
+        </record>
+
+<!--        &lt;!&ndash; Add project_id readonly for Salesman via specific view &ndash;&gt;-->
+<!--        <record id="view_purchase_order_form_salesman" model="ir.ui.view">-->
+<!--            <field name="name">purchase.order.form.salesman</field>-->
+<!--            <field name="model">purchase.order</field>-->
+<!--            <field name="inherit_id" ref="view_purchase_order_form_inherit"/>-->
+<!--            <field name="groups_id" eval="[(4, ref('group_purchase_hr_salesman'))]"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//field[@name='project_id']" position="attributes">-->
+<!--                    <attribute name="readonly">1</attribute>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
+
+<!--        &lt;!&ndash; Super Manager can edit project_id &ndash;&gt;-->
+<!--        <record id="view_purchase_order_form_super_manager" model="ir.ui.view">-->
+<!--            <field name="name">purchase.order.form.super_manager</field>-->
+<!--            <field name="model">purchase.order</field>-->
+<!--            <field name="inherit_id" ref="view_purchase_order_form_inherit"/>-->
+<!--            <field name="groups_id" eval="[(4, ref('group_purchase_hr_super_manager'))]"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//field[@name='project_id']" position="attributes">-->
+<!--                    <attribute name="readonly">0</attribute>-->
+<!--                    <attribute name="options">{'no_create': True}</attribute>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
+
+    </data>
+</odoo>

@@ -1,0 +1,26 @@
+.font{
+font-family:'traditional_arabic';;font-weight:100;font-size: 13px;   ### Here add your font family name
+}
+
+@font-face {
+   font-family: 'DroidArabicKufiBold';
+   src: url('/sh_electronic_invoice_qr_saudi_invoice/static/src/fonts/DroidArabicKufi/DroidKufi-Bold.ttf') format('truetype');
+   font-weight: bold;
+   font-style: normal;
+     }
+
+@font-face {
+   font-family: 'DroidArabicKufiRegular';
+   src: url('/sh_electronic_invoice_qr_saudi_invoice/static/src/fonts/DroidArabicKufi/DroidKufi-Regular.ttf') format('truetype');
+   font-weight: normal;
+   font-style: normal;
+}
+
+.arabic{
+   font-family:DroidArabicKufiRegular !important;
+}
+
+table.cr-table tbody tr:last-child
+{
+    height:100%;
+}

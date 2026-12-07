@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="wasat_quotation_report.ProductGallery">
+        <div class="o_wq_gallery mb-3" t-ref="root">
+            <!-- header -->
+            <div class="o_wq_gallery_header d-flex align-items-center gap-2" t-on-click="toggle">
+                <i class="fa fa-th-large"/>
+                <span class="fw-bold">Product Gallery</span>
+                <span class="text-muted small" t-if="state.loaded">
+                    <t t-esc="state.products.length"/> products
+                    <t t-if="countInOrder"> · <t t-esc="countInOrder"/> in this quotation</t>
+                </span>
+                <span class="ms-auto text-muted small d-none d-md-inline" t-if="state.open and state.docked">
+                    <i class="fa fa-columns"/> Open in the side panel
+                </span>
+                <span class="ms-auto text-muted small d-none d-md-inline" t-if="state.open and !state.docked">
+                    Click <i class="fa fa-plus-circle"/> or drag a card onto the order lines
+                </span>
+                <button type="button" class="btn btn-sm btn-link p-0 o_wq_dock_btn"
+                        t-att-title="state.docked ? 'Show here, above the lines' : 'Show as a side panel'"
+                        t-on-click.stop="toggleDock">
+                    <i t-attf-class="fa #{state.docked ? 'fa-window-maximize' : 'fa-columns'}"/>
+                </button>
+                <i t-att-class="'fa ' + (state.open ? 'fa-chevron-up' : 'fa-chevron-down')"/>
+            </div>
+
+            <!-- inline: above the order lines -->
+            <div t-if="state.open and !state.docked" class="o_wq_gallery_body">
+                <t t-call="wasat_quotation_report.ProductGalleryBody"/>
+            </div>
+
+            <!-- docked: side panel on the end side of the screen (right in English, left in Arabic) -->
+            <t t-if="state.open and state.docked">
+                <div t-portal="'body'">
+                    <div class="o_wq_gallery o_wq_side" t-att-style="sideStyle">
+                        <div class="o_wq_side_header d-flex align-items-center gap-2">
+                            <i class="fa fa-th-large"/>
+                            <span class="fw-bold">Product Gallery</span>
+                            <span class="text-muted small" t-if="state.loaded">
+                                <t t-esc="filteredProducts.length"/> / <t t-esc="state.products.length"/>
+                            </span>
+                            <button type="button" class="btn btn-sm btn-link ms-auto p-0"
+                                    title="Show here, above the lines" t-on-click="toggleDock">
+                                <i class="fa fa-window-maximize"/>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-link p-0" title="Close" t-on-click="toggle">
+                                <i class="fa fa-times"/>
+                            </button>
+                        </div>
+                        <div class="o_wq_side_hint text-muted small">
+                            Drag a card onto the order lines, or click <i class="fa fa-plus-circle"/>
+                        </div>
+                        <div class="o_wq_gallery_body">
+                            <t t-call="wasat_quotation_report.ProductGalleryBody"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="wasat_quotation_report.ProductGalleryBody">
+        <!-- toolbar -->
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <div class="o_wq_search input-group input-group-sm">
+                <span class="input-group-text"><i class="fa fa-search"/></span>
+                <input type="text" class="form-control" placeholder="Search name, code, description…"
+                       t-model="state.search"/>
+            </div>
+            <button type="button" t-attf-class="btn btn-sm #{state.categId ? 'btn-light' : 'btn-primary'}"
+                    t-on-click="() => this.selectCategory(false)">All</button>
+            <t t-foreach="categories" t-as="categ" t-key="categ.id">
+                <button type="button"
+                        t-attf-class="btn btn-sm #{state.categId === categ.id ? 'btn-primary' : 'btn-light'}"
+                        t-on-click="() => this.selectCategory(categ.id)">
+                    <t t-esc="categ.name"/> <span class="badge text-bg-secondary ms-1" t-esc="categ.count"/>
+                </button>
+            </t>
+            <button type="button" class="btn btn-sm btn-link ms-auto" title="Reload" t-on-click="load">
+                <i class="fa fa-refresh"/>
+            </button>
+        </div>
+
+        <div t-if="state.loading and !state.loaded" class="text-center text-muted p-4">
+            <i class="fa fa-spinner fa-spin"/> Loading products…
+        </div>
+
+        <!-- cards -->
+        <div t-else="" class="o_wq_grid">
+            <t t-foreach="filteredProducts" t-as="product" t-key="product.id">
+                <div t-attf-class="o_wq_card #{product.qty_in_order ? 'o_wq_in_order' : ''} #{state.busyId === product.id ? 'o_wq_busy' : ''}"
+                     draggable="true"
+                     t-on-dragstart="(ev) => this.onDragStart(ev, product)"
+                     t-on-dragend="onDragEnd">
+                    <div class="o_wq_card_img" t-on-click="() => this.openPreview(product)" title="Preview">
+                        <img t-if="product.has_image" t-att-src="imageUrl(product)" alt="" draggable="false"/>
+                        <i t-else="" class="fa fa-cube fa-3x text-muted"/>
+                        <span t-if="product.qty_in_order" class="o_wq_badge">
+                            <i class="fa fa-check"/> <t t-esc="formatQty(product.qty_in_order)"/>
+                        </span>
+                        <span class="o_wq_zoom"><i class="fa fa-search-plus"/></span>
+                    </div>
+                    <div class="o_wq_card_body">
+                        <div class="o_wq_code" t-if="product.code" t-esc="product.code"/>
+                        <div class="o_wq_name" t-esc="product.name_ar or product.name_en"/>
+                        <div class="o_wq_name2" t-if="secondName(product)" t-esc="secondName(product)"/>
+                        <div class="o_wq_desc" t-if="shortDesc(product)" t-esc="shortDesc(product)"/>
+                    </div>
+                    <div class="o_wq_card_footer">
+                        <span class="o_wq_price" t-esc="formatPrice(product.price)"/>
+                        <!-- in the quotation: - [qty] + ; otherwise a single add button -->
+                        <div t-if="!props.readonly and product.qty_in_order"
+                             t-attf-class="o_wq_stepper #{state.busyId === product.id ? 'o_wq_busy_step' : ''}"
+                             draggable="true" t-on-dragstart.stop.prevent="() => {}">
+                            <button type="button" class="o_wq_step" t-att-disabled="state.busyId"
+                                    t-att-title="product.qty_in_order &lt;= 1 ? 'Remove from quotation' : 'Decrease quantity'"
+                                    t-on-click.stop="() => this.decrease(product)">
+                                <i t-attf-class="fa #{product.qty_in_order &lt;= 1 ? 'fa-trash-o' : 'fa-minus'}"/>
+                            </button>
+                            <input type="number" min="0" step="1" class="o_wq_qty" title="Quantity in the quotation"
+                                   t-att-value="formatQty(product.qty_in_order)" t-att-disabled="state.busyId"
+                                   t-on-click.stop="() => {}" t-on-focus="(ev) => ev.target.select()"
+                                   t-on-keydown="onQtyKeydown"
+                                   t-on-change="(ev) => this.onQtyChange(ev, product)"/>
+                            <button type="button" class="o_wq_step" t-att-disabled="state.busyId" title="Increase quantity"
+                                    t-on-click.stop="() => this.increase(product)">
+                                <i t-attf-class="fa #{state.busyId === product.id ? 'fa-spinner fa-spin' : 'fa-plus'}"/>
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm o_wq_add"
+                                t-elif="!props.readonly" t-att-disabled="state.busyId"
+                                t-on-click.stop="() => this.addProduct(product)" title="Add to quotation">
+                            <i t-attf-class="fa #{state.busyId === product.id ? 'fa-spinner fa-spin' : 'fa-plus'}"/>
+                        </button>
+                    </div>
+                </div>
+            </t>
+            <div t-if="!filteredProducts.length" class="text-muted p-3">No product matches your search.</div>
+        </div>
+
+        <!-- drop strip, shown while dragging -->
+        <div t-if="state.dragging" t-attf-class="o_wq_gallery_dropzone #{state.dropOver ? 'o_wq_over' : ''}">
+            <i class="fa fa-arrow-down"/> Drop here or on the order lines to add the product
+        </div>
+    </t>
+
+    <t t-name="wasat_quotation_report.ProductGalleryPreview">
+        <Dialog title="props.product.name_ar or props.product.name_en" size="'lg'">
+            <div class="o_wq_preview row g-4">
+                <div class="col-md-6">
+                    <div class="o_wq_preview_img">
+                        <img t-if="props.product.has_image" t-att-src="imageUrl" alt=""/>
+                        <i t-else="" class="fa fa-cube fa-5x text-muted"/>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="text-muted small" t-if="props.product.code" t-esc="props.product.code"/>
+                    <h4 class="mb-0" dir="rtl" t-esc="props.product.name_ar"/>
+                    <div class="text-muted mb-2" dir="ltr"
+                         t-if="props.product.name_en and props.product.name_en !== props.product.name_ar"
+                         t-esc="props.product.name_en"/>
+                    <div class="fs-4 fw-bold text-primary mb-3" t-esc="props.formatPrice(props.product.price)"/>
+                    <p dir="rtl" class="mb-1" t-if="props.product.desc_ar" t-esc="props.product.desc_ar"/>
+                    <p dir="ltr" class="text-muted small" style="text-align: left;"
+                       t-if="props.product.desc_en and props.product.desc_en !== props.product.desc_ar"
+                       t-esc="props.product.desc_en"/>
+
+                    <hr/>
+                    <div class="mb-2">
+                        <label class="form-label small fw-bold mb-1">Print name &amp; description in</label>
+                        <div class="btn-group btn-group-sm w-100">
+                            <t t-foreach="langOptions" t-as="opt" t-key="opt[0]">
+                                <button type="button"
+                                        t-attf-class="btn #{state.lang === opt[0] ? 'btn-primary' : 'btn-outline-primary'}"
+                                        t-on-click="() => this.state.lang = opt[0]" t-esc="opt[1]"/>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="wq_prev_desc"
+                               t-model="state.showDescription"/>
+                        <label class="form-check-label" for="wq_prev_desc">Print the description</label>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="small fw-bold" for="wq_prev_qty">Quantity</label>
+                        <input id="wq_prev_qty" type="number" min="1" step="1" class="form-control form-control-sm"
+                               style="width: 90px;" t-model="state.qty"/>
+                        <span class="text-muted small" t-esc="props.product.uom"/>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="add"><i class="fa fa-plus"/> Add to quotation</button>
+                <button class="btn btn-secondary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

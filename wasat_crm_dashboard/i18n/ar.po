@@ -1,0 +1,613 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* wasat_crm_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 13:48+0000\n"
+"PO-Revision-Date: 2026-12-07 13:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "%s idle > %s days"
+msgstr "%s خاملة أكثر من %s يومًا"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "%s lost"
+msgstr "%s خاسرة"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "%s open deals"
+msgstr "%s صفقة مفتوحة"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "%s orders"
+msgstr "%s أمر بيع"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Activities today"
+msgstr "أنشطة اليوم"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "All"
+msgstr "الكل"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "And the stage they are in now"
+msgstr "والمرحلة الحالية لكل منها"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Avg days to close"
+msgstr "متوسط أيام الإغلاق"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Avg open deal age"
+msgstr "متوسط عمر الصفقة المفتوحة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Breakdowns"
+msgstr "التحليلات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "By closing month"
+msgstr "حسب شهر الإغلاق"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "By lead source · click a bar to open it"
+msgstr "حسب مصدر العميل · اضغط على الشريط لفتحه"
+
+#. module: wasat_crm_dashboard
+#: model:ir.model,name:wasat_crm_dashboard.model_wasat_crm_dashboard
+msgid "CRM & Sales Dashboard"
+msgstr "لوحة إدارة علاقات العملاء والمبيعات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Campaign"
+msgstr "الحملة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Click a bar to open the deals"
+msgstr "اضغط على الشريط لفتح الصفقات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Click a tile to open the records"
+msgstr "اضغط على البطاقة لفتح السجلات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Closing this week"
+msgstr "تُغلق هذا الأسبوع"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Confirmed sales"
+msgstr "المبيعات المؤكدة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Created"
+msgstr "تاريخ الإنشاء"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Custom"
+msgstr "مخصص"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Customer"
+msgstr "العميل"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Customer industry"
+msgstr "قطاع العميل"
+
+#. module: wasat_crm_dashboard
+#: model:ir.ui.menu,name:wasat_crm_dashboard.menu_wasat_crm_dashboard
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Deal country, or the customer's country"
+msgstr "دولة الصفقة أو دولة العميل"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Deals past their expected closing"
+msgstr "صفقات تجاوزت تاريخ الإغلاق المتوقع"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Direct / unknown"
+msgstr "مباشر / غير معروف"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Expected closing"
+msgstr "الإغلاق المتوقع"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Expected revenue"
+msgstr "الإيراد المتوقع"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Geography"
+msgstr "التوزيع الجغرافي"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Good afternoon"
+msgstr "مساء الخير"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Good evening"
+msgstr "مساء الخير"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Good morning"
+msgstr "صباح الخير"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Idle deals"
+msgstr "صفقات خاملة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Idle for 30+ days"
+msgstr "خاملة منذ أكثر من 30 يومًا"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Last 12 months"
+msgstr "آخر 12 شهرًا"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Lost"
+msgstr "خاسرة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Lost deals"
+msgstr "صفقات خاسرة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Month"
+msgstr "الشهر"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "My pipeline"
+msgstr "صفقاتي"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "New opportunities"
+msgstr "فرص جديدة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "No lost deals in this period"
+msgstr "لا توجد صفقات خاسرة في هذه الفترة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "No open opportunity matches"
+msgstr "لا توجد فرصة مفتوحة مطابقة"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "No reason"
+msgstr "بدون سبب"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "No won deals in this period"
+msgstr "لا توجد صفقات رابحة في هذه الفترة"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Not set"
+msgstr "غير محدد"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Nothing is due to close in the next 7 days"
+msgstr "لا توجد صفقات مستحقة الإغلاق خلال 7 أيام"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Open deals"
+msgstr "الصفقات المفتوحة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Open opportunities"
+msgstr "الفرص المفتوحة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Open pipeline by salesperson and stage"
+msgstr "الصفقات المفتوحة حسب مندوب المبيعات والمرحلة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Open pipeline by stage"
+msgstr "الصفقات المفتوحة حسب المرحلة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Opportunities"
+msgstr "الفرص"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Opportunities created per month"
+msgstr "الفرص المنشأة شهريًا"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Opportunity"
+msgstr "الفرصة"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Other"
+msgstr "أخرى"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Overdue activities"
+msgstr "أنشطة متأخرة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Past expected closing"
+msgstr "تجاوزت تاريخ الإغلاق"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Period"
+msgstr "الفترة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Pipeline"
+msgstr "قيمة الصفقات"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Pipeline value"
+msgstr "قيمة الصفقات المفتوحة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Probability"
+msgstr "الاحتمالية"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Reset filters"
+msgstr "إعادة تعيين عوامل التصفية"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Revenue trend"
+msgstr "اتجاه الإيرادات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+#: model:ir.actions.client,name:wasat_crm_dashboard.action_wasat_crm_dashboard
+#: model:ir.ui.menu,name:wasat_crm_dashboard.menu_wasat_sale_dashboard
+msgid "Sales Dashboard"
+msgstr "لوحة المبيعات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Sales team"
+msgstr "فريق المبيعات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Salesperson comparison"
+msgstr "مقارنة مندوبي المبيعات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Search deal, customer, stage, salesperson…"
+msgstr "ابحث عن صفقة أو عميل أو مرحلة أو مندوب…"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Source"
+msgstr "المصدر"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Team"
+msgstr "الفريق"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "This month"
+msgstr "هذا الشهر"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "This quarter"
+msgstr "هذا الربع"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "This year"
+msgstr "هذه السنة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Today's activities"
+msgstr "أنشطة اليوم"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Today's focus"
+msgstr "أولويات اليوم"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Top countries"
+msgstr "أعلى الدول"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "Total won"
+msgstr "إجمالي الرابح"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Unassigned"
+msgstr "غير مسند"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "Unknown"
+msgstr "غير معروف"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Whole team"
+msgstr "الفريق بالكامل"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Why deals are lost"
+msgstr "أسباب خسارة الصفقات"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Win rate"
+msgstr "نسبة الفوز"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Won deals"
+msgstr "الصفقات الرابحة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Won revenue"
+msgstr "الإيراد الرابح"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Won revenue by country"
+msgstr "الإيراد الرابح حسب الدولة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Won revenue by industry"
+msgstr "الإيراد الرابح حسب القطاع"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Won revenue by lead source"
+msgstr "الإيراد الرابح حسب مصدر العميل"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "Won revenue, confirmed sales and won deals by month"
+msgstr "الإيراد الرابح والمبيعات المؤكدة والصفقات الرابحة شهريًا"
+
+#. module: wasat_crm_dashboard
+#. odoo-python
+#: code:addons/wasat_crm_dashboard/models/crm_dashboard.py:0
+msgid "avg. probability %s%%"
+msgstr "متوسط الاحتمالية %s%%"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "lost in this period"
+msgstr "خاسرة في هذه الفترة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "new"
+msgstr "جديد"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "vs previous period"
+msgstr "مقارنة بالفترة السابقة"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.xml:0
+msgid "won ·"
+msgstr "رابحة ·"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "days"
+msgstr "يوم"
+
+#. module: wasat_crm_dashboard
+#. odoo-javascript
+#: code:addons/wasat_crm_dashboard/static/src/dashboard/crm_dashboard.js:0
+msgid "pts"
+msgstr "نقطة"

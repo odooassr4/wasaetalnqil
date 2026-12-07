@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_wasat_crm_dashboard" model="ir.actions.client">
+        <field name="name">Sales Dashboard</field>
+        <field name="tag">wasat_crm_dashboard</field>
+    </record>
+
+    <!-- first entry of the CRM app, and in Sales > Reporting -->
+    <menuitem id="menu_wasat_crm_dashboard"
+              name="Dashboard"
+              parent="crm.crm_menu_root"
+              action="action_wasat_crm_dashboard"
+              sequence="0"/>
+    <menuitem id="menu_wasat_sale_dashboard"
+              name="Sales Dashboard"
+              parent="sale.menu_sale_report"
+              action="action_wasat_crm_dashboard"
+              sequence="0"/>
+</odoo>

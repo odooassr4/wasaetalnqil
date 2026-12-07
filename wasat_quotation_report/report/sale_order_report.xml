@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Wasaet Al-Naqil branded quotation / sale order.
+        Language follows sale.order.wq_report_lang (ar / en / both);
+        product name + description follow each line's wq_name_lang / wq_show_description.
+        Layout uses tables (not flex/grid) because wkhtmltopdf's old WebKit
+        does not support modern CSS layout.
+    -->
+    <!-- product picture of a line (uses img_box from the document) -->
+    <template id="wq_line_image">
+        <div t-if="line.wq_show_image and line.product_id.image_256" class="prod-img"
+             t-attf-style="width: #{img_box[0]}px; height: #{img_box[1]}px; line-height: #{img_box[1] - 2}px;">
+            <img t-att-src="image_data_uri(line.product_id.image_512 if img_box[0] &gt; 100 else line.product_id.image_256)"
+                 t-attf-style="max-width: #{img_box[0] - 4}px; max-height: #{img_box[1] - 4}px; vertical-align: middle;" alt=""/>
+        </div>
+    </template>
+
+    <!-- product name(s) + description(s) of a line, per its language options -->
+    <template id="wq_line_texts">
+        <t t-set="texts" t-value="line._wq_print_texts()"/>
+        <t t-foreach="texts[0]" t-as="title">
+            <div t-att-class="'line-title' if title_first else 'line-title2'"
+                 t-att-dir="'rtl' if any('؀' &lt;= c &lt;= 'ۿ' for c in title) else 'ltr'"
+                 t-attf-style="text-align: #{start};" t-out="title"/>
+        </t>
+        <t t-foreach="texts[1]" t-as="desc">
+            <div class="line-desc"
+                 t-att-dir="'rtl' if any('؀' &lt;= c &lt;= 'ۿ' for c in desc) else 'ltr'"
+                 t-attf-style="text-align: #{start};" t-out="desc"/>
+        </t>
+    </template>
+
+    <template id="report_saleorder_wasat_document">
+        <t t-set="doc" t-value="doc.with_company(doc.company_id)"/>
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-set="cp" t-value="company.partner_id"/>
+        <t t-set="partner" t-value="doc.partner_id"/>
+        <t t-set="is_quotation" t-value="doc.state in ('draft', 'sent')"/>
+        <t t-set="show_discount" t-value="any(l.discount for l in doc.order_line)"/>
+        <t t-set="mode" t-value="doc.wq_report_lang or 'both'"/>
+        <t t-set="rtl" t-value="doc._wq_is_rtl()"/>
+        <t t-set="dir" t-value="'rtl' if rtl else 'ltr'"/>
+        <t t-set="start" t-value="'right' if rtl else 'left'"/>
+        <t t-set="end" t-value="'left' if rtl else 'right'"/>
+        <!-- gradient colours: g1 at the start side (right in Arabic), g2 at the end side -->
+        <t t-set="g1" t-value="'#0f7d72'"/>
+        <t t-set="g2" t-value="'#1f5fa8'"/>
+        <t t-set="accent" t-value="g1"/>
+        <t t-set="dark" t-value="'#1d2b36'"/>
+        <t t-set="grad_h" t-value="'background: %s; background: -webkit-linear-gradient(%s, %s, %s); background: linear-gradient(to %s, %s, %s);' % (g1, start, g1, g2, end, g1, g2)"/>
+        <t t-set="grad_v" t-value="'background: %s; background: -webkit-linear-gradient(top, %s, %s); background: linear-gradient(to bottom, %s, %s);' % (g1, g1, g2, g1, g2)"/>
+        <t t-set="lbl_company" t-value="doc._wq_label('company_name')"/>
+        <t t-set="lbl_title" t-value="doc._wq_label('quotation' if is_quotation else 'sales_order')"/>
+
+        <div class="article o_wasat_quotation"
+             t-att-data-oe-model="doc._name"
+             t-att-data-oe-id="doc.id"
+             t-att-data-oe-lang="doc.env.context.get('lang')">
+            <style>
+                .o_wasat_quotation .wq { direction: <t t-out="dir"/>; text-align: <t t-out="start"/>; color: #1d2b36;
+                    font-family: 'Dubai', 'Tahoma', 'DejaVu Sans', 'Arial', sans-serif; font-size: 12px; position: relative; }
+                .o_wasat_quotation .wq table { border-collapse: collapse; width: 100%; border: 0 none !important; }
+                .o_wasat_quotation .wq tr, .o_wasat_quotation .wq thead, .o_wasat_quotation .wq tbody { border: 0 none !important; }
+                .o_wasat_quotation .wq td, .o_wasat_quotation .wq th { text-align: <t t-out="start"/>; border: 0 none !important; }
+                .o_wasat_quotation .wq-pad { padding: 0 12mm; position: relative; z-index: 1; }
+                .o_wasat_quotation .glow-top { position: absolute; top: -135px; <t t-out="end"/>: -45px; width: 390px; height: 390px; z-index: 0; }
+                .o_wasat_quotation .muted { color: #5a6672; }
+                .o_wasat_quotation .en { color: #7a8691; font-size: 9px; letter-spacing: 0.3px; }
+                .o_wasat_quotation .wq .num { text-align: <t t-out="end"/>; direction: ltr; white-space: nowrap; }
+                .o_wasat_quotation .wq .center { text-align: center; }
+                .o_wasat_quotation .blob { position: absolute; border-radius: 50%; }
+                .o_wasat_quotation .gline { height: 5px; border-radius: 3px; <t t-out="grad_h"/> }
+                .o_wasat_quotation .pill { display: inline-block; border: 1px solid #dde3ea; border-radius: 14px; background: #ffffff;
+                    padding: 3px 14px; font-weight: bold; font-size: 12px; white-space: nowrap; }
+                .o_wasat_quotation table.icard { background: #f4f6f9; border: 1px solid #e3e8ee; border-radius: 8px; }
+                .o_wasat_quotation table.icard td.ibar { width: 4px; padding: 0; <t t-out="grad_v"/> }
+                .o_wasat_quotation table.icard td.ibody { padding: 9px 12px; vertical-align: top; }
+                .o_wasat_quotation .ilabel { color: #7a8691; font-size: 10px; margin-bottom: 2px; }
+                .o_wasat_quotation .ivalue { font-weight: bold; font-size: 13px; }
+                .o_wasat_quotation .ibody div { line-height: 1.6; }
+                .o_wasat_quotation .round { border: 1px solid #e3e8ee; border-radius: 10px; overflow: hidden; }
+                                .o_wasat_quotation table.lines th { background: transparent; color: #ffffff; font-weight: bold;
+                    font-size: 11px; padding: 8px 7px; line-height: 1.3; border: 0; }
+                .o_wasat_quotation table.lines th .en { color: #e3f1f5; display: block; font-weight: normal; }
+                .o_wasat_quotation table.lines td { border-top: 1px solid #edf1f5 !important; padding: 7px 7px; vertical-align: middle; background: #ffffff; }
+                .o_wasat_quotation table.lines { <t t-out="grad_h"/> }
+                .o_wasat_quotation table.lines tbody td { border-left: 1px solid #ffffff !important; border-right: 1px solid #ffffff !important; }
+                .o_wasat_quotation table.lines tr { page-break-inside: avoid; }
+                .o_wasat_quotation table.lines thead { display: table-header-group; }
+                .o_wasat_quotation .seq-dot { display: inline-block; min-width: 18px; border-radius: 9px; background: #eef3f7;
+                    color: #1d2b36; font-size: 10px; font-weight: bold; text-align: center; padding: 1px 4px; }
+                .o_wasat_quotation .img-cell { width: <t t-out="doc._wq_image_box()[0] + 8"/>px; }
+                .o_wasat_quotation .prod-img { border: 1px solid #e3e8ee; border-radius: 6px;
+                    background: #ffffff; text-align: center; overflow: hidden; }
+                .o_wasat_quotation table.cards { table-layout: fixed; }
+                .o_wasat_quotation table.cards > tbody > tr > td, .o_wasat_quotation table.cards > tr > td { border: 0 !important; }
+                .o_wasat_quotation table.cards .section-row td { padding: 6px 10px; border-radius: 6px; }
+                .o_wasat_quotation table.cards .note-row td { padding: 4px 10px; }
+                .o_wasat_quotation tr.card-row { page-break-inside: avoid; }
+                .o_wasat_quotation .card-cell { width: 49%; vertical-align: top; padding: 6px 0; }
+                .o_wasat_quotation .card-gap { width: 2%; }
+                .o_wasat_quotation .card { border: 1px solid #e3e8ee; border-radius: 10px; overflow: hidden; }
+                .o_wasat_quotation .card-top { height: 4px; <t t-out="grad_h"/> }
+                .o_wasat_quotation .card-img { background: #f4f6f9; padding: 8px; text-align: center; border-bottom: 1px solid #e3e8ee; }
+                .o_wasat_quotation .card-img .prod-img { margin: 0 auto; border: 0; background: transparent; }
+                .o_wasat_quotation .card-body { padding: 8px 10px 4px 10px; min-height: 58px; }
+                .o_wasat_quotation .card-seq { float: <t t-out="end"/>; color: #fff; border-radius: 9px;
+                    padding: 0 7px; font-size: 10px; font-weight: bold; <t t-out="grad_h"/> }
+                .o_wasat_quotation table.card-price td { padding: 4px 10px; font-size: 11px; border-top: 1px solid #edf1f5 !important; }
+                .o_wasat_quotation .card-total-label { color: <t t-out="g1"/>; font-weight: bold; }
+                .o_wasat_quotation .card-total { color: <t t-out="g2"/>; font-weight: bold; font-size: 13px; }
+                .o_wasat_quotation .line-title { font-weight: bold; font-size: 12.5px; }
+                .o_wasat_quotation .line-title2 { font-weight: bold; font-size: 11px; color: #5a6672; }
+                .o_wasat_quotation .line-desc { color: #5a6672; font-size: 11px; line-height: 1.55; }
+                .o_wasat_quotation .section-row td { background: #eef5f6; color: <t t-out="g1"/>; font-weight: bold; }
+                .o_wasat_quotation .note-row td { color: #5a6672; font-style: italic; }
+                .o_wasat_quotation table.totals td { padding: 8px 14px; border-bottom: 1px solid #edf1f5 !important; }
+                .o_wasat_quotation table.info { border-collapse: separate; border-spacing: 0; }
+                .o_wasat_quotation td.icell { background: #f4f6f9; border: 1px solid #e3e8ee !important; border-radius: 8px;
+                    padding: 10px 12px; vertical-align: top; }
+                .o_wasat_quotation td.icell div { line-height: 1.6; }
+                .o_wasat_quotation .sec-title { font-size: 12.5px; font-weight: bold; color: <t t-out="g2"/>; margin-bottom: 5px; }
+                .o_wasat_quotation .terms div, .o_wasat_quotation .terms p, .o_wasat_quotation .terms li
+                    { font-size: 11px; line-height: 1.6; color: #3a4652; margin: 0; }
+                .o_wasat_quotation .terms .term-en { color: #7a8691; font-size: 10px; }
+                .o_wasat_quotation table.sign { border-collapse: separate; border-spacing: 0; }
+                .o_wasat_quotation td.scard { vertical-align: top; padding: 0; background: #ffffff;
+                    border: 1px solid #e3e8ee !important; border-radius: 10px; }
+                .o_wasat_quotation .stop { height: 4px; border-radius: 10px 10px 0 0; <t t-out="grad_h"/> }
+                .o_wasat_quotation .sbody { padding: 10px 14px 14px 14px; }
+                .o_wasat_quotation .stitle { font-weight: bold; font-size: 13px; color: <t t-out="g2"/>; margin-bottom: 2px; }
+                .o_wasat_quotation .stitle .en { font-weight: normal; }
+                .o_wasat_quotation .slabel { font-size: 10.5px; color: #7a8691; }
+                .o_wasat_quotation .sline { height: 18px; border-bottom: 1px dashed #b9c4cf; }
+                .o_wasat_quotation .stamp { width: 84px; height: 84px; border-radius: 42px; margin: 0 auto;
+                    border: 1.5px dashed <t t-out="g1"/>; background: #f3f9f8; text-align: center; }
+                .o_wasat_quotation .stamp-in { padding-top: 26px; font-size: 10.5px; color: <t t-out="g1"/>; font-weight: bold; line-height: 1.3; }
+                .o_wasat_quotation .stamp-in .en { font-weight: normal; font-size: 8.5px; }
+                .o_wasat_quotation .thanks { text-align: center; margin-top: 16px; font-size: 13px; font-weight: bold; color: <t t-out="g1"/>; }
+            </style>
+
+            <div class="wq">
+                <!-- soft teal glow behind the document title, cut by the page top -->
+                <img class="glow-top" src="/wasat_quotation_report/static/img/glow_teal.png" alt=""/>
+                <!-- header: company on the start side, document title on the end side -->
+                <div class="wq-pad" style="padding-top: 16px; padding-bottom: 14px;">
+                    <table>
+                        <tr>
+                            <td t-if="company.logo" style="width: 92px; vertical-align: middle;">
+                                <img t-att-src="image_data_uri(company.logo)" style="max-width: 86px; max-height: 80px;" alt="Logo"/>
+                            </td>
+                            <td t-attf-style="vertical-align: middle; padding-#{start}: 8px;">
+                                <div t-attf-style="font-size: 18px; font-weight: bold; color: #{dark};" t-out="lbl_company[0]"/>
+                                <div t-if="lbl_company[1]" class="en" style="font-size: 10.5px;" t-out="lbl_company[1]"/>
+                                <div class="muted" style="margin-top: 4px; font-size: 10.5px;">
+                                    <t t-out="' – '.join(x for x in [cp.street, cp.street2, cp.city, cp.country_id.name] if x)"/>
+                                </div>
+                                <div class="muted" style="font-size: 10.5px;" t-if="company.company_registry or company.vat">
+                                    <span t-if="company.company_registry"><t t-out="doc._wq_label_html('cr')"/><t t-out="company.company_registry"/></span>
+                                    <span t-if="company.company_registry and company.vat"> &#160;·&#160; </span>
+                                    <span t-if="company.vat"><t t-out="doc._wq_label_html('vat')"/><t t-out="company.vat"/></span>
+                                </div>
+                            </td>
+                            <td t-attf-style="width: 210px; vertical-align: middle; text-align: #{end};">
+                                <div t-attf-style="font-size: 30px; font-weight: bold; line-height: 1.1; color: #{g2}; text-align: #{end};" t-out="lbl_title[0]"/>
+                                <div t-if="lbl_title[1]" t-attf-style="font-size: 10.5px; letter-spacing: 3px; color: #7a8691; text-align: #{end}; margin-top: 2px;"
+                                     t-out="lbl_title[1].upper()"/>
+                                <table t-attf-style="width: auto; margin-top: 8px; float: #{end};"><tr>
+                                    <td class="pill" style="border: 1px solid #dde3ea !important; border-radius: 14px; padding: 3px 14px; direction: ltr; text-align: center;" t-out="doc.name"/>
+                                </tr></table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="wq-pad"><div class="gline"/></div>
+
+                <!-- info cards: customer / dates / offer details -->
+                <div class="wq-pad" style="padding-top: 14px; padding-bottom: 12px;">
+                    <table class="info">
+                        <tr>
+                            <td class="icell" t-attf-style="width: 41%; border-#{start}: 4px solid #{g1} !important;">
+                                    <div class="ilabel"><t t-out="doc._wq_label_text('bill_to')"/></div>
+                                    <div class="ivalue" t-out="partner.commercial_partner_id.name"/>
+                                    <div class="muted" t-if="partner.parent_id">
+                                        <t t-out="doc._wq_label_html('attention')"/><t t-out="partner.name"/>
+                                    </div>
+                                    <div class="muted" t-if="partner.phone or partner.mobile">
+                                        <t t-out="doc._wq_label_html('phone')"/><span t-out="doc._wq_ltr(partner.mobile or partner.phone)"/>
+                                    </div>
+                                    <div class="muted" t-if="partner.street or partner.city">
+                                        <t t-out="doc._wq_label_html('address')"/>
+                                        <t t-out="', '.join(x for x in [partner.street, partner.street2, partner.city] if x)"/>
+                                    </div>
+                                    <div class="muted" t-if="partner.commercial_partner_id.vat">
+                                        <t t-out="doc._wq_label_html('vat')"/><t t-out="partner.commercial_partner_id.vat"/>
+                                    </div>
+                            </td>
+                            <td style="width: 10px;"/>
+                            <td class="icell" t-attf-style="width: 23%; border-#{start}: 4px solid #{'#17708d'} !important;">
+                                    <div class="ilabel" t-out="doc._wq_label_text('date')"/>
+                                    <div class="ivalue" t-attf-style="direction: ltr; text-align: #{start};"
+                                         t-out="doc.date_order.strftime('%d/%m/%Y') if doc.date_order else ''"/>
+                                    <t t-if="is_quotation and doc.validity_date">
+                                        <div class="ilabel" style="margin-top: 6px;" t-out="doc._wq_label_text('valid_until')"/>
+                                        <div class="ivalue" t-attf-style="direction: ltr; text-align: #{start};"
+                                             t-out="doc.validity_date.strftime('%d/%m/%Y')"/>
+                                    </t>
+                            </td>
+                            <td style="width: 10px;"/>
+                            <td class="icell" t-attf-style="border-#{start}: 4px solid #{g2} !important;">
+                                    <div class="ilabel" t-out="doc._wq_label_text('offer_details')"/>
+                                    <div class="muted" t-if="doc.client_order_ref">
+                                        <t t-out="doc._wq_label_html('client_ref')"/><t t-out="doc.client_order_ref"/>
+                                    </div>
+                                    <div class="muted" t-if="doc.user_id">
+                                        <t t-out="doc._wq_label_html('salesperson')"/><t t-out="doc.user_id.name"/>
+                                        <t t-if="doc.user_id.partner_id.mobile or doc.user_id.partner_id.phone"> ·
+                                            <span t-out="doc._wq_ltr(doc.user_id.partner_id.mobile or doc.user_id.partner_id.phone)"/>
+                                        </t>
+                                    </div>
+                                    <div class="muted" t-if="doc.payment_term_id">
+                                        <t t-out="doc._wq_label_html('payment_terms')"/><t t-out="doc.payment_term_id.name"/>
+                                    </div>
+                                    <div class="muted">
+                                        <t t-out="doc._wq_label_html('currency')"/><t t-out="doc.currency_id.full_name or doc.currency_id.name"/>
+                                    </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- order lines -->
+                <t t-set="img_pos" t-value="doc.wq_image_position or 'start'"/>
+                <t t-set="img_box" t-value="doc._wq_image_box()"/>
+                <t t-set="img_col" t-value="img_pos in ('start', 'end')"/>
+                <t t-set="ncols" t-value="5 + (1 if img_col else 0) + (1 if show_discount else 0)"/>
+
+                <!-- ===== Table layout ===== -->
+                <div class="wq-pad" t-if="doc.wq_layout != 'cards'">
+                    <div class="round"><table class="lines">
+                        <thead>
+                            <tr>
+                                <th class="center" style="width: 22px;">#</th>
+                                <th t-if="img_pos == 'start'" class="img-cell"><t t-out="doc._wq_label('image')[0]"/><span class="en" t-out="doc._wq_label('image')[1]"/></th>
+                                <th><t t-out="doc._wq_label('item')[0]"/><span class="en" t-out="doc._wq_label('item')[1]"/></th>
+                                <th t-if="img_pos == 'end'" class="img-cell"><t t-out="doc._wq_label('image')[0]"/><span class="en" t-out="doc._wq_label('image')[1]"/></th>
+                                <th class="center" style="width: 52px;"><t t-out="doc._wq_label('qty')[0]"/><span class="en" t-out="doc._wq_label('qty')[1]"/></th>
+                                <th class="num" style="width: 80px;"><t t-out="doc._wq_label('unit_price')[0]"/><span class="en" t-out="doc._wq_label('unit_price')[1]"/></th>
+                                <th t-if="show_discount" class="center" style="width: 48px;"><t t-out="doc._wq_label('discount')[0]"/><span class="en" t-out="doc._wq_label('discount')[1]"/></th>
+                                <th class="num" style="width: 92px;"><t t-out="doc._wq_label('amount')[0]"/><span class="en" t-out="doc._wq_label('amount')[1]"/></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="seq" t-value="0"/>
+                            <t t-foreach="doc.order_line" t-as="line">
+                                <tr t-if="line.display_type == 'line_section'" class="section-row">
+                                    <td t-att-colspan="ncols" t-out="line.name"/>
+                                </tr>
+                                <tr t-elif="line.display_type == 'line_note'" class="note-row">
+                                    <td t-att-colspan="ncols" t-out="line.name"/>
+                                </tr>
+                                <tr t-elif="not line.display_type and not line.is_downpayment">
+                                    <t t-set="seq" t-value="seq + 1"/>
+                                    <td class="center"><span class="seq-dot" t-out="seq"/></td>
+                                    <td t-if="img_pos == 'start'" class="img-cell">
+                                        <t t-call="wasat_quotation_report.wq_line_image"/>
+                                    </td>
+                                    <td>
+                                        <div t-if="img_pos == 'above' and line.wq_show_image and line.product_id.image_256"
+                                             style="margin-bottom: 5px;">
+                                            <t t-call="wasat_quotation_report.wq_line_image"/>
+                                        </div>
+                                        <t t-call="wasat_quotation_report.wq_line_texts"/>
+                                    </td>
+                                    <td t-if="img_pos == 'end'" class="img-cell">
+                                        <t t-call="wasat_quotation_report.wq_line_image"/>
+                                    </td>
+                                    <td class="center">
+                                        <span t-out="('%g' % line.product_uom_qty)"/>
+                                        <div class="en" t-out="line.product_uom.name"/>
+                                    </td>
+                                    <td class="num">
+                                        <span t-field="line.price_unit"
+                                              t-options='{"widget": "float", "precision": 2}'/>
+                                    </td>
+                                    <td t-if="show_discount" class="center">
+                                        <span t-if="line.discount" t-out="'%g' % line.discount"/>
+                                    </td>
+                                    <td class="num" style="font-weight: bold;">
+                                        <span t-field="line.price_subtotal"
+                                              t-options='{"widget": "float", "precision": 2}'/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table></div>
+                </div>
+
+                <!-- ===== Catalogue cards layout: two products per row ===== -->
+                <div class="wq-pad" t-else="">
+                    <t t-set="seq" t-value="0"/>
+                    <table class="cards">
+                        <colgroup><col style="width: 49%;"/><col style="width: 2%;"/><col style="width: 49%;"/></colgroup>
+                        <t t-foreach="doc._wq_card_rows()" t-as="row">
+                            <tr t-if="row[0] == 'section'" class="section-row">
+                                <td colspan="3" t-out="row[1].name"/>
+                            </tr>
+                            <tr t-elif="row[0] == 'note'" class="note-row">
+                                <td colspan="3" t-out="row[1].name"/>
+                            </tr>
+                            <tr t-else="" class="card-row">
+                                <t t-foreach="row[1]" t-as="line">
+                                    <t t-set="seq" t-value="seq + 1"/>
+                                    <td class="card-cell">
+                                        <div class="card">
+                                            <div class="card-top"/>
+                                            <div class="card-img" t-if="line.wq_show_image">
+                                                <t t-call="wasat_quotation_report.wq_line_image"/>
+                                            </div>
+                                            <div class="card-body">
+                                                <span class="card-seq" t-out="seq"/>
+                                                <t t-call="wasat_quotation_report.wq_line_texts"/>
+                                            </div>
+                                            <table class="card-price">
+                                                <tr>
+                                                    <td class="muted">
+                                                        <t t-out="doc._wq_label_html('qty')"/>
+                                                        <span t-out="doc._wq_ltr('%g' % line.product_uom_qty)"/>
+                                                        <span class="en" t-out="line.product_uom.name"/>
+                                                    </td>
+                                                    <td class="num muted">
+                                                        <span t-out="doc._wq_ltr('%s × %s' % ('%g' % line.product_uom_qty, '{:,.2f}'.format(line.price_unit)))"/>
+                                                        <span t-if="line.discount" t-out="doc._wq_ltr(' -%g%%' % line.discount)"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="card-total-label" t-out="doc._wq_label_text('amount')"/>
+                                                    <td class="num card-total">
+                                                        <span t-field="line.price_subtotal"
+                                                              t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                    <td t-if="line_first" class="card-gap"/>
+                                </t>
+                                <t t-if="len(row[1]) == 1">
+                                    <td class="card-cell"/>
+                                </t>
+                            </tr>
+                        </t>
+                    </table>
+                </div>
+
+                <!-- terms + totals -->
+                <div class="wq-pad" style="padding-top: 12px; page-break-inside: avoid;">
+                    <table>
+                        <tr>
+                            <td t-attf-style="vertical-align: top; padding-#{end}: 16px;" class="terms">
+                                <div class="sec-title">
+                                    <t t-out="doc._wq_label('terms')[0]"/> <span class="en" t-out="doc._wq_label('terms')[1]"/>
+                                </div>
+                                <t t-if="doc.note and doc.note.striptags().strip()">
+                                    <div t-field="doc.note"/>
+                                </t>
+                                <t t-else="">
+                                    <t t-set="terms" t-value="doc._wq_default_terms()"/>
+                                    <t t-if="doc.validity_date">
+                                        <t t-set="vd" t-value="doc.validity_date.strftime('%d/%m/%Y')"/>
+                                        <t t-set="terms" t-value="terms + [doc._wq_pick('العرض صالح حتى %s.' % vd, 'This offer is valid until %s.' % vd)]"/>
+                                    </t>
+                                    <t t-foreach="terms" t-as="term">
+                                        <div>• <t t-out="term[0]"/>
+                                            <div t-if="term[1]" class="term-en" dir="ltr" style="text-align: left;" t-out="term[1]"/>
+                                        </div>
+                                    </t>
+                                </t>
+                            </td>
+                            <td style="width: 285px; vertical-align: top;">
+                                <div class="round"><table class="totals">
+                                    <tr>
+                                        <td class="muted"><t t-out="doc._wq_label('untaxed')[0]"/><div class="en" t-if="doc._wq_label('untaxed')[1]" t-out="doc._wq_label('untaxed')[1]"/></td>
+                                        <td class="num" style="font-weight: bold;"><span t-field="doc.amount_untaxed"
+                                            t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="muted"><t t-out="doc._wq_label('tax')[0]"/><div class="en" t-if="doc._wq_label('tax')[1]" t-out="doc._wq_label('tax')[1]"/></td>
+                                        <td class="num" style="font-weight: bold;"><span t-field="doc.amount_tax"
+                                            t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    </tr>
+                                </table>
+                                <div t-attf-style="#{grad_h}"><table>
+                                    <tr>
+                                        <td style="white-space: nowrap; background: transparent; color: #ffffff; font-weight: bold; font-size: 14px; border: 0; padding: 12px 14px;"
+                                            t-out="doc._wq_label_text('total')"/>
+                                        <td class="num" style="background: transparent; color: #ffffff; font-weight: bold; font-size: 16px; border: 0; padding: 12px 14px;"><span t-field="doc.amount_total"
+                                            t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/></td>
+                                    </tr>
+                                </table></div></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- signatures: company card and customer approval card -->
+                <div class="wq-pad" style="padding-top: 22px; page-break-inside: avoid;">
+                    <table class="sign">
+                        <tr>
+                            <td class="scard" style="width: 49%;">
+                                <div class="stop"/>
+                                <div class="sbody">
+                                    <div class="stitle"><t t-out="doc._wq_label('authorized')[0]"/>
+                                        <span class="en" t-if="doc._wq_label('authorized')[1]" t-out="' · ' + doc._wq_label('authorized')[1]"/></div>
+                                    <div class="muted" style="font-size: 10.5px;" t-out="lbl_company[0]"/>
+                                    <table style="margin-top: 10px;">
+                                        <tr>
+                                            <td style="vertical-align: bottom;">
+                                                <div class="slabel"><t t-out="doc._wq_label_html('name')"/></div>
+                                                <div class="sline"/>
+                                                <div class="slabel" style="margin-top: 14px;"><t t-out="doc._wq_label_html('signature')"/></div>
+                                                <div class="sline"/>
+                                            </td>
+                                            <td style="width: 96px; vertical-align: bottom; text-align: center;">
+                                                <div class="stamp"><div class="stamp-in">
+                                                    <t t-out="doc._wq_label('stamp')[0]"/>
+                                                    <div class="en" t-if="doc._wq_label('stamp')[1]" t-out="doc._wq_label('stamp')[1]"/>
+                                                </div></div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                            <td style="width: 2%;"/>
+                            <td class="scard" style="width: 49%;">
+                                <div class="stop"/>
+                                <div class="sbody">
+                                    <div class="stitle"><t t-out="doc._wq_label('customer_approval')[0]"/>
+                                        <span class="en" t-if="doc._wq_label('customer_approval')[1]" t-out="' · ' + doc._wq_label('customer_approval')[1]"/></div>
+                                    <div class="muted" style="font-size: 10.5px;" t-out="doc._wq_label('approval_note')[0]"/>
+                                    <div class="en" t-if="doc._wq_label('approval_note')[1]" t-attf-style="direction: ltr; text-align: #{start};" t-out="doc._wq_label('approval_note')[1]"/>
+                                    <table style="margin-top: 8px;">
+                                        <tr>
+                                            <td style="width: 58%; vertical-align: bottom;">
+                                                <div class="slabel"><t t-out="doc._wq_label_html('name')"/></div>
+                                                <div class="sline"/>
+                                            </td>
+                                            <td style="width: 6%;"/>
+                                            <td style="vertical-align: bottom;">
+                                                <div class="slabel"><t t-out="doc._wq_label_html('date')"/></div>
+                                                <div class="sline"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" style="padding-top: 14px;">
+                                                <div class="slabel"><t t-out="doc._wq_label_html('signature')"/></div>
+                                                <div class="sline"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="thanks"><t t-out="doc._wq_label('thanks')[0]"/>
+                        <span class="en" t-if="doc._wq_label('thanks')[1]" t-out="' · ' + doc._wq_label('thanks')[1]"/></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer on every page (inline styles: rendered outside the article) -->
+        <div class="footer">
+            <div style="position: relative;">
+            <!-- soft blue glow behind the footer, start side -->
+            <img src="/wasat_quotation_report/static/img/glow_blue.png" alt=""
+                 t-attf-style="position: absolute; top: -18px; #{start}: -110px; width: 440px; height: 98px; z-index: 0;"/>
+            <div t-attf-style="position: relative; z-index: 1; padding: 0 12mm 4px 12mm; font-family: 'Dubai', 'Tahoma', 'DejaVu Sans', sans-serif; font-size: 9.5px; direction: #{dir}; color: #5a6672;">
+                <div t-attf-style="height: 3px; border-radius: 2px; margin-bottom: 6px; #{grad_h}"/>
+                <table style="width: 100%; border-collapse: collapse; border: 0 none !important;">
+                    <tr style="border: 0 none !important;">
+                        <td t-attf-style="text-align: #{start}; vertical-align: middle; border: 0 none !important; width: 32%;">
+                            <div t-attf-style="font-weight: bold; font-size: 10.5px; color: #{dark};" t-out="lbl_company[0]"/>
+                            <div t-attf-style="color: #{g1}; font-size: 9px;" t-out="doc._wq_label('slogan')[0]"/>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle; direction: ltr; border: 0 none !important; white-space: nowrap;">
+                            <span t-if="cp.phone" style="margin: 0 6px;"><i t-attf-class="fa fa-phone" t-attf-style="color: #{g1};"/> <t t-out="cp.phone"/></span>
+                            <span t-if="cp.email" style="margin: 0 6px;"><i class="fa fa-envelope" t-attf-style="color: #{g1};"/> <t t-out="cp.email"/></span>
+                            <span t-if="cp.website" style="margin: 0 6px;"><i class="fa fa-globe" t-attf-style="color: #{g2};"/> <t t-out="cp.website.replace('https://', '').replace('http://', '').rstrip('/')"/></span>
+                        </td>
+                        <td t-attf-style="text-align: #{end}; vertical-align: middle; border: 0 none !important; width: 80px;">
+                            <table t-attf-style="width: auto; float: #{end}; border-collapse: collapse; border: 0 none !important;"><tr style="border: 0 none !important;">
+                                <td t-attf-style="border: 0 none !important; color: #ffffff; font-weight: bold; font-size: 9.5px; direction: ltr; padding: 2px 10px; border-radius: 10px; white-space: nowrap; #{grad_h}">
+                                    <span class="page"/> / <span class="topage"/>
+                                </td>
+                            </tr></table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Route the standard Quotation / Order print (and its email attachment) to the new design,
+         rendered in the language chosen on the order -->
+    <template id="report_saleorder_raw_wasat" inherit_id="sale.report_saleorder_raw">
+        <xpath expr="//t[@t-call='sale.report_saleorder_document']" position="attributes">
+            <attribute name="t-call">wasat_quotation_report.report_saleorder_wasat_document</attribute>
+            <attribute name="t-lang">doc._wq_report_lang_code()</attribute>
+        </xpath>
+    </template>
+
+</odoo>

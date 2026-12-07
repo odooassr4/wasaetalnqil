@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_wasat_print_options" model="ir.ui.view">
+        <field name="name">sale.order.form.wasat.print.options</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Order level print options, under the payment terms -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="wq_report_lang" widget="radio" options="{'horizontal': true}"/>
+                <field name="wq_layout" widget="radio" options="{'horizontal': true}"/>
+                <field name="wq_image_position" invisible="wq_layout == 'cards'"/>
+                <field name="wq_image_size" widget="radio" options="{'horizontal': true}"
+                       invisible="wq_layout == 'table' and wq_image_position == 'none'"/>
+                <field name="wq_show_description"/>
+            </xpath>
+
+            <!-- Product Gallery: pick products by picture, click or drag onto the lines -->
+            <xpath expr="//page[@name='order_lines']/field[@name='order_line']" position="before">
+                <widget name="wq_product_gallery" invisible="state not in ('draft', 'sent')"/>
+            </xpath>
+
+            <!-- Per line options, next to the description -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='name']" position="after">
+                <field name="wq_name_lang" optional="show"
+                       invisible="display_type or not product_id"/>
+                <field name="wq_show_description" optional="show" widget="boolean_toggle"
+                       invisible="display_type"/>
+                <field name="wq_show_image" optional="show" widget="boolean_toggle"
+                       invisible="display_type"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
